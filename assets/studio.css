@@ -464,7 +464,7 @@ header .hcta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .qa-done b{display:block;font-family:var(--serif);font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.55;color:var(--paper)}
 .qa-done span{display:block;margin-top:10px;font-size:13px;line-height:1.85;color:#a4a89c;max-width:38em}
 .qa-done span a{color:var(--gold-2);border-bottom:1px solid rgba(200,168,118,.5)}
-.contact .in{margin-top:clamp(26px,4vw,46px)}
+.contact .apply-card ~ .in{margin-top:clamp(26px,4vw,46px)}
 .contact .qa-steps{list-style:none;margin:34px 0 0;padding:0;display:grid}
 .contact .qa-steps li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line-d)}
 .contact .qa-steps li:last-child{border-bottom:1px solid var(--line-d)}

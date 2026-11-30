@@ -119,11 +119,13 @@
       var name = (document.getElementById('f-name').value || '').trim();
       var field = document.getElementById('f-field').value;
       var need = (document.getElementById('f-need').value || '').trim();
+      var shortsBox = document.getElementById('f-shorts');
       var lines = [];
       lines.push('[무료 시안 신청]');
       if (name) lines.push('성함: ' + name);
       lines.push('업종: ' + field);
       if (need) lines.push('필요한 것: ' + need);
+      if (shortsBox && shortsBox.checked) lines.push('추가 옵션: 매장 홍보 숏폼 3편 함께 상담');
       lines.push('─ 결(GYEOL) 홈페이지에서 작성');
       var text = lines.join('\n');
       document.getElementById('outText').textContent = text;

@@ -435,6 +435,37 @@ header .hcta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
     .contact .mini{margin-top:26px;display:grid;gap:9px}
 .contact .mini span{font-size:12.8px;color:#a4a89c;display:flex;gap:10px;align-items:flex-start}
 .contact .mini span::before{content:"";width:5px;height:1px;background:var(--gold);margin-top:10px;flex:none;min-width:10px}
+
+/* 10초 신청 폼 */
+.contact .c-head{max-width:46em}
+.apply-card{
+  margin-top:clamp(24px,4vw,42px);
+  border:1px solid rgba(200,168,118,.45);
+  background:linear-gradient(158deg,rgba(200,168,118,.11),rgba(255,255,255,.022) 58%);
+  padding:clamp(22px,3vw,38px);
+}
+.apply-card .qa-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 26px;flex-wrap:wrap;margin-bottom:24px}
+.apply-card h3{font-family:var(--serif);font-size:clamp(19px,2.1vw,25px);font-weight:600;color:var(--paper);line-height:1.45;margin-top:12px;letter-spacing:-.015em}
+.apply-card h3 em{font-style:normal;color:var(--gold-2)}
+.qa-badges{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:11.5px;color:#a4a89c}
+.qa-badges li{border:1px solid var(--line-d);padding:6px 11px;line-height:1.3}
+.qa-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px;align-items:start}
+.qa-form .qa-field{margin-bottom:0}
+.qa-form .qa-field label{font-size:11px;letter-spacing:.12em;color:#a9ad9f}
+.qa-form .qa-submit{grid-column:1/-1;width:100%;margin-top:18px;padding:17px 28px;font-size:15px}
+.qa-form .qa-note{grid-column:1/-1;margin-top:2px}
+.qa-msg{grid-column:1/-1;margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#e6b3a8}
+.qa-msg:empty{display:none}
+.qa-form .qa-submit[disabled]{opacity:.72;cursor:wait;transform:none}
+.qa-done{padding:4px 0 2px}
+.qa-done[hidden]{display:none}
+.qa-done .ok{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.qa-done b{display:block;font-family:var(--serif);font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.55;color:var(--paper)}
+.qa-done span{display:block;margin-top:10px;font-size:13px;line-height:1.85;color:#a4a89c;max-width:38em}
+.qa-done span a{color:var(--gold-2);border-bottom:1px solid rgba(200,168,118,.5)}
+.contact .in{margin-top:clamp(26px,4vw,46px)}
+.form-card.is-helper h3{font-size:17px}
+@media (max-width:860px){.qa-form{grid-template-columns:1fr}.apply-card .qa-top{margin-bottom:20px}}
 .soomgo-note{margin-top:34px;padding:26px 0;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
 .soomgo-note b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--paper);margin:12px 0 8px}
 .soomgo-note span{font-size:13.4px;line-height:1.85;color:#a4a89c;display:block;max-width:34em}

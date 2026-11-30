@@ -111,6 +111,70 @@
     });
   });
 
+  /* ---------- 10초 신청 폼 (FormSubmit · 서버 없이 메일로 접수) ---------- */
+  var applyForm = document.getElementById('applyForm');
+  if (applyForm) {
+    var applyCard = document.getElementById('apply');
+    var applyMsg = document.getElementById('applyMsg');
+    var applyDone = document.getElementById('applyDone');
+    var applyBtn = applyForm.querySelector('button[type="submit"]');
+    var applyBtnHtml = applyBtn.innerHTML;
+    var FS_MAIL = 'a90915719' + '@' + 'gmail.com';
+    var FAIL_NOTE = '지금은 폼 전송이 잠시 막혔습니다. 번거롭지만 카카오톡 채널 yang3919에 "무료 시안 신청" 한 줄만 보내 주시면 바로 처리하겠습니다.';
+
+    var resetApplyBtn = function () {
+      applyBtn.disabled = false;
+      applyBtn.innerHTML = applyBtnHtml;
+    };
+
+    applyForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameEl = document.getElementById('a-name');
+      var contactEl = document.getElementById('a-contact');
+      var noteEl = document.getElementById('a-note');
+      var name = (nameEl.value || '').replace(/\s+/g, ' ').trim();
+      var contact = (contactEl.value || '').trim();
+      var note = (noteEl.value || '').trim();
+      applyMsg.textContent = '';
+
+      if (!name) { applyMsg.textContent = '성함 또는 상호를 적어 주세요.'; nameEl.focus(); return; }
+      if (!contact) { applyMsg.textContent = '연락 받으실 번호나 카톡 ID를 적어 주세요.'; contactEl.focus(); return; }
+
+      applyBtn.disabled = true;
+      applyBtn.textContent = '보내는 중…';
+
+      fetch('https://formsubmit.co/ajax/' + FS_MAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: '[결 홈페이지] 무료 시안·상담 신청 · ' + name,
+          _template: 'table',
+          _captcha: 'false',
+          '성함 또는 상호': name,
+          '연락처 또는 카톡 ID': contact,
+          '업종 / 원하시는 내용': note || '(적지 않음)',
+          '신청 위치': 'studiogyeol.kr 홈페이지 · 10초 신청 폼'
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && (d.success === true || d.success === 'true')) {
+            applyForm.hidden = true;
+            applyDone.hidden = false;
+            resetApplyBtn();
+            applyDone.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          } else {
+            resetApplyBtn();
+            applyMsg.textContent = FAIL_NOTE;
+          }
+        })
+        .catch(function () {
+          resetApplyBtn();
+          applyMsg.textContent = FAIL_NOTE;
+        });
+    });
+  }
+
   /* ---------- quote composer ---------- */
   var form = document.getElementById('quoteForm');
   if (form) {

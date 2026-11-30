@@ -90,7 +90,7 @@
       </button>
 
       <div class="acts">
-        <a class="btn btn-solid" href="#contact">무료 시안 신청 <svg aria-hidden="true"><use href="#ar"/></svg></a>
+        <a class="btn btn-solid" href="#apply">무료 시안 신청 <svg aria-hidden="true"><use href="#ar"/></svg></a>
         <a class="btn btn-line" href="#work">작업 먼저 보기</a>
       </div>
       <div class="facts">
@@ -630,13 +630,54 @@
 
 <!-- ================= CONTACT ================= -->
 <section class="section dark contact grain" id="contact">
-  <div class="wrap in">
-    <div class="rv">
-      <p class="eyebrow">Free draft</p>
+  <div class="wrap">
+    <div class="c-head rv">
+      <p class="eyebrow">Free draft · 10초 신청</p>
       <h2>먼저, <em>시안</em>으로<br>보여 드리겠습니다.</h2>
-      <p class="lead">체크리스트에서 하나라도 걸리셨다면, 업종과 가게 이름만 알려 주세요. 다음 날, 지금 바로 쓰실 수 있는 1페이지 시안을 만들어 보내 드립니다. 계약은 그 다음 이야기입니다.</p>
+      <p class="lead">체크리스트에서 하나라도 걸리셨다면, 아래 세 칸만 남겨 주세요. 다음 날, 지금 바로 쓰실 수 있는 1페이지 시안을 만들어 보내 드립니다. 계약은 그 다음 이야기입니다.</p>
+    </div>
 
-      
+    <!-- 10초 무료 시안·상담 신청 폼 -->
+    <div class="apply-card rv" id="apply">
+      <div class="qa-top">
+        <div>
+          <p class="eyebrow">10초</p>
+          <h3>세 칸이면 <em>접수 끝</em>.<br>시안은 다음 날 보내 드립니다.</h3>
+        </div>
+        <ul class="qa-badges">
+          <li>카톡 열 필요 없음</li>
+          <li>연락처는 상담에만</li>
+          <li>비용 없음</li>
+        </ul>
+      </div>
+
+      <form id="applyForm" class="qa-form" novalidate>
+        <div class="field qa-field">
+          <label for="a-name">성함 또는 상호</label>
+          <input id="a-name" name="name" type="text" placeholder="예: 김원장 / 온유한의원" autocomplete="name" required>
+        </div>
+        <div class="field qa-field">
+          <label for="a-contact">연락처 또는 카톡 ID</label>
+          <input id="a-contact" name="contact" type="text" placeholder="예: 010-1234-5678 / yang3919" autocomplete="tel" required>
+        </div>
+        <div class="field qa-field">
+          <label for="a-note">업종 / 원하시는 내용 (선택)</label>
+          <input id="a-note" name="note" type="text" placeholder="예: 한의원 · 예약 폼과 AI 안내원">
+        </div>
+        <button class="btn btn-gold qa-submit" type="submit">무료 시안·상담 신청하기 <svg aria-hidden="true"><use href="#ar"/></svg></button>
+        <p class="form-note qa-note">보내 주신 연락처는 이 상담에만 씁니다. 광고 문자는 보내지 않습니다.</p>
+        <p class="qa-msg" id="applyMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="qa-done" id="applyDone" role="status" aria-live="polite" hidden>
+        <span class="ok" aria-hidden="true">✓</span>
+        <b>신청이 접수되었습니다!<br>확인 후 빠르게 연락드리겠습니다.</b>
+        <span>보통 하루 안에 보내 주신 연락처로 연락드립니다. 급하시면 카카오톡 채널 <a href="https://qr.kakao.com/talk/i5Owia7P_L48dp7IxoxgLOu_SuE-" target="_blank" rel="noopener">yang3919</a>로 한 줄 남겨 주세요.</span>
+      </div>
+    </div>
+
+    <div class="in">
+    <div class="rv">
       <div class="kakao-card">
         <span class="k-ic" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.2 3 10.1c0 2.5 1.6 4.7 4 6.1-.2.7-.7 2.6-.8 3 0 0-.1.4.3.2.4-.2 3.2-2.2 3.9-2.7.5.1 1 .1 1.6.1 5.1 0 9-3.2 9-7.1S17.1 3 12 3z" fill="#111310"/></svg>
@@ -653,13 +694,11 @@
         <span>보내 주신 자료는 작업 목적으로만 씁니다</span>
         <span>카카오톡 답장은 확인하는 순서대로 드립니다</span>
       </div>
-      
-      
     </div>
 
-    <div class="form-card rv" style="--d:.1s">
-      <h3>무료 시안 신청</h3>
-      <p class="hint">세 칸이면 충분합니다. 아래에서 문구를 만들면 그대로 보내실 수 있습니다.</p>
+    <div class="form-card is-helper rv" style="--d:.1s">
+      <h3>카톡으로 직접 보내시겠어요?</h3>
+      <p class="hint">위 3칸 신청이 가장 빠릅니다. 카카오톡 채널로 보내고 싶으실 때만 아래에서 문구를 만들어 복사해 주세요.</p>
       <form id="quoteForm" novalidate>
         <div class="field">
           <label for="f-name">성함 (선택)</label>
@@ -697,6 +736,7 @@
         </div>
         <p class="form-note" id="outNote">복사한 문구를 카카오톡 채널 yang3919에 붙여 주세요.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>

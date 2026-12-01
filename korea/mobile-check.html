@@ -5,25 +5,28 @@
 <title>mobile check</title>
 <style>
   html,body{margin:0;background:#DCD5C8}
-  .frame{width:390px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px #bbb}
-  iframe{width:390px;height:780px;border:0;display:block}
+  .row{display:flex;gap:16px;justify-content:center;padding:8px 0}
+  .frame{width:390px;background:#fff;box-shadow:0 0 0 1px #bbb}
+  iframe{width:390px;height:760px;border:0;display:block}
 </style>
 </head>
 <body>
-  <div class="frame">
-    <iframe id="pv" title="mobile preview" src="./?lang=zh"></iframe>
+  <div class="row">
+    <div class="frame"><iframe id="pvZh" title="zh mobile preview" src="./?lang=zh"></iframe></div>
+    <div class="frame"><iframe id="pvEn" title="en mobile preview" src="./?lang=en"></iframe></div>
   </div>
   <script>
-    (function(){
-      var f = document.getElementById('pv');
-      f.addEventListener('load', function(){
-        try{
-          var d = f.contentDocument;
-          var el = d.getElementById('zh-lookup');
-          if(el){ f.contentWindow.scrollTo(0, el.offsetTop - 6); }
-        }catch(e){}
-      });
-    })();
+    function jump(f, id){
+      try{
+        var d = f.contentDocument;
+        var el = d.getElementById(id);
+        if(el){ f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.pageYOffset - 70); }
+      }catch(e){}
+    }
+    var zh = document.getElementById('pvZh');
+    var en = document.getElementById('pvEn');
+    zh.addEventListener('load', function(){ setTimeout(function(){ jump(zh, 'zh-lookup'); }, 400); });
+    en.addEventListener('load', function(){ setTimeout(function(){ jump(en, 'en-lookup'); }, 400); });
   </script>
 </body>
 </html>

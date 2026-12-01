@@ -30,7 +30,7 @@ gtag('config', 'G-LP3CJVE85C');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>韓國自由行 3 件事＋實戰 Q&amp;A — 退稅・逛街・地鐵換錢 | K-Vibe Seoul</title>
-<meta name="description" content="給台灣、香港朋友的韓國旅行實戰筆記：Olive Young 現場退稅、首爾三個逛街區、落地第一天必備，加上可搜尋的地鐵・公車・計程車・換錢・網卡・小費・便利商店・緊急電話 Q&amp;A。繁體中文，附英文版。">
+<meta name="description" content="給台灣、香港朋友的韓國旅行實戰筆記：Olive Young 現場退稅、首爾三個逛街區、落地第一天必備，加上可搜尋的地鐵・公車・計程車・換錢・網卡・小費・便利商店・緊急電話 Q&amp;A，以及外國人・多文化家庭的在地生活指南（1345・健保・垃圾・外國人登錄證）。繁體中文，附英文版。">
 <meta name="theme-color" content="#FAF5EC">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://studiogyeol.kr/korea/">
@@ -246,6 +246,10 @@ body[data-lang="en"] .only-ja{display:none!important}
   color:var(--gold-2);font-size:13px;font-weight:500;display:grid;place-items:center;margin-top:3px;
   font-family:"Cormorant Garamond",serif;
 }
+.items.wide .k{
+  width:auto;min-width:26px;height:auto;min-height:26px;padding:2px 8px;border-radius:999px;
+  font-size:11.5px;letter-spacing:.02em;white-space:nowrap;
+}
 .items > li > span > b{display:block;font-weight:500;color:var(--ink);margin-bottom:2px}
 .items span.d{color:var(--ink-2);font-weight:300;font-size:15px}
 .price{color:var(--gold-2);font-weight:500;white-space:nowrap}
@@ -407,6 +411,37 @@ body[data-lang="en"] .only-ja{display:none!important}
   .qa .bd{padding:13px 15px 16px}
 }
 
+/* ---------- living in Korea (05) ---------- */
+.hotlines{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hotline{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--warm-bg);border:1px solid #EFDFC0;border-radius:14px;padding:13px 16px;
+}
+.hotline .tel{
+  flex:none;min-width:118px;white-space:nowrap;
+  font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.25;
+  color:var(--gold-2);letter-spacing:.02em;
+}
+.hotline .tel a{color:inherit;border-bottom:1px solid rgba(176,138,79,.45)}
+.hotline .tel a:hover{text-decoration:none;border-color:var(--gold-2)}
+.hotline .tel small{
+  display:block;white-space:normal;margin-top:2px;
+  font-family:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+}
+.hotline .hb{flex:1;min-width:0;font-size:14.5px;line-height:1.68;color:var(--ink-2);font-weight:300}
+.hotline .hb b{display:block;font-weight:500;color:var(--ink);font-size:15px;margin-bottom:2px}
+.hotline .hb .kr{color:var(--ink-3);font-size:13px}
+@media (max-width:430px){
+  .hotline{flex-direction:column;gap:5px;padding:12px 14px}
+  .hotline .tel{min-width:0;font-size:18.5px}
+}
+.src{
+  margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:11.5px;line-height:1.65;color:var(--ink-3);font-weight:300;
+}
+.src a{color:var(--ink-3);border-bottom:1px solid rgba(176,138,79,.35)}
+.src a:hover{color:var(--gold-2);text-decoration:none}
+
 /* footer */
 .ft{margin-top:52px;border-top:1px solid var(--line);background:rgba(255,253,248,.6);padding:34px 0 40px}
 .ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -498,7 +533,7 @@ html{scroll-behavior:smooth}
       "name": "韓國的緊急電話是幾號？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "警察 112、消防與救護 119，都有外語通譯；旅遊問題打 1330（24 小時中文、英文）。"
+        "text": "警察 112、消防與救護 119，都有外語通譯；旅遊問題打 1330（24 小時中文、英文）；簽證、外國人登錄打 1345，多文化家庭與通譯服務打 1577-1366（24 小時、15 種語言）。"
       }
     },
     {
@@ -507,6 +542,22 @@ html{scroll-behavior:smooth}
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "機場鐵路直達車 ₩13,000（T1 43 分直達首爾站），一般車 ₩4,750 可刷 T-money；行李多可搭機場巴士或計程車。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "外國人什麼時候要加入韓國國民健康保險？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在韓國住滿 6 個月的外國人，若不是公司投保或扶養眷屬，自動成為地區加保者（2019 年 7 月 16 日起）；結婚移民 F-6、永住 F-5、非專業就業 E-9、留學 D-2・D-4 等從入境日起。留學生保費減 50%。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "外國人登錄證什麼時候要辦？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "停留超過 90 天，要在入境日起 90 天內到住處轄區的出入國・外國人廳辦理，手續費 35,000 韓元。有了登錄證才能用本人名義辦手機、開戶，並通過銀行與購物網站的本人認證。"
       }
     }
   ]
@@ -565,8 +616,9 @@ html{scroll-behavior:smooth}
         <li><a href="#zh-shopping"><span class="n">02</span>首爾逛街地圖</a></li>
         <li><a href="#zh-firstday"><span class="n">03</span>第一天必備</a></li>
         <li><a href="#zh-lookup"><span class="n">04</span>快速查找 Q&amp;A</a></li>
+        <li><a href="#zh-living"><span class="n">05</span>在地生活</a></li>
       </ul>
-      <p class="meta-line">繁體中文 · 2026 年 12 月整理 · 讀完約 5 分鐘 · 可搜尋</p>
+      <p class="meta-line">繁體中文 · 2026 年 12 月整理 · 讀完約 8 分鐘 · 可搜尋</p>
     </div>
   </section>
 
@@ -841,7 +893,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="緊急電話 紧急电话 緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120">
+        <details class="qa" data-keys="緊急電話 紧急电话 緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 danuri 多文化 多元文化 結婚移民 multicultural marriage">
           <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話與求助專線</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -849,6 +901,7 @@ html{scroll-behavior:smooth}
               <li><b>119 消防、救護</b>：有外語人員或三方通譯；講不清楚也可以改用 119 視訊或簡訊報案。</li>
               <li><b>1330 旅遊熱線</b>（韓國觀光公社）：24 小時，中文、英文、日文等；也能在 KakaoTalk 加「1330관광안내」用文字問。</li>
               <li><b>1345 外國人綜合安內中心</b>（法務部）：簽證、滯留問題，平日 09:00–22:00（18:00 後韓／英／中）。</li>
+              <li><b>1577-1366 多文化家庭諮詢（Danuri）</b>：結婚移民者、多文化家庭的生活、法律、通譯，365 天 24 小時、15 種語言。</li>
               <li><b>120 首爾茶山呼叫中心</b>：首爾生活問題，外語服務平日 09:00–18:00。</li>
               <li>東西掉在計程車上，收據留好，打 120 或 1330 問怎麼找；掉在地鐵站，直接找站務室。</li>
             </ul>
@@ -875,6 +928,112 @@ html{scroll-behavior:smooth}
         <b>找不到「<span data-qa-term></span>」</b>
         換個說法試試：地鐵、公車、計程車、換錢、網卡、小費、便利商店、緊急電話。<br>
         也可以打 <a href="tel:1330">1330</a>（24 小時中文・英文）。
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="zh-living">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>在韓國生活：外國人・多文化家庭必備</h2></div>
+      <p class="sec-sub">短期觀光用不到，但住下來一定會碰到——電話、健保、垃圾、外國人登錄證、買菜。每一項都以官方公告為準（2026 年 12 月整理）。</p>
+
+      <div class="card">
+        <h3><span class="ic">☎️</span>先把這 3 支電話存進手機</h3>
+        <ul class="hotlines">
+          <li class="hotline">
+            <span class="tel"><a href="tel:1345">1345</a><small>法務部</small></span>
+            <span class="hb"><b>外國人綜合指南中心</b>簽證、停留、外國人登錄、生活問題都問這裡。20 種語言，平日 09:00–22:00；18:00 以後只剩韓語、英語、中文。市話、手機都直撥 1345，按一般通話費計費。</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:15771366">1577-1366</a><small>多文化家庭</small></span>
+            <span class="hb"><b>Danuri 客服中心</b>結婚移民者、多文化家庭的生活、法律、緊急支援，也能做三方通譯（醫院、警察、銀行、區公所）。365 天 24 小時，15 種語言（2026 年 4 月起加入阿拉伯語、印尼語），免費。</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:02120">02-120</a><small>首爾市</small></span>
+            <span class="hb"><b>茶山呼叫中心</b>首爾生活的大小事：交通、自來水、地方稅、區公所業務。5 種語言（英・中・日・越・蒙），平日 09:00–18:00。撥 02-120 後按 9，再選語言；首爾以外請打各市・郡・區代表號。</span>
+          </li>
+        </ul>
+        <div class="note">
+          <h4>什麼事打哪一支</h4>
+          <ul>
+            <li><b>簽證、登錄證、停留期限</b>→ 1345，外國人的事一通電話問清楚。</li>
+            <li><b>聽不懂韓語、需要有人幫忙翻譯</b>→ 1577-1366，可以請他和醫院、警察三方通話。</li>
+            <li><b>房東、水電、垃圾、區公所</b>→ 120（首爾）或各地方政府代表號。</li>
+            <li><b>112 警察、119 消防救護</b>→ 請看 04 快速查找。</li>
+          </ul>
+        </div>
+        <p class="src">出處：<a href="https://www.moj.go.kr/moj/196/subview.do" target="_blank" rel="noopener">法務部 1345 介紹</a> · <a href="https://liveinkorea.kr/web/lay1/S1T40C44/contents.do" target="_blank" rel="noopener">Danuri 客服中心</a> · <a href="https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200020" target="_blank" rel="noopener">120 茶山呼叫中心 外語服務</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🏥</span>國民健康保險：住滿 6 個月就一定要加入</h3>
+        <p>從 2019 年 7 月 16 日起，在韓國住滿 6 個月的外國人，只要不是以公司員工或眷屬身分投保，就<b>自動</b>成為地區加保者——不是想不想保，是義務。</p>
+        <ul class="items wide">
+          <li><span class="k">6M</span><span><b>什麼時候開始</b><span class="d">一般從入境後滿 6 個月的隔天起算。結婚移民（F-6）、永住（F-5）、非專業就業（E-9）、留學（D-2・D-4）等是<b>入境日起</b>（留學生自 2021 年 3 月起適用）。這 6 個月內一次出國超過 30 天，回來要重新算。</span></span></li>
+          <li><span class="k">₩</span><span><b>保費怎麼算</b><span class="d">每月寄到家裡。按收入、財產計算；查不到時，以前一年度全體加保人平均保費為下限（F-5・F-6 家庭除外）。留學生減 50%，宗教（D-6）等減 30%。</span></span></li>
+          <li><span class="k">!</span><span><b>不繳會怎樣</b><span class="d">欠繳期間去醫院，健保完全不給付，要全額自費；也可能被限制停留期間延長。搬家、換簽證記得申報。</span></span></li>
+        </ul>
+        <p style="margin-top:16px"><b>看病怎麼走</b></p>
+        <ol class="steps">
+          <li><b>先到住家附近的診所（의원）。</b>感冒、腸胃炎、皮膚、耳鼻喉，先看內科、耳鼻喉科、家庭醫學科，掛號費最便宜。</li>
+          <li><b>需要大醫院時，請醫師開「診療委託書」（진료의뢰서）。</b>拿委託書再去上級綜合醫院（상급종합병원）。沒有委託書直接去大醫院門診，健保不給付、全額自費；急診、生產、牙科、家庭醫學科等例外。</li>
+          <li><b>處方箋拿到外面的藥局（약국）領藥。</b>韓國醫院只診療、不賣藥，醫院和藥局是分開的。</li>
+        </ol>
+        <p class="src">出處：<a href="https://www.nhis.or.kr/english/wbheaa02900m01.do" target="_blank" rel="noopener">國民健康保險公團 外國人投保</a> · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0102.html" target="_blank" rel="noopener">就醫程序（診療委託書）</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗑️</span>垃圾：一定要用「計量制垃圾袋」</h3>
+        <ul class="items wide">
+          <li><span class="k">袋</span><span><b>一般垃圾裝進 종량제 봉투</b><span class="d">在住家附近的超市、便利商店等指定販售處買。袋子上印著區・市名稱，別區的袋子常被拒收，價格也各區不同。</span></span></li>
+          <li><span class="k">廚</span><span><b>廚餘分開丟</b><span class="d">用廚餘專用袋、貼紙，或公寓的 RFID 廚餘機。把廚餘裝進一般塑膠袋丟，會被罰。</span></span></li>
+          <li><span class="k">分</span><span><b>資源回收不用垃圾袋</b><span class="d">塑膠、塑膠袋、紙、玻璃瓶、鐵鋁罐分開；內容物倒空、用水沖一下、瓶蓋和標籤拆掉。牛奶、果汁紙盒另外放。</span></span></li>
+          <li><span class="k">時</span><span><b>丟的時間每個社區不同</b><span class="d">看公寓公告、區公所網站，或問管理室。太早拿出去可能被拒收。</span></span></li>
+          <li><span class="k">大</span><span><b>家具、家電要先買貼紙</b><span class="d">大型廢棄物貼紙在區公所或網路買，貼上再預約排出。冰箱、洗衣機、電視有免費到府回收（1599-0903）。</span></span></li>
+        </ul>
+        <div class="note">
+          <h4>罰多少</h4>
+          <ul>
+            <li>沒分類、沒用規定的袋子、亂丟，依《廢棄物管理法》可罰 <b>100 萬韓元以下</b>。外國人也一樣。</li>
+          </ul>
+        </div>
+        <p class="src">出處：<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148928302" target="_blank" rel="noopener">政策簡報（法制處）生活廢棄物排放與罰則</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🪪</span>外國人登錄證（ARC）：韓國生活的萬用鑰匙</h3>
+        <p>停留超過 90 天，就要在入境日起 <b>90 天內</b>辦外國人登錄。沒有這張卡，開戶、辦手機、租房子都很難。</p>
+        <ol class="steps">
+          <li><b>上 Hi Korea 預約</b>（hikorea.go.kr，有英文、中文），選住處轄區的出入國・外國人廳。</li>
+          <li><b>帶護照、申請書、照片 1 張（3.5×4.5cm）、居住證明</b>（租約、宿舍提供確認書、水電費收據等）。17 歲以上要按指紋。</li>
+          <li><b>手續費 35,000 韓元</b>，現場付現或可證明現金繳納的方式。可現場領卡，也可寄到家裡。</li>
+        </ol>
+        <ul class="items wide" style="margin-top:14px">
+          <li><span class="k">證</span><span><b>和身分證同等效力</b><span class="d">依《出入國管理法》，外國人登錄證和韓國人的住民登錄證有相同效力。要隨身攜帶，沒帶可能被罰。2025 年 1 月起也能在手機領「行動登錄證」。</span></span></li>
+          <li><span class="k">話</span><span><b>用自己的名字辦手機</b><span class="d">有了 ARC 才能辦本人名義的門號（含 알뜰폰 廉價電信）。銀行 App、外送、購物網站的本人認證，核對的是電信公司登記的外國人登錄號碼。</span></span></li>
+          <li><span class="k">注</span><span><b>觀光 SIM 常常過不了認證</b><span class="d">用護照開的短期觀光門號，銀行、公家機關的本人認證多半不行。要辦正式門號，帶 ARC 正本跑一趟門市最快。</span></span></li>
+        </ul>
+        <p class="src">出處：<a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">Hi Korea</a> · <a href="https://www.moj.go.kr/bbs/moj/93/559234/artclView.do" target="_blank" rel="noopener">法務部 外國人登錄證說明</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🛒</span>買菜、清真、找同鄉：生活資訊從哪裡來</h3>
+        <ul class="items wide">
+          <li><span class="k">梨</span><span><b>首爾梨泰院</b><span class="d">6 號線梨泰院站。1976 年開院的韓國第一座清真寺「首爾中央聖院」就在這裡；周邊（우사단길）有韓國伊斯蘭中央會（KMF）認證的清真餐廳、清真肉鋪、清真超市。</span></span></li>
+          <li><span class="k">安</span><span><b>安山元谷洞</b><span class="d">2009 年指定的「多文化村特區」，韓國最大的外國人聚居地之一（特區人口約 2 萬人，其中外國人與外國籍同胞占 89%，2024 年 6 月）。安山站對面的多文化美食街有 12 個國家的餐廳，各國食材超市、外語銀行、手機行都在同一條街上。洽詢 1666-1234。</span></span></li>
+          <li><span class="k">家</span><span><b>住家附近的家族中心</b><span class="d">市・郡・區的 가족센터 提供多文化家庭韓國語課、通譯、諮詢，多為免費。外國人住民中心、居民中心（주민센터）也能問。</span></span></li>
+          <li><span class="k">網</span><span><b>線上的多語資訊</b><span class="d">Danuri 入口網（liveinkorea.kr）有各國語言的韓國生活指南；社會統合課程（socinet.go.kr）可以上韓國語和「韓國社會理解」課，對永住、歸化有幫助。</span></span></li>
+        </ul>
+        <p class="src">出處：<a href="https://korean.visitseoul.net/attractions/%EC%9D%B4%EC%8A%AC%EB%9E%8C-%EC%84%9C%EC%9A%B8%EC%A4%91%EC%95%99%EC%84%B1%EC%9B%90/KOP004863" target="_blank" rel="noopener">首爾官方觀光 首爾中央聖院</a> · <a href="https://www.ansan.go.kr/global/common/cntnts/selectContents.do?cntnts_id=C0001007" target="_blank" rel="noopener">安山市 多文化村特區</a> · <a href="https://www.immigration.go.kr/immigration/1571/subview.do" target="_blank" rel="noopener">法務部 社會統合 program</a></p>
+      </div>
+
+      <div class="note">
+        <h4>這一頁是給「住下來的人」</h4>
+        <ul>
+          <li>退稅、交通卡、逛街在 01–03；地鐵、計程車、換錢、網卡、緊急電話在 04。</li>
+          <li>規定會改。辦事前打 1345（有中文）確認一次最保險。</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -911,8 +1070,9 @@ html{scroll-behavior:smooth}
         <li><a href="#en-shopping"><span class="n">02</span>Where to shop</a></li>
         <li><a href="#en-firstday"><span class="n">03</span>Day-one essentials</a></li>
         <li><a href="#en-lookup"><span class="n">04</span>Quick answers</a></li>
+        <li><a href="#en-living"><span class="n">05</span>Living in Korea</a></li>
       </ul>
-      <p class="meta-line">English · Updated December 2026 · 5 min read · Searchable</p>
+      <p class="meta-line">English · Updated December 2026 · 8 min read · Searchable</p>
     </div>
   </section>
 
@@ -1187,7 +1347,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="emergency police ambulance fire 112 119 1330 1345 120 lost">
+        <details class="qa" data-keys="emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 danuri multicultural marriage immigrant lost">
           <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">Emergency and helpline numbers</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -1195,6 +1355,7 @@ html{scroll-behavior:smooth}
               <li><b>119 Fire and ambulance</b>: foreign-language staff or a three-way interpreter; you can also report by 119 video call or text.</li>
               <li><b>1330 Korea Travel Helpline</b>: 24 hours in Chinese, English, Japanese and more. You can also chat on KakaoTalk (“1330관광안내”).</li>
               <li><b>1345 Foreigner Information Center</b> (Ministry of Justice): visas and stay matters, weekdays 09:00–22:00 (Korean/English/Chinese after 18:00).</li>
+              <li><b>1577-1366 Danuri Helpline</b>: marriage migrants and multicultural families — living, legal and interpretation support, 24/7, 15 languages.</li>
               <li><b>120 Seoul Dasan Call Center</b>: everyday questions in Seoul, foreign-language service weekdays 09:00–18:00.</li>
               <li>Left something in a taxi? Keep the receipt and ask 120 or 1330 for help. Left it in a station? Go to the station office.</li>
             </ul>
@@ -1221,6 +1382,112 @@ html{scroll-behavior:smooth}
         <b>Nothing found for “<span data-qa-term></span>”</b>
         Try another word: subway, bus, taxi, money, SIM, tipping, convenience store, emergency.<br>
         Or call <a href="tel:1330">1330</a> (24 hours, Chinese and English).
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="en-living">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>Living in Korea: what residents actually need</h2></div>
+      <p class="sec-sub">Tourists never touch this. But once you stay, these five things come up — helplines, health insurance, rubbish, the ARC, and groceries. Every item is from official sources (as of December 2026).</p>
+
+      <div class="card">
+        <h3><span class="ic">☎️</span>Save these three numbers</h3>
+        <ul class="hotlines">
+          <li class="hotline">
+            <span class="tel"><a href="tel:1345">1345</a><small>Ministry of Justice</small></span>
+            <span class="hb"><b>Foreigner Information Center</b>Visas, stay, alien registration and everyday questions. 20 languages, weekdays 09:00–22:00; after 18:00 Korean, English and Chinese only. Dial 1345 from any phone, charged at normal call rates.</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:15771366">1577-1366</a><small>Multicultural families</small></span>
+            <span class="hb"><b>Danuri Helpline</b>Living, legal and emergency support for marriage migrants and multicultural families, plus three-way interpretation with a hospital, the police, a bank or a district office. 24/7, 15 languages (Arabic and Indonesian added April 2026), free.</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:02120">02-120</a><small>Seoul</small></span>
+            <span class="hb"><b>Dasan Call Center</b>Everyday Seoul questions: transport, water, local tax, district office business. Five languages (English, Chinese, Japanese, Vietnamese, Mongolian), weekdays 09:00–18:00. Dial 02-120, press 9, then pick a language. Outside Seoul, call your city or district office.</span>
+          </li>
+        </ul>
+        <div class="note">
+          <h4>Which number for what</h4>
+          <ul>
+            <li><b>Visa, ARC, length of stay</b> → 1345. One call settles most foreigner paperwork.</li>
+            <li><b>Can't speak Korean and need an interpreter</b> → 1577-1366. They can join a three-way call with a hospital or the police.</li>
+            <li><b>Landlord, utilities, rubbish, district office</b> → 120 in Seoul, or your local government office.</li>
+            <li><b>112 police, 119 fire and ambulance</b> → see Quick answers (04).</li>
+          </ul>
+        </div>
+        <p class="src">Sources: <a href="https://www.moj.go.kr/moj/196/subview.do" target="_blank" rel="noopener">Ministry of Justice — 1345</a> · <a href="https://liveinkorea.kr/web/lay1/S1T40C44/contents.do" target="_blank" rel="noopener">Danuri Helpline</a> · <a href="https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200020" target="_blank" rel="noopener">120 Dasan Call Center — foreign languages</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🏥</span>National Health Insurance: mandatory after six months</h3>
+        <p>Since 16 July 2019, any foreigner who has lived in Korea for six months — and is not insured through an employer or as a dependent — becomes a regional subscriber <b>automatically</b>. It is not optional.</p>
+        <ul class="items wide">
+          <li><span class="k">6M</span><span><b>When it starts</b><span class="d">Normally the day after you complete six months in Korea. Marriage migrants (F-6), permanent residents (F-5), non-professional workers (E-9) and students (D-2/D-4) start from the date of entry (students since March 2021). One trip abroad of more than 30 days inside those six months resets the clock.</span></span></li>
+          <li><span class="k">₩</span><span><b>What you pay</b><span class="d">A bill arrives at home each month, based on income and property. If these can't be verified, the previous year's average premium for all subscribers is charged as a floor (F-5/F-6 households excepted). Students (D-2/D-4) pay 50%, religious workers (D-6) and some others 30%.</span></span></li>
+          <li><span class="k">!</span><span><b>If you don't pay</b><span class="d">While in arrears you get no cover at all — you pay the full bill — and your stay extension can be restricted. Report a move or a visa change.</span></span></li>
+        </ul>
+        <p style="margin-top:16px"><b>How to see a doctor</b></p>
+        <ol class="steps">
+          <li><b>Start at a neighbourhood clinic (의원).</b> Colds, stomach bugs, skin, ear-nose-throat — internal medicine, ENT or family medicine is the cheapest way in.</li>
+          <li><b>Need a bigger hospital? Ask for a referral letter (진료의뢰서).</b> Take it to the tertiary general hospital (상급종합병원). Without one, an outpatient visit there is not covered at all — you pay 100%. Emergencies, childbirth, dentistry and family medicine are exceptions.</li>
+          <li><b>Take the prescription to a pharmacy (약국) outside the hospital.</b> Korean hospitals don't dispense medicine; clinics and pharmacies are separate.</li>
+        </ol>
+        <p class="src">Sources: <a href="https://www.nhis.or.kr/english/wbheaa02900m01.do" target="_blank" rel="noopener">NHIS — health insurance for foreigners</a> · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0102.html" target="_blank" rel="noopener">NHIS — care process and referral</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗑️</span>Rubbish: the paid bag is not optional</h3>
+        <ul class="items wide">
+          <li><span class="k">Bag</span><span><b>General rubbish goes in a volume-rate bag (종량제 봉투)</b><span class="d">Buy it at a designated seller — a supermarket or convenience store near you. The bag carries your district or city name; another district's bag is often refused, and prices differ by district.</span></span></li>
+          <li><span class="k">Food</span><span><b>Food waste goes separately</b><span class="d">A food-waste bag, a sticker, or the RFID bin in your apartment. Food waste in an ordinary plastic bag gets fined.</span></span></li>
+          <li><span class="k">Sort</span><span><b>Recycling needs no bag</b><span class="d">Plastic, plastic film, paper, glass bottles and cans — empty, rinse, remove caps and labels. Milk and juice cartons go out with paper, kept apart.</span></span></li>
+          <li><span class="k">When</span><span><b>Days and times differ by neighbourhood</b><span class="d">Check the apartment noticeboard, the district website, or ask the management office. Put it out too early and it may be left behind.</span></span></li>
+          <li><span class="k">Big</span><span><b>Furniture and appliances need a sticker first</b><span class="d">Buy a bulky-waste sticker at the district office or online, attach it, then book collection. Fridges, washing machines and TVs are collected free (1599-0903).</span></span></li>
+        </ul>
+        <div class="note">
+          <h4>The fine</h4>
+          <ul>
+            <li>Waste put out without sorting or in the wrong bag can bring a fine of up to <b>₩1,000,000</b> under the Waste Management Act. Foreign residents are no exception.</li>
+          </ul>
+        </div>
+        <p class="src">Source: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148928302" target="_blank" rel="noopener">Korea Policy Briefing — household waste rules and penalties</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🪪</span>The ARC: your key to everything else</h3>
+        <p>Stay longer than 90 days and you must register as an alien <b>within 90 days of arrival</b>. Without the card, opening an account, getting a phone or signing a lease is hard.</p>
+        <ol class="steps">
+          <li><b>Book on Hi Korea</b> (hikorea.go.kr — English and Chinese available) at the immigration office for your address.</li>
+          <li><b>Bring your passport, the application form, one photo (3.5×4.5 cm) and proof of address</b> (lease, dormitory confirmation, utility bill). Fingerprints from age 17.</li>
+          <li><b>Fee ₩35,000</b>, paid in cash or by proof of cash payment. Collect the card there or have it posted to you.</li>
+        </ol>
+        <ul class="items wide" style="margin-top:14px">
+          <li><span class="k">ID</span><span><b>Same legal force as a Korean ID card</b><span class="d">Under the Immigration Act the ARC carries the same effect as a resident registration card. Carry it; not carrying it can be fined. Since January 2025 you can also hold a mobile ARC.</span></span></li>
+          <li><span class="k">Tel</span><span><b>Get a phone in your own name</b><span class="d">With an ARC you can open a proper number, MVNOs (알뜰폰) included. Bank apps, delivery and shopping sites verify you against the alien registration number held by the carrier.</span></span></li>
+          <li><span class="k">Note</span><span><b>Tourist SIMs usually fail that check</b><span class="d">A short-stay SIM opened on a passport generally can't pass bank or government identity checks. For a real number, take your ARC to a carrier shop once — it's the fastest route.</span></span></li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">Hi Korea</a> · <a href="https://www.moj.go.kr/bbs/moj/93/559234/artclView.do" target="_blank" rel="noopener">Ministry of Justice — alien registration card</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🛒</span>Halal, groceries and finding your people</h3>
+        <ul class="items wide">
+          <li><span class="k">Ita</span><span><b>Itaewon, Seoul</b><span class="d">Line 6, Itaewon Station. The Seoul Central Mosque, Korea's first, opened here in 1976. Around it (Usadan-ro 10-gil) are KMF-certified halal restaurants, halal butchers and halal groceries.</span></span></li>
+          <li><span class="k">Ans</span><span><b>Ansan, Won-gok-dong</b><span class="d">Designated a Multicultural Village Special Zone in 2009 and one of Korea's largest foreign communities — about 89% of the zone's residents are foreign nationals or overseas Korean nationals (June 2024). The food street opposite Ansan Station has restaurants from 12 countries, plus groceries, foreign-language banks and phone shops. Enquiries 1666-1234.</span></span></li>
+          <li><span class="k">Fam</span><span><b>The family centre near you</b><span class="d">Your city or district family centre (가족센터) runs Korean classes, translation and counselling for multicultural families, mostly free. Foreign-resident centres and the local 주민센터 can help too.</span></span></li>
+          <li><span class="k">Web</span><span><b>Multilingual guides online</b><span class="d">The Danuri portal (liveinkorea.kr) has life guides in many languages; the Social Integration Program (socinet.go.kr) offers Korean and “Understanding Korean Society” courses that count toward permanent residence and naturalisation.</span></span></li>
+        </ul>
+        <p class="src">Sources: <a href="https://korean.visitseoul.net/attractions/%EC%9D%B4%EC%8A%AC%EB%9E%8C-%EC%84%9C%EC%9A%B8%EC%A4%91%EC%95%99%EC%84%B1%EC%9B%90/KOP004863" target="_blank" rel="noopener">Visit Seoul — Seoul Central Mosque</a> · <a href="https://www.ansan.go.kr/global/common/cntnts/selectContents.do?cntnts_id=C0001007" target="_blank" rel="noopener">Ansan — Multicultural Village Special Zone</a> · <a href="https://www.immigration.go.kr/immigration/1571/subview.do" target="_blank" rel="noopener">Ministry of Justice — Social Integration Program</a></p>
+      </div>
+
+      <div class="note">
+        <h4>This section is for people who stay</h4>
+        <ul>
+          <li>Tax refunds, transit cards and shopping are in 01–03; subway, taxis, money, SIMs and emergency numbers are in 04.</li>
+          <li>Rules change. One call to 1345 (Chinese available) before you act is the safest check.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1257,8 +1524,9 @@ html{scroll-behavior:smooth}
         <li><a href="#ja-shopping"><span class="n">02</span>ソウルの買い物マップ</a></li>
         <li><a href="#ja-firstday"><span class="n">03</span>初日にそろえるもの</a></li>
         <li><a href="#ja-lookup"><span class="n">04</span>すぐ探せる Q&amp;A</a></li>
+        <li><a href="#ja-living"><span class="n">05</span>暮らしの基本</a></li>
       </ul>
-      <p class="meta-line">日本語 · 2026年12月更新 · 読了約5分 · 検索できます</p>
+      <p class="meta-line">日本語 · 2026年12月更新 · 読了約8分 · 検索できます</p>
     </div>
   </section>
 
@@ -1533,7 +1801,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="緊急電話 緊急 警察 救急車 消防 紛失 安全 助け emergency police ambulance fire 112 119 1330 1345 120">
+        <details class="qa" data-keys="緊急電話 緊急 警察 救急車 消防 紛失 安全 助け emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 danuri 多文化 結婚移民 multicultural">
           <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話と相談窓口</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -1541,6 +1809,7 @@ html{scroll-behavior:smooth}
               <li><b>119 消防・救急</b>：外国語のスタッフか三者通訳。うまく話せないときは 119 の映像通報やメッセージ通報も使えます。</li>
               <li><b>1330 観光ホットライン</b>（韓国観光公社）：24時間、中国語・英語・日本語など。KakaoTalk で「1330관광안내」を追加して文字で聞くこともできます。</li>
               <li><b>1345 外国人総合案内センター</b>（法務部）：ビザ・滞在の相談、平日 09:00〜22:00（18時以降は韓国語／英語／中国語）。</li>
+              <li><b>1577-1366 多文化家族相談（Danuri）</b>：結婚移民者・多文化家族の生活、法律、通訳。365日24時間、15言語。</li>
               <li><b>120 ソウル茶山コールセンター</b>：ソウルでの暮らしの質問、外国語対応は平日 09:00〜18:00。</li>
               <li>タクシーに忘れ物をしたらレシートを取り置き、120 か 1330 に聞く。駅なら駅務室へ直接。</li>
             </ul>
@@ -1567,6 +1836,112 @@ html{scroll-behavior:smooth}
         <b>「<span data-qa-term></span>」は見つかりませんでした</b>
         別の言葉で：地下鉄、バス、タクシー、両替、SIM、チップ、コンビニ、緊急電話。<br>
         または <a href="tel:1330">1330</a>（24時間、中国語・英語・日本語）へ。
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="ja-living">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>韓国で暮らす：外国人・多文化家族のための基本</h2></div>
+      <p class="sec-sub">観光では使わないけれど、住み始めると必ず出てくる5つ——電話、健康保険、ごみ、外国人登録証、食材の買い方。すべて公式の案内にもとづいています（2026年12月時点）。</p>
+
+      <div class="card">
+        <h3><span class="ic">☎️</span>まずこの3つの番号を保存</h3>
+        <ul class="hotlines">
+          <li class="hotline">
+            <span class="tel"><a href="tel:1345">1345</a><small>法務部</small></span>
+            <span class="hb"><b>外国人総合案内センター</b>ビザ、滞在、外国人登録、生活の相談。20言語、平日09:00〜22:00（18時以降は韓国語・英語・中国語のみ）。固定電話・携帯から局番なしで1345。通常の通話料がかかります。</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:15771366">1577-1366</a><small>多文化家族</small></span>
+            <span class="hb"><b>Danuriコールセンター</b>結婚移民者・多文化家族の生活、法律、緊急支援。病院・警察・銀行・住民センターとの三者通訳も頼めます。365日24時間、15言語（2026年4月からアラビア語・インドネシア語を追加）、無料。</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:02120">02-120</a><small>ソウル市</small></span>
+            <span class="hb"><b>茶山コールセンター</b>交通、水道、地方税、区役所の手続きなど、ソウルの暮らし全般。5言語（英・中・日・ベトナム・モンゴル）、平日09:00〜18:00。02-120で9番、次に言語を選びます。ソウル以外は各市・郡・区の代表番号へ。</span>
+          </li>
+        </ul>
+        <div class="note">
+          <h4>どれに電話する？</h4>
+          <ul>
+            <li><b>ビザ・登録証・滞在期間</b>→ 1345。外国人の手続きはまずここ。</li>
+            <li><b>韓国語がわからない、通訳してほしい</b>→ 1577-1366。病院や警察との三者通話も頼めます。</li>
+            <li><b>大家、水道・電気、ごみ、区役所</b>→ 120（ソウル）か自治体の代表番号。</li>
+            <li><b>112 警察、119 消防・救急</b>→ 04 のすぐ探せる Q&amp;A へ。</li>
+          </ul>
+        </div>
+        <p class="src">出典：<a href="https://www.moj.go.kr/moj/196/subview.do" target="_blank" rel="noopener">法務部 1345</a> · <a href="https://liveinkorea.kr/web/lay1/S1T40C44/contents.do" target="_blank" rel="noopener">Danuriコールセンター</a> · <a href="https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200020" target="_blank" rel="noopener">120 茶山コールセンター 外国語対応</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🏥</span>国民健康保険：6か月住めば加入義務</h3>
+        <p>2019年7月16日から、韓国に6か月以上住む外国人は、会社の保険や扶養に入っていない場合、地域加入者として<b>自動的に</b>加入します。任意ではありません。</p>
+        <ul class="items wide">
+          <li><span class="k">6M</span><span><b>いつから</b><span class="d">通常は入国から6か月たった日の翌日から。結婚移民（F-6）、永住（F-5）、非専門就業（E-9）、留学（D-2・D-4）などは<b>入国日から</b>（留学生は2021年3月から）。この6か月の間に30日を超える出国をすると、数え直しになります。</span></span></li>
+          <li><span class="k">₩</span><span><b>保険料</b><span class="d">毎月自宅に請求が届きます。所得と財産で計算し、確認できない場合は前年度の全加入者の平均保険料が下限になります（F-5・F-6の世帯を除く）。留学生は50%、宗教（D-6）などは30%減。</span></span></li>
+          <li><span class="k">!</span><span><b>払わないと</b><span class="d">滞納中は病院で保険が使えず全額自己負担。滞在期間の延長が制限されることもあります。引っ越し・ビザ変更は届け出を。</span></span></li>
+        </ul>
+        <p style="margin-top:16px"><b>病院のかかり方</b></p>
+        <ol class="steps">
+          <li><b>まず近所のクリニック（의원）へ。</b>風邪、胃腸炎、皮膚、耳鼻咽喉は、内科・耳鼻咽喉科・家庭医学科が一番安い。</li>
+          <li><b>大きな病院が必要なら「診療依頼書（진료의뢰서）」をもらう。</b>持って上級総合病院（상급종합병원）へ。依頼書なしで外来にかかると保険がきかず全額自己負担。救急、出産、歯科、家庭医学科などは例外です。</li>
+          <li><b>処方箋は病院の外の薬局（약국）へ。</b>韓国は病院と薬局が分かれていて、病院では薬を出しません。</li>
+        </ol>
+        <p class="src">出典：<a href="https://www.nhis.or.kr/english/wbheaa02900m01.do" target="_blank" rel="noopener">国民健康保険公団 外国人加入</a> · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0102.html" target="_blank" rel="noopener">受診の手順（診療依頼書）</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗑️</span>ごみ：指定の有料袋が必須</h3>
+        <ul class="items wide">
+          <li><span class="k">袋</span><span><b>一般ごみは従量制ごみ袋（종량제 봉투）</b><span class="d">近所のスーパーやコンビニなど指定販売所で買います。袋に区・市の名前が入っていて、他の区の袋は受け取ってもらえないことが多い。価格も地域で違います。</span></span></li>
+          <li><span class="k">生</span><span><b>生ごみは別</b><span class="d">専用袋、シール、マンションのRFID生ごみ機。普通のビニール袋に入れると罰金です。</span></span></li>
+          <li><span class="k">分</span><span><b>リサイクルは袋に入れない</b><span class="d">プラスチック、ビニール、紙、びん、缶を分ける。中身を空けて洗い、ふたとラベルを外す。牛乳・ジュースの紙パックは紙類と分けて出します。</span></span></li>
+          <li><span class="k">時</span><span><b>出す曜日と時間は地域ごと</b><span class="d">マンションの掲示、区のホームページ、管理室で確認。早く出しすぎると回収されないことがあります。</span></span></li>
+          <li><span class="k">大</span><span><b>家具・家電は先にステッカー</b><span class="d">大型ごみステッカーを区役所かネットで買って貼り、収集を予約。冷蔵庫・洗濯機・テレビは無料訪問回収（1599-0903）。</span></span></li>
+        </ul>
+        <div class="note">
+          <h4>罰則</h4>
+          <ul>
+            <li>分別をしない、決められた袋を使わない、捨て場所を守らない場合は、廃棄物管理法により<b>100万ウォン以下</b>の過料。外国人も同じです。</li>
+          </ul>
+        </div>
+        <p class="src">出典：<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148928302" target="_blank" rel="noopener">政策ブリーフィング（法制処）生活ごみの排出と罰則</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🪪</span>外国人登録証（ARC）：暮らしの万能キー</h3>
+        <p>90日を超えて滞在するなら、入国日から<b>90日以内</b>に外国人登録が必要です。このカードがないと、口座開設、携帯の契約、部屋の契約が難しくなります。</p>
+        <ol class="steps">
+          <li><b>Hi Korea（hikorea.go.kr、英語・中国語あり）で予約</b>し、住まいの管轄の出入国・外国人庁へ。</li>
+          <li><b>パスポート、申請書、写真1枚（3.5×4.5cm）、住所を証明する書類</b>（賃貸契約書、寮の確認書、公共料金の領収書など）。17歳以上は指紋。</li>
+          <li><b>手数料35,000ウォン</b>。現金または現金納付を証明するもので。その場で受け取るか、自宅に郵送されます。</li>
+        </ol>
+        <ul class="items wide" style="margin-top:14px">
+          <li><span class="k">証</span><span><b>住民登録証と同じ効力</b><span class="d">出入国管理法により、外国人登録証は韓国人の住民登録証と同じ効力を持ちます。常に携帯し、持っていないと過料の対象。2025年1月からはスマホの「モバイル外国人登録証」も使えます。</span></span></li>
+          <li><span class="k">話</span><span><b>自分の名義で携帯を契約</b><span class="d">ARCがあれば本人名義の番号を持てます（알뜰폰＝格安SIMも）。銀行アプリ、配達、ショッピングの本人認証は、通信会社に登録された外国人登録番号で照合されます。</span></span></li>
+          <li><span class="k">注</span><span><b>観光SIMは認証が通りにくい</b><span class="d">パスポートで開いた短期の観光番号は、銀行・公共機関の本人認証が通らないことが多い。正式な番号が要るなら、ARCを持って一度ショップへ行くのが一番早い。</span></span></li>
+        </ul>
+        <p class="src">出典：<a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">Hi Korea</a> · <a href="https://www.moj.go.kr/bbs/moj/93/559234/artclView.do" target="_blank" rel="noopener">法務部 外国人登録証の説明</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🛒</span>ハラル、食材、コミュニティ</h3>
+        <ul class="items wide">
+          <li><span class="k">梨</span><span><b>ソウル・梨泰院（イテウォン）</b><span class="d">6号線梨泰院駅。1976年に開院した韓国最古のモスク「ソウル中央聖院」があります。周辺（ウサダンキル）に、韓国イスラム中央会（KMF）認証のハラル料理店、ハラル精肉店、ハラルスーパー。</span></span></li>
+          <li><span class="k">安</span><span><b>安山（アンサン）元谷洞（ウォンゴクドン）</b><span class="d">2009年に多文化村特区に指定された、韓国最大級の外国人の集住地域（特区人口の約89%が外国人・外国国籍同胞、2024年6月）。安山駅の向かいの多文化フードストリートには12か国の飲食店、食材スーパー、外国語の銀行、携帯ショップが並びます。問い合わせ 1666-1234。</span></span></li>
+          <li><span class="k">家</span><span><b>近所の家族センター</b><span class="d">市・郡・区の 가족센터 では、多文化家族向けの韓国語講座、通訳、相談を無料で提供。外国人住民センターや住民センター（주민센터）でも相談できます。</span></span></li>
+          <li><span class="k">網</span><span><b>オンラインの多言語ガイド</b><span class="d">Danuriポータル（liveinkorea.kr）に多言語の生活ガイド。社会統合プログラム（socinet.go.kr）では韓国語と「韓国社会の理解」を学べ、永住・帰化に役立ちます。</span></span></li>
+        </ul>
+        <p class="src">出典：<a href="https://korean.visitseoul.net/attractions/%EC%9D%B4%EC%8A%AC%EB%9E%8C-%EC%84%9C%EC%9A%B8%EC%A4%91%EC%95%99%EC%84%B1%EC%9B%90/KOP004863" target="_blank" rel="noopener">ソウル公式観光 ソウル中央聖院</a> · <a href="https://www.ansan.go.kr/global/common/cntnts/selectContents.do?cntnts_id=C0001007" target="_blank" rel="noopener">安山市 多文化村特区</a> · <a href="https://www.immigration.go.kr/immigration/1571/subview.do" target="_blank" rel="noopener">法務部 社会統合プログラム</a></p>
+      </div>
+
+      <div class="note">
+        <h4>このページは「住む人」のため</h4>
+        <ul>
+          <li>免税・交通カード・買い物は01〜03、地下鉄・タクシー・両替・SIM・緊急電話は04へ。</li>
+          <li>制度は変わります。動く前に1345（中国語あり）で一度確認するのが確実です。</li>
+        </ul>
       </div>
     </div>
   </section>

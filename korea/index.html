@@ -755,7 +755,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120">
+        <details class="qa" data-keys="緊急電話 紧急电话 緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120">
           <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話與求助專線</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -1232,14 +1232,30 @@ html{scroll-behavior:smooth}
     var tokens = q ? q.split(' ') : [];
     var cards = block.querySelectorAll('.qa');
     var shown = 0;
+    var hitMap = {};
+
+    if(tokens.length){
+      /* first pass: keywords only, so a tag lands on exactly its card */
+      for(var a = 0; a < cards.length; a++){
+        var keys = norm(cards[a].getAttribute('data-keys') || '');
+        for(var b = 0; b < tokens.length; b++){
+          if(keys.indexOf(tokens[b]) > -1){ hitMap[a] = 1; break; }
+        }
+      }
+      /* second pass: full card text, only when the keywords found nothing */
+      if(!Object.keys(hitMap).length){
+        for(var a2 = 0; a2 < cards.length; a2++){
+          var body = norm(cards[a2].textContent || '');
+          for(var b2 = 0; b2 < tokens.length; b2++){
+            if(body.indexOf(tokens[b2]) > -1){ hitMap[a2] = 1; break; }
+          }
+        }
+      }
+    }
 
     for(var i = 0; i < cards.length; i++){
       var card = cards[i];
-      var hay = norm((card.getAttribute('data-keys') || '') + ' ' + card.textContent);
-      var hit = tokens.length === 0;
-      for(var j = 0; j < tokens.length; j++){
-        if(hay.indexOf(tokens[j]) > -1){ hit = true; }
-      }
+      var hit = tokens.length === 0 || hitMap[i];
       if(hit){
         shown++;
         card.hidden = false;

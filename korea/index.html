@@ -1623,7 +1623,8 @@ html{scroll-behavior:smooth}
 
   function setLang(lang, remember){
     if(LANGS.indexOf(lang) < 0) lang = 'zh';
-    window.__koreaPrevLang = document.body.getAttribute('data-lang') || 'zh';
+    var prev = document.body.getAttribute('data-lang') || 'zh';
+    window.__koreaPrevLang = prev;
     document.body.setAttribute('data-lang', lang);
     document.documentElement.lang = HTML_LANG[lang];
     blocks.forEach(function(el){ el.hidden = el.getAttribute('data-lang-block') !== lang; });

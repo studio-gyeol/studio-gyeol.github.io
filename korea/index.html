@@ -36,6 +36,7 @@ gtag('config', 'G-LP3CJVE85C');
 <link rel="canonical" href="https://studiogyeol.kr/korea/">
 <link rel="alternate" hreflang="zh-Hant" href="https://studiogyeol.kr/korea/">
 <link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://studiogyeol.kr/korea/?lang=ko">
 <link rel="alternate" hreflang="ja" href="https://studiogyeol.kr/korea/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/">
 <meta property="og:type" content="article">
@@ -113,21 +114,26 @@ a:hover{text-decoration:underline}
   padding:6px 13px;border-radius:999px;cursor:pointer;line-height:1.2;
 }
 .lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(94,72,38,.14)}
-body[data-lang="en"] .only-zh,
-body[data-lang="ja"] .only-zh,
-body[data-lang="ja"] .only-en,
-body[data-lang="zh"] .only-en,
-body[data-lang="zh"] .only-ja,
-body[data-lang="en"] .only-ja{display:none!important}
+body[data-lang="en"] .only-zh,body[data-lang="en"] .only-ko,
+body[data-lang="ja"] .only-zh,body[data-lang="ja"] .only-ko,
+body[data-lang="zh"] .only-en,body[data-lang="zh"] .only-ko,
+body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"] .only-ja{display:none!important}
 @media (max-width:430px){
-  .hdr .bar{gap:8px}
+  .hdr .bar{gap:6px}
   .brand span.sep,.brand span.sub{display:none}
-  .brand b{font-size:14.5px}
-  .lang button{padding:6px 9px;font-size:12px}
+  .brand b{font-size:14px}
+  .lang{gap:1px;padding:2px}
+  .lang button{padding:6px 8px;font-size:11.5px;letter-spacing:0}
+}
+@media (max-width:374px){
+  .brand b{font-size:12.5px}
+  .lang button{padding:5px 6px;font-size:11px}
 }
 
 /* ---------- hero ---------- */
-.hero{padding:46px 0 12px}
+.hero{padding:38px 0 12px}
+.hero .stamp{margin-bottom:0}
+.hero .guide{margin:16px 0 0}
 .stamp{
   display:inline-flex;align-items:center;gap:8px;
   font-family:"Cormorant Garamond",serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
@@ -197,8 +203,25 @@ body[data-lang="en"] .only-ja{display:none!important}
 .guide.playing .gplay{background:var(--gold);color:#fff;border-color:var(--gold)}
 .guide.playing .gplay .eq{display:inline-flex}
 .guide .hint{margin:0;font-size:11px;line-height:1.55;color:var(--ink-3);font-weight:300}
+.gplay{position:relative;white-space:nowrap}
+.gyoutube{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.01em;
+  color:#fff;background:#D0342C;border:1px solid #D0342C;border-radius:999px;
+  padding:7px 14px;box-shadow:0 4px 12px rgba(208,52,44,.20);
+}
+.gyoutube:hover{background:#B32A23;border-color:#B32A23;color:#fff;text-decoration:none}
+.gyoutube svg{width:15px;height:11px;flex:none;fill:currentColor}
+.guide .foot .tap{
+  display:inline-block;font-size:15px;line-height:1;transform-origin:50% 80%;
+  animation:tapbob 1.8s ease-in-out infinite;
+}
+.guide .foot .gyoutube .tap{animation-delay:.5s}
+@keyframes tapbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(5deg)}}
+.guide.playing .gplay .tap{display:none}
+.guide .foot .hint{flex-basis:100%;margin-top:1px}
 @media (max-width:430px){
-  .guide{gap:11px;padding:12px 13px;margin-top:20px}
+  .guide{gap:11px;padding:12px 13px;margin-top:16px}
   .guide .av{width:54px;height:54px}
   .guide .say{font-size:13px;padding:9px 11px}
   .guide .hint{font-size:10.5px}
@@ -209,6 +232,8 @@ body[data-lang="en"] .only-ja{display:none!important}
 [data-lang-block="ja"] .qa>summary,[data-lang-block="ja"] .place h3,
 [data-lang-block="ja"] .empty b{font-family:"Noto Serif JP","Noto Serif TC",serif}
 [data-lang-block="ja"] .say{letter-spacing:0}
+/* Korean typography */
+[data-lang-block="ko"] .say,[data-lang-block="ko"] .sec-sub,[data-lang-block="ko"] .card p{letter-spacing:0;word-break:keep-all}
 
 /* ---------- sections ---------- */
 .sec{padding:40px 0 6px;scroll-margin-top:72px}
@@ -442,6 +467,56 @@ body[data-lang="en"] .only-ja{display:none!important}
 .src a{color:var(--ink-3);border-bottom:1px solid rgba(176,138,79,.35)}
 .src a:hover{color:var(--gold-2);text-decoration:none}
 
+
+/* ---------- 요청·의견 남기기 ---------- */
+.fb{margin-top:26px}
+.fb .fb-lead{margin:0 0 14px;color:var(--ink-2);font-weight:300;font-size:15px}
+.fb textarea{
+  width:100%;font:inherit;font-size:15px;line-height:1.62;color:var(--ink);
+  background:#FFFAF0;border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;min-height:92px;resize:vertical;
+}
+.fb textarea::placeholder{color:var(--ink-3);font-weight:300}
+.fb textarea:focus,.fb input[type="email"]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,79,.14)}
+.fb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fb-mic{
+  appearance:none;font:inherit;font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;
+  color:var(--gold-2);background:#fff;border:1px solid var(--gold);border-radius:999px;padding:8px 14px;
+}
+.fb-mic:hover{background:var(--gold);color:#fff}
+.fb-mic[aria-pressed="true"]{background:#D0342C;border-color:#D0342C;color:#fff;animation:micpulse 1.5s ease-out infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(208,52,44,.35)}70%{box-shadow:0 0 0 9px rgba(208,52,44,0)}100%{box-shadow:0 0 0 0 rgba(208,52,44,0)}}
+.fb-mic-hint{flex:1;min-width:0;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+.fb input[type="email"]{
+  display:block;width:100%;margin-top:10px;font:inherit;font-size:15px;color:var(--ink);
+  background:#FFFAF0;border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+}
+.fb input::placeholder{color:var(--ink-3);font-weight:300}
+.fb-actions{margin-top:14px}
+.fb-send{
+  appearance:none;font:inherit;font-size:14.5px;cursor:pointer;
+  background:var(--ink);color:#FBF6EC;border:1px solid var(--ink);border-radius:999px;padding:11px 24px;
+}
+.fb-send:hover{background:#3A332B}
+.fb-send[disabled]{opacity:.6;cursor:default}
+.fb-msg{margin:0;font-size:12.5px;line-height:1.6;color:#A4462F;font-weight:300}
+.fb-form[hidden]{display:none!important}
+.fb-done{background:var(--warm-bg);border:1px solid #EFDFC0;border-left:3px solid var(--gold);border-radius:14px;padding:16px 18px}
+.fb-done p{margin:0;color:var(--ink-2);font-weight:300;font-size:15px}
+.fb-done b{color:var(--ink);font-weight:500}
+@media (max-width:430px){
+  .fb-mic-hint{flex-basis:100%}
+}
+
+/* price table */
+.ptable{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14.5px}
+.ptable caption{caption-side:top;text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
+.ptable th{text-align:left;font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:.04em;border-bottom:1px solid var(--line);padding:0 0 6px}
+.ptable th:last-child{text-align:right}
+.ptable td{padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink-2);font-weight:300;vertical-align:top}
+.ptable td:last-child{white-space:nowrap;text-align:right;color:var(--gold-2);font-weight:500;padding-left:12px}
+.ptable tr:last-child td{border-bottom:0}
+.ptable .cat{display:inline-block;font-size:10px;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-right:7px;white-space:nowrap}
 /* footer */
 .ft{margin-top:52px;border-top:1px solid var(--line);background:rgba(255,253,248,.6);padding:34px 0 40px}
 .ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -566,7 +641,7 @@ html{scroll-behavior:smooth}
 </head>
 <body data-lang="zh">
 
-<a class="skip" href="#main"><span class="only-zh">跳到主要內容</span><span class="only-en">Skip to content</span><span class="only-ja">コンテンツへ</span></a>
+<a class="skip" href="#main"><span class="only-zh">跳到主要內容</span><span class="only-en">Skip to content</span><span class="only-ja">コンテンツへ</span><span class="only-ko">본문으로 건너뛰기</span></a>
 
 <header class="hdr">
   <div class="wrap bar">
@@ -577,6 +652,7 @@ html{scroll-behavior:smooth}
       <span class="sub">결 GYEOL</span>
     </a>
     <div class="lang" role="group" aria-label="語言 / Language">
+      <button type="button" data-set-lang="ko" aria-pressed="false" lang="ko">한국어</button>
       <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-Hant">繁中</button>
       <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
       <button type="button" data-set-lang="ja" aria-pressed="false" lang="ja">日本語</button>
@@ -592,8 +668,6 @@ html{scroll-behavior:smooth}
   <section class="hero">
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
-      <h1>第一次來韓國，<br>先把這 <span class="em">3</span> 件事收好。</h1>
-      <p class="lead">買什麼、去哪裡逛、落地第一天要先辦什麼。<br>不是廣告清單，是<b>在首爾生活的人真的會用的方法</b>。</p>
       <div class="guide" data-guide data-audio="audio/guide-zh-tw.mp3" data-lang-name="zh">
         <div class="av">
           <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
@@ -601,16 +675,24 @@ html{scroll-behavior:smooth}
         </div>
         <div class="bd">
           <p class="tag"><i aria-hidden="true"></i>AI 語音導覽 · 虛擬角色，非真人</p>
-          <p class="say">歡迎來到韓國旅行指南！這裡幫你整理了 Olive Young 現場退稅、首爾逛街地圖，往下滑還能直接搜尋地鐵、公車、計程車、換錢和緊急電話。請在下方點選標籤或輸入關鍵字，馬上找到需要的資訊！最後，如果你訂閱 <a href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">K-Vibe Seoul 的 YouTube 頻道</a>，順手按個讚（免費），就能看到更多韓國旅行的實用資訊！</p>
+          <p class="say">你好，歡迎來到韓國旅行指南！<b>1 號</b> Olive Young 購物・現場退稅，<b>2 號</b>聖水洞・弘大等首爾逛街地圖，<b>3 號</b>第一天必備的交通卡和地圖 App，<b>4 號</b>地鐵・公車・換錢・緊急電話快速搜尋，<b>5 號</b>在韓國居住・多文化家庭的生活資訊 — 點下面的號碼或搜尋框就能馬上找到。也歡迎訂閱 YouTube、按個讚（免費）！</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 聽語音導覽（29 秒）" data-stop="⏹ 停止播放">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 聽語音導覽（38 秒）" data-stop="⏹ 停止播放">
+              <span class="tap" aria-hidden="true">👉</span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 聽語音導覽（29 秒）</span>
+              <span data-guide-label>🔊 聽語音導覽（38 秒）</span>
             </button>
+            <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
+              <span class="tap" aria-hidden="true">👉</span>
+              <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.8 0 14 0 14 0S5.2 0 3 .6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9A3.5 3.5 0 0 0 3 19.4C5.2 20 14 20 14 20s8.8 0 11-.6a3.5 3.5 0 0 0 2.4-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9zM11.2 14.3V5.7L18.5 10l-7.3 4.3z"/></svg>
+              <span>YouTube 訂閱·按讚（免費）</span>
+            </a>
             <p class="hint">AI 朗讀 · 播放中按一下可停止</p>
           </div>
         </div>
       </div>
+      <h1>第一次來韓國，<br>先把這 <span class="em">3</span> 件事收好。</h1>
+      <p class="lead">買什麼、去哪裡逛、落地第一天要先辦什麼。<br>不是廣告清單，是<b>在首爾生活的人真的會用的方法</b>。</p>
       <ul class="chips">
         <li><a href="#zh-oliveyoung"><span class="n">01</span>Olive Young &amp; 退稅</a></li>
         <li><a href="#zh-shopping"><span class="n">02</span>首爾逛街地圖</a></li>
@@ -785,9 +867,11 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="便利商店">🏪 便利商店</button></li>
           <li><button type="button" data-key="緊急電話">☎️ 緊急電話</button></li>
           <li><button type="button" data-key="機場">✈️ 機場</button></li>
+          <li><button type="button" data-key="美食">🍢 美食</button></li>
+          <li><button type="button" data-key="文化體驗">🏯 文化</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="12 個主題" data-count="{n} / {t} 個主題">12 個主題</span>
+          <span data-qa-status aria-live="polite" data-none="14 個主題" data-count="{n} / {t} 個主題">14 個主題</span>
           <span>點標題展開</span>
         </p>
       </div>
@@ -893,7 +977,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="緊急電話 紧急电话 緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 danuri 多文化 多元文化 結婚移民 multicultural marriage">
+        <details class="qa" data-keys="緊急電話 紧急电话 緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 danuri 多元文化 結婚移民 multicultural marriage">
           <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話與求助專線</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -946,7 +1030,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="垃圾 垃圾袋 资源回收 回收 厨余 分類 罰款 rubbish trash garbage recycling food waste 종량제 분리수거">
+        <details class="qa" data-keys="垃圾 垃圾袋 资源回收 回收 厨余 分類 罰款 rubbish trash garbage recycling 종량제 분리수거">
           <summary><span class="ic" aria-hidden="true">🗑️</span><span class="t">垃圾要怎麼丟？</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -958,6 +1042,53 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
+
+        <details class="qa" data-keys="美食 街頭小吃 市場 傳統市場 廣藏市場 通仁市場 南大門市場 綠豆煎餅 生牛肉 飯捲 刀削麵 攤位 現金 轉帳 價格 行情 street food market gwangjang 食べ物">
+          <summary><span class="ic" aria-hidden="true">🍢</span><span class="t">廣藏市場・傳統市場吃什麼</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>怎麼去</b>: 1 號線鐘路五街站 8 號出口 62m（鐘路區昌慶宮路 88）。</li>
+              <li><b>時間</b>: 美食街 09:00~23:00 全年無休；一般商家 09:00~18:00；古著商街週日休息。</li>
+              <li><b>招牌</b>: 綠豆煎餅、生牛肉（육회）、麻藥飯捲（小飯捲）、刀削麵。坐在攤位旁的長凳上，指著菜單點，再跟那位老闆結帳。</li>
+              <li><b>付款</b>: 每攤不同。導入刷卡代辦的攤位變多了（2024 年 77 家未登記攤位），但 2026 年現場採訪仍有許多攤只收現金或帳戶轉帳，海外卡更難。請帶 1,000／5,000 韓元小鈔。</li>
+              <li><b>吃法</b>: 與其在一攤吃飽，不如每攤點一人份、分好幾攤吃，這才是這個市場的樂趣。週末 12~14 時、18~20 時非常擠，盡量避開。</li>
+              <li><b>看價格</b>: 坐下前先看菜單價格，沒有就先問。2023 年以後加強了份量與價格標示，菜單上會寫份量和價錢。</li>
+              <li><b>其他市場</b>: 通仁市場買「銅錢」到各店裝便當菜，是有名的便當咖啡街；南大門市場有夜市小吃；望遠市場可以搭配漢江散步。</li>
+            </ul>
+        <table class="ptable">
+          <caption>首爾行情（2025~2026 年基準 · 店家・地區不同會有差異）</caption>
+          <thead><tr><th>品項</th><th>價格</th></tr></thead>
+          <tbody>
+              <tr><td><span class="cat">街頭・小吃</span>辣炒年糕</td><td>4,000~5,000 韓元</td></tr>
+              <tr><td><span class="cat">街頭・小吃</span>炸物 / 血腸</td><td>各 4,000~5,000 韓元</td></tr>
+              <tr><td><span class="cat">街頭・小吃</span>魚板（1 串）</td><td>1,000~1,500 韓元</td></tr>
+              <tr><td><span class="cat">街頭・小吃</span>糖餅（1 個）</td><td>1,500~2,500 韓元</td></tr>
+              <tr><td><span class="cat">市場</span>綠豆煎餅</td><td>5,000 韓元起</td></tr>
+              <tr><td><span class="cat">市場</span>餃子 / 刀削麵</td><td>6,000~9,000 韓元</td></tr>
+              <tr><td><span class="cat">市場</span>生牛肉</td><td>19,000~20,000 韓元</td></tr>
+              <tr><td><span class="cat">餐廳・宵夜</span>炸雞一隻</td><td>20,000~25,000 韓元</td></tr>
+              <tr><td><span class="cat">餐廳・宵夜</span>五花肉 1 人份</td><td>15,000~20,000 韓元</td></tr>
+          </tbody>
+        </table>
+            <p class="src">出處：首爾官方觀光資訊 廣藏市場 · 韓國觀光公社 · 鐘路區公告（2026 年 12 月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="文化體驗 文化 韓服 景福宮 昌德宮 昌慶宮 德壽宮 古宮 休宮 北村韓屋村 汗蒸幕 拍貼機 culture hanbok palace bukchon 韓服體驗">
+          <summary><span class="ic" aria-hidden="true">🏯</span><span class="t">景福宮・韓服・文化體驗</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>穿韓服免費逛四大宮</b>: 景福宮・昌德宮・昌慶宮・德壽宮，穿韓服免門票。必須上衣（赤古里）＋下衣（裙・褲）俱全；只披長袍，或牛仔褲配赤古里都不算（宮陵遺蹟本部韓服免費參觀指引）。</li>
+              <li><b>休宮日</b>: 景福宮週二休宮，昌德宮・昌慶宮・德壽宮週一休宮。遇公休日則開放，之後第一個非公休日休宮。</li>
+              <li><b>時間・票價</b>: 11~12 月 09:00~17:00（最後入場 16:00），3~5 月・9~10 月到 18:00，6~8 月到 18:30。成人 3,000 韓元，穿韓服免費。</li>
+              <li><b>租韓服</b>: 景福宮・安國站附近很多租借店，通常按 1~2 小時計，穿好再走進宮裡。冬天裡面穿得厚，建議租大一號。</li>
+              <li><b>北村韓屋村</b>: 這裡不是觀光園區，是居民住的地方。北村路11街一帶（紅區）只允許 10:00~17:00 觀光，時段外觀光會被罰 10 萬韓元。輕聲、垃圾帶走、團體約 10 人、不用擴音器、不從門縫拍照。</li>
+              <li><b>汗蒸幕</b>: 付入場費就能一整天使用三溫暖、汗蒸和賣店。自備盥洗用品與換洗衣物，貴重物品寄放櫃檯。需要過夜等時間時很好用。</li>
+              <li><b>拍貼機（人生四格）</b>: 地鐵站和商圈有很多自助拍貼機，一次出四格，幾千韓元，多可刷卡。排隊太長就找同品牌其他分店。</li>
+            </ul>
+            <p class="src">出處：宮陵遺蹟本部參觀指南・韓服免費參觀指引 · 鐘路區北村特別管理地區公告（2026 年 12 月確認）</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
@@ -1074,6 +1205,33 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- 요청·의견 남기기 -->
+  <section class="sec" id="zh-request">
+    <div class="wrap">
+      <div class="card fb">
+        <h3><span class="ic">💬</span>需要什麼資訊，或哪裡不方便，請跟我們說</h3>
+        <p class="fb-lead">用說的、用寫的都可以，<b>我們會馬上補上再更新</b>。聯絡方式選填。</p>
+        <form class="fb-form" data-fb-form novalidate data-lang="zh"
+              data-empty="請寫下需要的內容。" data-sending="傳送中…" data-fail="現在傳不出去。稍後再試，或寄到 a90915719@gmail.com。"
+              data-novoice="這個瀏覽器不支援語音輸入，請直接在下面打字。" data-denied="麥克風沒有開啟。允許麥克風後再按一次，或直接打字。"
+              data-listening="請說話……（再按一次停止）" data-nospeech="沒有聽到聲音，再說一次看看。" data-voicefail="語音輸入沒成功，請直接打字。">
+          <textarea data-fb-message name="message" rows="4" placeholder="例：也想知道釜山地鐵轉乘" aria-label="例：也想知道釜山地鐵轉乘"></textarea>
+          <div class="fb-row">
+            <button type="button" class="fb-mic" data-fb-mic aria-pressed="false" data-label="🎤 用說的輸入" data-label-on="⏹ 停止聆聽">🎤 用說的輸入</button>
+            <span class="fb-mic-hint" data-fb-mic-hint>按麥克風說話，就會變成文字</span>
+          </div>
+          <input type="email" data-fb-contact name="contact" placeholder="聯絡 Email（選填）" aria-label="聯絡 Email（選填）" autocomplete="email">
+          <div class="fb-row fb-actions">
+            <button type="submit" class="fb-send">送出</button>
+            <p class="fb-msg" data-fb-msg aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="fb-done" data-fb-done hidden><p>收到了！確認後我們會馬上補上。</p></div>
+      </div>
+    </div>
+  </section>
+
+
 </div>
 
 <!-- ================= English ================= -->
@@ -1082,8 +1240,6 @@ html{scroll-behavior:smooth}
   <section class="hero">
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
-      <h1>Your first trip to Korea:<br>just <span class="em">3</span> things to get right.</h1>
-      <p class="lead">What to buy, where to shop, and what to sort out on day one.<br>No ad list — just <b>what people actually living in Seoul do</b>.</p>
       <div class="guide" data-guide data-audio="audio/guide-en.mp3" data-lang-name="en">
         <div class="av">
           <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
@@ -1091,16 +1247,24 @@ html{scroll-behavior:smooth}
         </div>
         <div class="bd">
           <p class="tag"><i aria-hidden="true"></i>AI voice guide · virtual character</p>
-          <p class="say">Welcome to your Korea travel guide! Here you'll find Olive Young tax-free tips, Seoul shopping spots, and a quick search below for subway, bus, taxi, money exchange, and emergency numbers. Just tap a tag or type a keyword to get started! And if you subscribe to the <a href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">K-Vibe Seoul YouTube channel</a> and tap like, which is free, you'll get more practical Korea travel guides.</p>
+          <p class="say">Hi, welcome to the Korea guide! <b>1</b> Olive Young shopping and instant tax refund, <b>2</b> a Seoul shopping map, <b>3</b> the transit card and map apps for day one, <b>4</b> quick search for subway, bus and money exchange, <b>5</b> daily life for residents and multicultural families — tap a number or the search box. And subscribe and like on YouTube (free)!</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 Listen to Voice Guide (25 sec)" data-stop="⏹ Stop">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 Listen to Voice Guide (39 sec)" data-stop="⏹ Stop">
+              <span class="tap" aria-hidden="true">👉</span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 Listen to Voice Guide (25 sec)</span>
+              <span data-guide-label>🔊 Listen to Voice Guide (39 sec)</span>
             </button>
+            <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
+              <span class="tap" aria-hidden="true">👉</span>
+              <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.8 0 14 0 14 0S5.2 0 3 .6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9A3.5 3.5 0 0 0 3 19.4C5.2 20 14 20 14 20s8.8 0 11-.6a3.5 3.5 0 0 0 2.4-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9zM11.2 14.3V5.7L18.5 10l-7.3 4.3z"/></svg>
+              <span>Subscribe &amp; like (free)</span>
+            </a>
             <p class="hint">AI voice · tap again to stop</p>
           </div>
         </div>
       </div>
+      <h1>Your first trip to Korea:<br>just <span class="em">3</span> things to get right.</h1>
+      <p class="lead">What to buy, where to shop, and what to sort out on day one.<br>No ad list — just <b>what people actually living in Seoul do</b>.</p>
       <ul class="chips">
         <li><a href="#en-oliveyoung"><span class="n">01</span>Olive Young &amp; tax refund</a></li>
         <li><a href="#en-shopping"><span class="n">02</span>Where to shop</a></li>
@@ -1275,9 +1439,11 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="Convenience store">🏪 Convenience store</button></li>
           <li><button type="button" data-key="Emergency">☎️ Emergency</button></li>
           <li><button type="button" data-key="Airport">✈️ Airport</button></li>
+          <li><button type="button" data-key="Food">🍢 Food</button></li>
+          <li><button type="button" data-key="Culture">🏯 Culture</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="12 topics" data-count="{n} / {t} topics">12 topics</span>
+          <span data-qa-status aria-live="polite" data-none="14 topics" data-count="{n} / {t} topics">14 topics</span>
           <span>Tap a title to open</span>
         </p>
       </div>
@@ -1436,7 +1602,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="rubbish trash garbage recycling food waste bin bag fine 종량제 분리수거">
+        <details class="qa" data-keys="rubbish trash garbage recycling bin bag fine 종량제 분리수거">
           <summary><span class="ic" aria-hidden="true">🗑️</span><span class="t">How do I put out the rubbish?</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -1448,6 +1614,53 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
+
+        <details class="qa" data-keys="food street food market traditional market gwangjang tongin namdaemun bindaetteok yukhoe gimbap noodles stall cash transfer price 美食 市場">
+          <summary><span class="ic" aria-hidden="true">🍢</span><span class="t">Gwangjang and the traditional markets</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Getting there</b>: Jongno 5-ga Station, Line 1, Exit 8 — 62 m (88 Changgyeonggung-ro, Jongno-gu).</li>
+              <li><b>Hours</b>: Food alley 09:00–23:00 daily; general shops 09:00–18:00; the vintage clothing row closes on Sundays.</li>
+              <li><b>What to order</b>: Mung-bean pancake (bindaetteok), raw beef (yukhoe), "drug" mini gimbap, knife-cut noodles. Sit on the bench around the stall, point at the menu, and pay that vendor.</li>
+              <li><b>Paying</b>: It varies by stall. More stalls take cards now (77 unregistered stalls got card terminals in 2024), but 2026 reporting still found plenty that take only cash or a bank transfer — and foreign cards are harder. Carry small ₩1,000 and ₩5,000 notes.</li>
+              <li><b>How to eat</b>: Order one portion per stall and share across several — that is the point of this market. Weekends 12:00–14:00 and 18:00–20:00 are packed, so shift your timing.</li>
+              <li><b>Check the price</b>: Read the menu before you sit, and ask if a price is missing. Portion and price labelling has been tightened since 2023.</li>
+              <li><b>Other markets</b>: Tongin Market is famous for its "coin lunchbox" — buy coins and fill a tray at several shops. Namdaemun has night-market food, and Mangwon pairs well with a walk by the Han River.</li>
+            </ul>
+        <table class="ptable">
+          <caption>Seoul prices (2025–2026 · varies by shop and area)</caption>
+          <thead><tr><th>Item</th><th>Price</th></tr></thead>
+          <tbody>
+              <tr><td><span class="cat">Street</span>Tteokbokki</td><td>₩4,000–5,000</td></tr>
+              <tr><td><span class="cat">Street</span>Fried snacks / sundae</td><td>₩4,000–5,000 each</td></tr>
+              <tr><td><span class="cat">Street</span>Fish cake (1 skewer)</td><td>₩1,000–1,500</td></tr>
+              <tr><td><span class="cat">Street</span>Hotteok (1)</td><td>₩1,500–2,500</td></tr>
+              <tr><td><span class="cat">Market</span>Mung-bean pancake</td><td>from ₩5,000</td></tr>
+              <tr><td><span class="cat">Market</span>Dumplings / knife noodles</td><td>₩6,000–9,000</td></tr>
+              <tr><td><span class="cat">Market</span>Raw beef (yukhoe)</td><td>₩19,000–20,000</td></tr>
+              <tr><td><span class="cat">Restaurant</span>Whole fried chicken</td><td>₩20,000–25,000</td></tr>
+              <tr><td><span class="cat">Restaurant</span>Pork belly, per person</td><td>₩15,000–20,000</td></tr>
+          </tbody>
+        </table>
+            <p class="src">Sources: Seoul official tourism (Gwangjang Market), Korea Tourism Organization, Jongno-gu notices (checked December 2026)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="culture hanbok gyeongbokgung changdeokgung changgyeonggung deoksugung palace closed day bukchon hanok village jjimjilbang photo booth 文化 韓服">
+          <summary><span class="ic" aria-hidden="true">🏯</span><span class="t">Gyeongbokgung, hanbok and culture tips</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Hanbok = free palace entry</b>: Gyeongbokgung, Changdeokgung, Changgyeonggung and Deoksugung are free for anyone wearing hanbok. You need both parts — a jeogori top and a skirt or trousers. A robe over ordinary clothes, or jeans with a jeogori, does not count (Royal Palaces guideline).</li>
+              <li><b>Closed days</b>: Gyeongbokgung closes Tuesdays; Changdeokgung, Changgyeonggung and Deoksugung close Mondays. If that day is a public holiday the palace opens, and the next non-holiday becomes the closed day.</li>
+              <li><b>Hours and tickets</b>: November–December 09:00–17:00 (last entry 16:00); March–May and September–October until 18:00; June–August until 18:30. Adults ₩3,000, free in hanbok.</li>
+              <li><b>Renting hanbok</b>: Rental shops cluster around Gyeongbokgung and Anguk Station, usually by the hour or two — change, then walk to the palace. In winter you wear more underneath, so take one size up.</li>
+              <li><b>Bukchon Hanok Village</b>: This is a neighbourhood where people live, not a sightseeing park. In the "red zone" along Bukchon-ro 11-gil, sightseeing is allowed only 10:00–17:00; outside those hours the fine is ₩100,000. Keep your voice down, take your rubbish with you, keep groups to about ten, skip loudspeakers, and never photograph through a gap in a gate.</li>
+              <li><b>Jjimjilbang</b>: A bathhouse and sauna you pay to use for the day — hot rooms, showers, a snack bar. Bring toiletries and a change of clothes, and leave valuables at the desk. Handy when you need to fill a night.</li>
+              <li><b>Photo booths</b>: Self-service booths are everywhere near stations and shopping streets: four frames, a few thousand won, cards usually accepted. If the queue is long, try another branch.</li>
+            </ul>
+            <p class="src">Sources: Royal Palaces and Tombs Center visiting guide and hanbok guideline; Jongno-gu Bukchon special management area notice (checked December 2026)</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
@@ -1564,6 +1777,33 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- 요청·의견 남기기 -->
+  <section class="sec" id="en-request">
+    <div class="wrap">
+      <div class="card fb">
+        <h3><span class="ic">💬</span>Tell us what you need, or what is not working</h3>
+        <p class="fb-lead">Speak or type — <b>we will fix it and put it up right away</b>. Contact is optional.</p>
+        <form class="fb-form" data-fb-form novalidate data-lang="en"
+              data-empty="Please write what you need." data-sending="Sending…" data-fail="Sending failed. Try again later, or email a90915719@gmail.com."
+              data-novoice="This browser has no voice input. Please type below." data-denied="Microphone is blocked. Allow it and try again, or just type."
+              data-listening="Listening… (tap again to stop)" data-nospeech="I did not catch that — try again." data-voicefail="Voice input failed. Please type.">
+          <textarea data-fb-message name="message" rows="4" placeholder="e.g. I also need Busan subway transfers" aria-label="e.g. I also need Busan subway transfers"></textarea>
+          <div class="fb-row">
+            <button type="button" class="fb-mic" data-fb-mic aria-pressed="false" data-label="🎤 Speak instead" data-label-on="⏹ Stop listening">🎤 Speak instead</button>
+            <span class="fb-mic-hint" data-fb-mic-hint>Tap the mic and talk — it turns into text</span>
+          </div>
+          <input type="email" data-fb-contact name="contact" placeholder="Contact email (optional)" aria-label="Contact email (optional)" autocomplete="email">
+          <div class="fb-row fb-actions">
+            <button type="submit" class="fb-send">Send</button>
+            <p class="fb-msg" data-fb-msg aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="fb-done" data-fb-done hidden><p>Got it! We will check and add it right away.</p></div>
+      </div>
+    </div>
+  </section>
+
+
 </div>
 
 <!-- ================= 日本語 ================= -->
@@ -1572,8 +1812,6 @@ html{scroll-behavior:smooth}
   <section class="hero">
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
-      <h1>初めての韓国旅行、<br>まずはこの <span class="em">3</span> つだけ。</h1>
-      <p class="lead">何を買うか、どこを歩くか、着いた日に何を済ませるか。<br>広告のリストではなく、<b>ソウルで暮らす人が実際に使っている方法</b>です。</p>
       <div class="guide" data-guide data-audio="audio/guide-ja.mp3" data-lang-name="ja">
         <div class="av">
           <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
@@ -1581,16 +1819,24 @@ html{scroll-behavior:smooth}
         </div>
         <div class="bd">
           <p class="tag"><i aria-hidden="true"></i>AI音声ガイド・バーチャルキャラクター</p>
-          <p class="say">韓国旅行ガイドへようこそ！Olive Young の免税、ソウルのショッピングマップ、地下鉄・バス・タクシー・両替・緊急電話の情報もここから探せます。下のタグをタップするか、キーワードを入力して、必要な情報をすぐに見つけてください！最後に、<a href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">K-Vibe Seoul の YouTube チャンネル</a>を登録して、いいね（無料）を押していただけると、韓国旅行に役立つ情報をもっとお届けできます！</p>
+          <p class="say">こんにちは、韓国旅行ガイドへようこそ！<b>1番</b> Olive Young の買い物・即時免税、<b>2番</b> 聖水洞・弘大などのソウルの買い物マップ、<b>3番</b> 初日の交通カードと地図アプリ、<b>4番</b> 地下鉄・バス・両替・緊急電話の検索、<b>5番</b> 韓国での暮らし・多文化家族の生活情報 — 下の番号か検索ボックスですぐ見つかります。YouTube の登録といいね（無料）もお願いします！</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 音声ガイドを聞く（33秒）" data-stop="⏹ 停止する">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 音声ガイドを聞く（44秒）" data-stop="⏹ 停止する">
+              <span class="tap" aria-hidden="true">👉</span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 音声ガイドを聞く（33秒）</span>
+              <span data-guide-label>🔊 音声ガイドを聞く（44秒）</span>
             </button>
+            <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
+              <span class="tap" aria-hidden="true">👉</span>
+              <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.8 0 14 0 14 0S5.2 0 3 .6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9A3.5 3.5 0 0 0 3 19.4C5.2 20 14 20 14 20s8.8 0 11-.6a3.5 3.5 0 0 0 2.4-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9zM11.2 14.3V5.7L18.5 10l-7.3 4.3z"/></svg>
+              <span>登録＆いいね（無料）</span>
+            </a>
             <p class="hint">AI の読み上げ音声です · もう一度押すと停止</p>
           </div>
         </div>
       </div>
+      <h1>初めての韓国旅行、<br>まずはこの <span class="em">3</span> つだけ。</h1>
+      <p class="lead">何を買うか、どこを歩くか、着いた日に何を済ませるか。<br>広告のリストではなく、<b>ソウルで暮らす人が実際に使っている方法</b>です。</p>
       <ul class="chips">
         <li><a href="#ja-oliveyoung"><span class="n">01</span>Olive Young と免税</a></li>
         <li><a href="#ja-shopping"><span class="n">02</span>ソウルの買い物マップ</a></li>
@@ -1765,9 +2011,11 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="コンビニ">🏪 コンビニ</button></li>
           <li><button type="button" data-key="緊急電話">☎️ 緊急電話</button></li>
           <li><button type="button" data-key="空港">✈️ 空港</button></li>
+          <li><button type="button" data-key="グルメ">🍢 グルメ</button></li>
+          <li><button type="button" data-key="文化">🏯 文化</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="12件のテーマ" data-count="{n} / {t} 件のテーマ">12件のテーマ</span>
+          <span data-qa-status aria-live="polite" data-none="14件のテーマ" data-count="{n} / {t} 件のテーマ">14件のテーマ</span>
           <span>タイトルを押すと開きます</span>
         </p>
       </div>
@@ -1873,7 +2121,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="緊急電話 緊急 警察 救急車 消防 紛失 安全 助け emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 ダヌリ danuri 多文化 結婚移民 multicultural">
+        <details class="qa" data-keys="緊急電話 緊急 警察 救急車 消防 紛失 安全 助け emergency police ambulance fire 112 119 1330 1345 120 1577 다누리 ダヌリ danuri 結婚移民 multicultural">
           <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話と相談窓口</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -1926,7 +2174,7 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
-        <details class="qa" data-keys="ごみ ゴミ 分別 生ごみ 資源回収 リサイクル 袋 罰金 rubbish trash garbage recycling food waste 종량제 분리수거">
+        <details class="qa" data-keys="ごみ ゴミ 分別 生ごみ 資源回収 リサイクル 袋 罰金 rubbish trash garbage recycling 종량제 분리수거">
           <summary><span class="ic" aria-hidden="true">🗑️</span><span class="t">ごみはどう出す？</span><span class="ch" aria-hidden="true">▾</span></summary>
           <div class="bd">
             <ul>
@@ -1938,6 +2186,53 @@ html{scroll-behavior:smooth}
           </div>
         </details>
 
+
+        <details class="qa" data-keys="グルメ 屋台 市場 伝統市場 クァンジャン市場 通仁市場 南大門市場 ピンデトック ユッケ キンパ カルグクス 屋台 現金 振込 価格 相場 street food market 美食">
+          <summary><span class="ic" aria-hidden="true">🍢</span><span class="t">クァンジャン市場・伝統市場の食べ歩き</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>行き方</b>: 1号線 鍾路5街駅 8番出口から62m（鍾路区 昌慶宮路88）。</li>
+              <li><b>時間</b>: 食べ物横丁は09:00~23:00 年中無休、一般商店は09:00~18:00、古着街は日曜休みです。</li>
+              <li><b>名物</b>: 緑豆チヂミ、ユッケ、麻薬キンパ（小さなキンパ）、カルグクス。屋台の調理台を囲むベンチに座り、メニューを指して注文し、その店主に支払います。</li>
+              <li><b>支払い</b>: 屋台ごとに違います。カード決済を導入した屋台は増えましたが（2024年に未登録屋台77店へ決済代行を導入）、2026年の現場取材でも「現金か口座振込だけ」という店が多く、海外カードはさらに通りにくいです。1,000ウォン・5,000ウォン札の小額現金を持って行きましょう。</li>
+              <li><b>食べ方</b>: 一軒で満腹になるより、1人前ずつ何軒も回って分けて食べるのがこの市場の楽しみです。週末12~14時と18~20時は非常に混むので、少しずらしましょう。</li>
+              <li><b>値段の確認</b>: 座る前にメニューの値段を見て、なければ先に聞いてください。2023年以降、量と価格の表示が強化されています。</li>
+              <li><b>ほかの市場</b>: 通仁市場は「銅銭」を買って各店でおかずを詰める弁当カフェで有名、南大門市場は夜市グルメ、望遠市場は漢江の散歩と合わせるのがいいです。</li>
+            </ul>
+        <table class="ptable">
+          <caption>ソウルの相場（2025~2026年基準・店や地域で異なります）</caption>
+          <thead><tr><th>メニュー</th><th>価格</th></tr></thead>
+          <tbody>
+              <tr><td><span class="cat">屋台・粉食</span>トッポッキ</td><td>4,000~5,000ウォン</td></tr>
+              <tr><td><span class="cat">屋台・粉食</span>揚げ物 / スンデ</td><td>各 4,000~5,000ウォン</td></tr>
+              <tr><td><span class="cat">屋台・粉食</span>おでん（1本）</td><td>1,000~1,500ウォン</td></tr>
+              <tr><td><span class="cat">屋台・粉食</span>ホットク（1個）</td><td>1,500~2,500ウォン</td></tr>
+              <tr><td><span class="cat">市場</span>緑豆チヂミ</td><td>5,000ウォン~</td></tr>
+              <tr><td><span class="cat">市場</span>餃子 / カルグクス</td><td>6,000~9,000ウォン</td></tr>
+              <tr><td><span class="cat">市場</span>ユッケ</td><td>19,000~20,000ウォン</td></tr>
+              <tr><td><span class="cat">食堂・夜食</span>フライドチキン1羽</td><td>20,000~25,000ウォン</td></tr>
+              <tr><td><span class="cat">食堂・夜食</span>サムギョプサル1人前</td><td>15,000~20,000ウォン</td></tr>
+          </tbody>
+        </table>
+            <p class="src">出典：ソウル公式観光情報 クァンジャン市場・韓国観光公社・鍾路区のお知らせ（2026年12月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="文化 韓服 チマチョゴリ 景福宮 昌徳宮 昌慶宮 徳寿宮 古宮 休宮 北村韓屋村 チムジルバン 証明写真 プリクラ culture hanbok palace bukchon 韓服体験">
+          <summary><span class="ic" aria-hidden="true">🏯</span><span class="t">景福宮・韓服・文化体験のヒント</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>韓服なら四大宮が無料</b>: 景福宮・昌徳宮・昌慶宮・徳寿宮は韓服姿なら観覧料が無料です。チョゴリとチマ・パジを揃えて着る必要があり、長袍だけを羽織る、ジーンズにチョゴリだけ、では認められません（宮陵遺蹟本部の韓服無料観覧ガイドライン）。</li>
+              <li><b>休宮日</b>: 景福宮は火曜日、昌徳宮・昌慶宮・徳寿宮は月曜日が休宮日です。祝日と重なる場合は開門し、その次の平日が休宮日になります。</li>
+              <li><b>時間・料金</b>: 11~12月は09:00~17:00（入場締切16:00）、3~5月・9~10月は18:00まで、6~8月は18:30まで。大人3,000ウォン、韓服なら無料です。</li>
+              <li><b>韓服レンタル</b>: 景福宮・安国駅の周辺にレンタル店が多いです。ふつう1~2時間単位で借り、着替えて宮まで歩きます。冬は中に厚着するのでワンサイズ大きめが楽です。</li>
+              <li><b>北村韓屋村</b>: ここは観光地ではなく、住民が暮らす町です。北村路11ギル一帯（レッドゾーン）は観光目的の訪問が10:00~17:00だけで、時間外に観光すると過料10万ウォンです。大声を出さない、ごみは持ち帰る、団体は10人程度、拡声器を使わない、門の隙間から撮らない、が基本のマナーです。</li>
+              <li><b>チムジルバン</b>: 入場料を払ってサウナ・チムジル・売店を一日使える場所です。洗面道具と着替えを持ち、貴重品は預けましょう。夜の時間をつぶすときに便利です。</li>
+              <li><b>プリクラ（人生四切り）</b>: 駅や繁華街にセルフの撮影ブースが多くあります。4コマが出てきて数千ウォン、ほとんどがカード払いです。行列が長ければ同ブランドの別店舗を探しましょう。</li>
+            </ul>
+            <p class="src">出典：宮陵遺蹟本部の観覧案内・韓服無料観覧ガイドライン、鍾路区 北村特別管理地区のお知らせ（2026年12月確認）</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
@@ -2054,6 +2349,606 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- 요청·의견 남기기 -->
+  <section class="sec" id="ja-request">
+    <div class="wrap">
+      <div class="card fb">
+        <h3><span class="ic">💬</span>必要な情報や不便な点があれば教えてください</h3>
+        <p class="fb-lead">話しても、書いてもかまいません。<b>すぐに補って更新します</b>。連絡先は任意です。</p>
+        <form class="fb-form" data-fb-form novalidate data-lang="ja"
+              data-empty="必要な内容を書いてください。" data-sending="送信中…" data-fail="いま送れません。あとでもう一度、または a90915719@gmail.com まで。"
+              data-novoice="このブラウザは音声入力に対応していません。下に入力してください。" data-denied="マイクが使えません。許可してからもう一度押すか、入力してください。"
+              data-listening="話してください……（もう一度押すと停止）" data-nospeech="聞き取れませんでした。もう一度どうぞ。" data-voicefail="音声入力に失敗しました。入力してください。">
+          <textarea data-fb-message name="message" rows="4" placeholder="例：釜山の地下鉄乗り換えも知りたい" aria-label="例：釜山の地下鉄乗り換えも知りたい"></textarea>
+          <div class="fb-row">
+            <button type="button" class="fb-mic" data-fb-mic aria-pressed="false" data-label="🎤 話して入力" data-label-on="⏹ 聞き取りを止める">🎤 話して入力</button>
+            <span class="fb-mic-hint" data-fb-mic-hint>マイクを押して話すと文字になります</span>
+          </div>
+          <input type="email" data-fb-contact name="contact" placeholder="連絡先メール（任意）" aria-label="連絡先メール（任意）" autocomplete="email">
+          <div class="fb-row fb-actions">
+            <button type="submit" class="fb-send">送信</button>
+            <p class="fb-msg" data-fb-msg aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="fb-done" data-fb-done hidden><p>受け取りました！確認してすぐに反映します。</p></div>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+
+<!-- ================= 한국어 ================= -->
+<div data-lang-block="ko" lang="ko" hidden>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="stamp">Seoul · First Trip · 2026</p>
+      <div class="guide" data-guide data-audio="audio/guide-ko.mp3" data-lang-name="ko">
+        <div class="av">
+          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
+          <span class="ring" aria-hidden="true"></span>
+        </div>
+        <div class="bd">
+          <p class="tag"><i aria-hidden="true"></i>AI 음성 안내 · 가상 캐릭터</p>
+          <p class="say">안녕하세요, 한국 여행 안내 도우미입니다! <b>1번</b> 올리브영 쇼핑·즉시 면세, <b>2번</b> 성수·홍대 등 서울 쇼핑 지도, <b>3번</b> 첫날 필수 교통카드·지도 앱, <b>4번</b> 지하철·버스·환전·긴급전화 빠른 검색, <b>5번</b> 한국 거주·다문화 가정 생활 정보 — 아래 번호나 검색창을 누르면 바로 찾을 수 있습니다. 유튜브 구독과 좋아요(무료)도 부탁드려요!</p>
+          <div class="foot">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 음성 안내 듣기 (36초)" data-stop="⏹ 멈추기">
+              <span class="tap" aria-hidden="true">👉</span>
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-guide-label>🔊 음성 안내 듣기 (36초)</span>
+            </button>
+            <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
+              <span class="tap" aria-hidden="true">👉</span>
+              <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.8 0 14 0 14 0S5.2 0 3 .6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9A3.5 3.5 0 0 0 3 19.4C5.2 20 14 20 14 20s8.8 0 11-.6a3.5 3.5 0 0 0 2.4-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9zM11.2 14.3V5.7L18.5 10l-7.3 4.3z"/></svg>
+              <span>유튜브 구독·좋아요 (무료)</span>
+            </a>
+            <p class="hint">AI가 읽어 줍니다 · 재생 중에 다시 누르면 멈춥니다</p>
+          </div>
+        </div>
+      </div>
+      <h1>처음 오는 한국,<br>이 <span class="em">3</span>가지만 챙기세요.</h1>
+      <p class="lead">무엇을 사고, 어디를 걷고, 도착한 첫날 무엇부터 해야 하는지.<br>광고 목록이 아니라 <b>서울에서 사는 사람이 실제로 쓰는 방법</b>입니다.</p>
+      <ul class="chips">
+        <li><a href="#ko-oliveyoung"><span class="n">01</span>올리브영 &amp; 즉시 면세</a></li>
+        <li><a href="#ko-shopping"><span class="n">02</span>서울 쇼핑 지도</a></li>
+        <li><a href="#ko-firstday"><span class="n">03</span>첫날 필수 준비</a></li>
+        <li><a href="#ko-lookup"><span class="n">04</span>빠른 검색 Q&amp;A</a></li>
+        <li><a href="#ko-living"><span class="n">05</span>한국 생활 정보</a></li>
+      </ul>
+      <p class="meta-line">한국어 · 2026년 12월 정리 · 읽는 데 약 8분 · 검색 가능</p>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="sec" id="ko-oliveyoung">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>올리브영 쇼핑 &amp; 즉시 면세</h2></div>
+      <p class="sec-sub">한국 사람들이 매장에 들어가면 광고 상품이 아니라 이 세 가지부터 집습니다.</p>
+
+      <div class="card">
+        <h3><span class="ic">🧴</span>들어가면 먼저 이 세 가지</h3>
+        <ul class="items">
+          <li>
+            <span class="k">1</span>
+            <span><b>마스크팩과 토너 패드</b><span class="d">하루 한 장 써도 부담 없는 대용량. 비행기를 오래 타고 하루 종일 볕에 있은 날, 밤에 쓰면 가장 실감이 납니다. 가격대 <span class="price">₩10,000~25,000</span>.</span></span>
+          </li>
+          <li>
+            <span class="k">2</span>
+            <span><b>자체 브랜드 립밤·보습크림</b><span class="d">올리브영이 직접 만든 기초 제품. 성분이 단순하고 개당 <span class="price">₩5,000</span> 안팎입니다. 선물해도 실패가 없고, 다 써도 아깝지 않습니다.</span></span>
+          </li>
+          <li>
+            <span class="k">3</span>
+            <span><b>여행용 소용량</b><span class="d">샴푸·선크림·핸드크림 작은 병. 돌아가기 편하고, 캐리어 공간은 진짜 전리품에 남겨 둘 수 있습니다.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🧾</span>계산할 때 한 가지만 더 하면 5~8% 바로 절약</h3>
+        <p>한국은 외국인 여행객에게 <b>즉시 면세</b>를 해 줍니다. 해당 매장에서는 <b>계산하는 그 자리에서</b> 부가세를 빼 주기 때문에, 출국할 때 공항에서 줄을 서지 않아도 됩니다.</p>
+        <ol class="steps">
+          <li><b>한 영수증으로 ₩15,000 이상 맞추기</b> (면세 대상 상품 기준이고, 쇼핑백 값은 빠집니다).</li>
+          <li><b>점원이 금액을 입력하기 전에 여권 원본을 꺼내기.</b> 핸드폰 사진, 사본, 외국인등록증은 안 됩니다.</li>
+          <li><b>"Tax free, please"라고 말하기</b> → 세금이 바로 빠지고, 할인된 금액만 냅니다.</li>
+        </ol>
+        <div class="note">
+          <h4>먼저 확인할 4가지</h4>
+          <ul>
+            <li><b>매장마다 다 됩니다.</b> '즉시 면세 / Tax Free' 표시가 있어야 합니다. 명동 타운, 강남 타운, 홍대 같은 대형 매장은 대부분 되고, 동네 작은 매장은 보통 면세 서류만 끊어 주고 출국할 때 공항에서 환급받습니다.</li>
+            <li><b>일부 상품은 빠집니다.</b> 위생용품(생리대 등), 쇼핑백, 말린 과일은 면세 금액에 들어가지 않습니다. 조금 모자라면 다른 것을 채우고, 계산대 앞에서 다시 줄을 서지 마세요.</li>
+            <li><b>한도가 있습니다.</b> 한 건당 ₩100만 미만, 여행 전체 합계 ₩500만 이내입니다. 넘는 부분은 면세 서류를 받아 출국할 때 공항에서 처리합니다.</li>
+            <li><b>이미 즉시 면세로 계산한 영수증은 공항에서 다시 신청하지 마세요.</b> 두 번은 되지 않고 시간만 버립니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="ko-shopping">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>서울 쇼핑 지도</h2></div>
+      <p class="sec-sub">옷 살 때 명동만 도는 건 아깝습니다. 요즘 한국 사람들이 가는 세 곳은 성격이 완전히 다르니, 무엇을 살지 먼저 정해 보세요.</p>
+
+      <div class="card place">
+        <span class="tag">디자이너·팝업</span>
+        <h3>성수동</h3>
+        <p class="kr"><span class="line">성수동</span><span class="line">2호선 성수역</span></p>
+        <dl>
+          <dt>사는 것</dt><dd>디자이너 브랜드, 편집숍, 기간 한정 팝업스토어. 옛 공장을 고친 공간이라 분위기와 취향을 보는 곳입니다.</dd>
+          <dt>예산</dt><dd>₩30,000부터, 단가가 높은 편입니다.</dd>
+          <dt>주의</dt><dd>평일 낮이 가장 편하고, 주말에는 인기 매장에 줄이 생깁니다. 걷다 지치면 카페가 많아 천천히 돌 수 있습니다.</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">스트리트·가성비</span>
+        <h3>연남동·홍대</h3>
+        <p class="kr"><span class="line">연남동·홍대</span><span class="line">2호선·공항철도 홍대입구역</span></p>
+        <dl>
+          <dt>사는 것</dt><dd>젊은 층의 스트리트 패션. 종류가 많고 시즌 교체가 빨라 ₩10,000~30,000이면 한 벌을 맞출 수 있습니다.</dd>
+          <dt>예산</dt><dd>₩10,000~30,000.</dd>
+          <dt>주의</dt><dd>연남동 골목의 작은 편집숍이 큰길보다 볼 만합니다. 밤에는 길거리 공연이 있어 사람은 많지만 활기찹니다.</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">₩10,000부터</span>
+        <h3>고속버스터미널 지하상가</h3>
+        <p class="kr"><span class="line">고투몰 Goto Mall</span><span class="line">3·7·9호선 고속터미널역</span></p>
+        <dl>
+          <dt>사는 것</dt><dd>역과 바로 이어진 지하 상가로, 길어서 길을 잃을 정도입니다. 상의·바지·신발·가방이 대부분 ₩10,000 안팎입니다.</dd>
+          <dt>예산</dt><dd>₩10,000부터, 한 벌로 사면 홍대보다 조금 더 쌉니다.</dd>
+          <dt>주의</dt><dd>평일 낮이 가장 좋습니다. 출구 번호를 먼저 기억해 두세요. 그러지 않으면 다 사고 나서 역으로 돌아오지 못합니다.</dd>
+        </dl>
+      </div>
+
+      <div class="note">
+        <h4>한국 사이즈와 계산 팁</h4>
+        <ul>
+          <li>사이즈가 작게 나와서 평소 입는 사이즈가 딱 맞거나 조일 수 있습니다. 입어 볼 수 있으면 먼저 입어 보세요.</li>
+          <li>지하상가의 작은 가게는 소액 카드가 안 되는 곳이 있으니 현금을 조금 챙기면 편합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="ko-firstday">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>한국 자유여행 첫날 필수 준비</h2></div>
+      <p class="sec-sub">비행기에서 내려 짐을 찾은 뒤 30분만 써서 두 가지를 해 두면, 남은 여행이 훨씬 편해집니다.</p>
+
+      <div class="card">
+        <h3><span class="ic">🚇</span>① 교통카드: 단기 여행자는 '기후동행카드'</h3>
+        <p>기후동행카드는 서울시의 무제한 승차 카드입니다. 단기권은 월 정기권 없이 일수로 사고, 그 일수가 지나면 끝납니다:</p>
+        <ul class="rates">
+          <li><span>1일</span><b>₩5,000</b></li>
+          <li><span>2일</span><b>₩8,000</b></li>
+          <li><span>3일</span><b>₩10,000</b></li>
+          <li><span>5일</span><b>₩15,000</b></li>
+          <li><span>7일</span><b>₩20,000</b></li>
+        </ul>
+        <ul class="items" style="margin-top:16px">
+          <li><span class="k">사</span><span><b>지하철역 근처 편의점</b><span class="d">GS25, CU, 7-Eleven에서 빈 카드(약 ₩2,500~4,000)를 사고, 역 안 충전기에서 일수를 골라 충전합니다.</span></span></li>
+          <li><span class="k">주</span><span><b>충전한 날부터 시작</b><span class="d">미리 충전할 수 없으니 일정이 정해진 뒤에 충전하세요.</span></span></li>
+          <li><span class="k">포</span><span><b>서울 지하철＋서울 시내버스</b><span class="d">무제한 승차. 신분당선, GTX, 서울 밖 지하철, 공항버스는 포함되지 않습니다.</span></span></li>
+          <li><span class="k">주</span><span><b>인천공항의 예외</b><span class="d">서울에서 인천공항 T1·T2로 가서 <b>내리는 것은 됩니다</b>. 공항에서 타는 것은 안 됩니다.</span></span></li>
+          <li><span class="k">카</span><span><b>아이폰은 실물 카드</b><span class="d">안드로이드 12 이상은 폰 카드로 쓸 수 있지만, 아이폰은 지금 실물 카드가 가장 간단합니다.</span></span></li>
+        </ul>
+        <p style="margin-top:14px">서울에 2일만 있다면 <b>T-money</b>(편의점에서 카드 구입, 현금 충전, 지하철·버스·택시 모두 사용)도 충분합니다.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📱</span>② 앱 두 개: 네이버 지도와 파파고</h3>
+        <ul class="items">
+          <li><span class="k">지</span><span><b>네이버 지도</b><span class="d">한국에서 길 찾을 때 이걸 씁니다. 영어 화면이 있고 버스 도착 시간이 정확합니다. 구글 지도는 한국에서 자주 엉뚱한 길로 안내합니다. 당신 잘못이 아니라 지도 데이터의 한계이고, 현지인도 내비게이션으로 쓰지 않습니다.</span></span></li>
+          <li><span class="k">번</span><span><b>파파고</b><span class="d">메뉴판과 간판을 찍으면 번역됩니다. 일반 번역 앱보다 정확합니다. 주문할 때, 길 물을 때 다 씁니다.</span></span></li>
+          <li><span class="k">통</span><span><b>둘 다 인터넷이 필요</b><span class="d">출발 전에 eSIM이나 로밍을 준비하면 내리자마자 씁니다. 지하상가·지하철에서는 신호가 끊기니 노선을 미리 저장해 두고 들어가세요.</span></span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">✅</span>도착 후 30분 체크리스트</h3>
+        <ul class="check">
+          <li><span class="box" aria-hidden="true"></span><span><b>편의점에서 교통카드 사기</b> (빈 카드＋오늘 필요한 일수)</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>역 안 충전기에서 일수 선택</b> (그날부터, 미리 충전 불가)</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>네이버 지도·파파고 설치</b>, 호텔 위치도 저장해 두기</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>여권은 꺼내기 쉬운 곳에</b> — 쇼핑할 때 면세에 필요합니다</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="ko-lookup">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>빠른 검색 &amp; 실전 Q&amp;A</h2></div>
+      <p class="sec-sub">짧은 영상에서 다 하지 못한 이야기가 여기 있습니다. 키워드 하나를 치거나 아래 태그를 누르면 그 답이 바로 나옵니다.</p>
+
+      <div class="lookup" data-lookup>
+        <div class="searchbox">
+          <span class="ic" aria-hidden="true">🔎</span>
+          <input type="search" data-qa-input placeholder="키워드 입력: 지하철, 환전, 택시…" aria-label="한국 여행 질문 검색" autocomplete="off">
+          <button type="button" class="clear" data-qa-clear aria-label="키워드 지우기">✕</button>
+        </div>
+        <ul class="tags" data-qa-tags aria-label="인기 키워드">
+          <li><button type="button" data-key="지하철">🚇 지하철</button></li>
+          <li><button type="button" data-key="버스">🚌 버스</button></li>
+          <li><button type="button" data-key="택시">🚕 택시</button></li>
+          <li><button type="button" data-key="환전">💳 환전</button></li>
+          <li><button type="button" data-key="유심·eSIM">📶 유심·eSIM</button></li>
+          <li><button type="button" data-key="팁">🍽️ 팁</button></li>
+          <li><button type="button" data-key="편의점">🏪 편의점</button></li>
+          <li><button type="button" data-key="긴급전화">☎️ 긴급전화</button></li>
+          <li><button type="button" data-key="공항">✈️ 공항</button></li>
+          <li><button type="button" data-key="먹거리">🍢 먹거리</button></li>
+          <li><button type="button" data-key="문화">🏯 문화</button></li>
+        </ul>
+        <p class="searchmeta">
+          <span data-qa-status aria-live="polite" data-none="14개 주제" data-count="{n} / {t}개 주제">14개 주제</span>
+          <span>제목을 누르면 펼쳐집니다</span>
+        </p>
+      </div>
+
+      <div data-qa-list>
+
+        <details class="qa" open data-keys="지하철 환승 막차 교통카드 출구 요금 노선 地铁 捷運 交通卡 轉乘 subway metro mrt transit card transfer exit last train fare t-money 기후동행카드">
+          <summary><span class="ic" aria-hidden="true">🚇</span><span class="t">지하철 타는 법과 환승</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>요금</b>: 교통카드 태그 <span class="num">₩1,550</span>(10km 이내), 현금 1회권 <span class="num">₩1,650</span>. 10km를 넘으면 5km마다 <span class="num">₩100</span>이 붙습니다.</li>
+              <li><b>타고 내릴 때 모두 태그해야 합니다.</b> 2026년 3월 7일부터 내릴 때 태그하지 않으면 다음 승차 때 기본운임 <span class="num">₩1,550</span>(성인)이 추가됩니다.</li>
+              <li><b>환승</b>: 내린 뒤 30분 안에 다음 구간을 타면 됩니다(21:00~다음 날 07:00는 60분). 최대 4회(모두 5구간)까지 기본운임＋거리 요금 한 번만 냅니다.</li>
+              <li><b>노선 색</b>: 1호선 남색, 2호선 초록, 3호선 주황, 4호선 하늘색, 5호선 보라, 6호선 갈색, 7호선 올리브색, 8호선 분홍, 9호선 금색이고 공항철도는 파란색입니다.</li>
+              <li><b>출구는 번호로</b>: 네이버 지도에 '3번 출구'가 나옵니다. 번호를 먼저 외우고 올라가면 지도를 보는 것보다 훨씬 빠릅니다.</li>
+              <li><b>막차</b>: 시내는 대부분 00:10~00:30이고 종점까지 가장 늦은 곳이 01:00쯤입니다. 주말·휴일은 더 이릅니다. 출발 전에 네이버 지도에서 '이 역, 이 방향'의 막차 시간을 확인하세요.</li>
+              <li><b>참고</b>: 2호선은 내선·외선이 있으니 타기 전에 승강장 방향을 보세요. 급행 열차는 작은 역을 건너뜁니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="버스 하차 태그 현금 정류장 교통카드 公車 巴士 下车 bus tap cash stop 지선 간선 광역">
+          <summary><span class="ic" aria-hidden="true">🚌</span><span class="t">버스: 내릴 때도 꼭 한 번 더 태그</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>앞문에서 타며 태그, 뒷문에서 내리며 또 태그.</b> 태그하지 않으면 환승 할인이 없고, 다음 승차 때 기본운임(서울 시내 <span class="num">₩1,500</span>)이 추가됩니다.</li>
+              <li><b>환승 시간은 지하철과 같습니다</b>: 30분 이내(21:00~07:00는 60분), 최대 4회.</li>
+              <li><b>현금은 못 타는 버스가 있습니다.</b> 서울 394개 노선 가운데 180개는 현금을 받지 않습니다(2026년 4월). 교통카드를 미리 사서 타세요.</li>
+              <li><b>차체 색</b>: 파란색 간선, 초록색 지선, 빨간색 광역, 노란색 순환. 관광객이 가장 많이 쓰는 것은 파랑과 초록입니다.</li>
+              <li><b>내리기 전에 빨간 정류장 버튼을 누르세요.</b> 안내 방송이 한국어뿐인 경우가 많으니 네이버 지도로 위치를 보며 가면 안심입니다.</li>
+              <li>출퇴근 시간(07~09시, 17~19시)은 매우 붐빕니다. 짐이 있으면 가급적 피하세요.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="택시 카카오T 우버 심야 기본요금 야간할증 모범 블랙 計程車 出租车 taxi cab kakao t uber k.ride deluxe surcharge fare 택시앱">
+          <summary><span class="ic" aria-hidden="true">🚕</span><span class="t">택시: 앱, 기본요금, 심야 할증</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>일반택시</b> 기본요금 <span class="num">₩4,800</span>(1.6km, 낮). 야간 할증은 22~23시와 02~04시 +20%(기본 ₩5,800), <b>23~02시 +40%</b>(기본 ₩6,700)입니다.</li>
+              <li><b>모범택시</b>(검정, Deluxe)는 기본요금 <span class="num">₩7,000</span>(3km)이고 차가 크고 기사 경력이 깁니다. 대신 값이 셉니다. 앱에서 'Deluxe'를 고르면 이 차입니다.</li>
+              <li><b>카카오T</b>: 한국 사람들이 가장 많이 쓰고 영어 화면이 있습니다. 카카오 계정이 필요합니다. <b>k.ride</b>: 카카오가 외국인 여행객을 위해 만든 버전으로 번체중문·영어를 지원하고 카드 자동 결제를 묶어야 합니다. <b>우버</b>: 원래 계정으로 부르면 한국 택시가 옵니다.</li>
+              <li>해외 카드는 카카오T에 자주 묶이지 않습니다. 그럴 때는 <b>'Pay to the driver'</b>(차 안에서 결제)를 고르세요. 차 안에서 카드도 되고 T-money도 됩니다.</li>
+              <li>길에서 손을 들어도 됩니다. 앱이 필요 없습니다. 타기 전에 지붕등이 켜져 있는지, 차 번호가 앱과 같은지 확인하세요.</li>
+              <li><b>23:00~02:00은 잡기 가장 어렵고 가장 비쌉니다.</b> 일정은 지하철 막차 전에 끝내거나 미리 차를 부르세요.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="환전 환율 카드 현금 선불카드 충전 wowpass 토스 atm 換錢 匯率 信用卡 exchange money changer currency card cash prepaid toss">
+          <summary><span class="ic" aria-hidden="true">💳</span><span class="t">환전, 카드, 선불카드</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>공항에서는 교통카드에 쓸 만큼만</b>(₩3~5만 정도) 바꾸고, 큰돈은 시내에서 바꾸세요.</li>
+              <li><b>시내 환전소</b>는 명동·홍대·동대문에 모여 있습니다. 환율이 보통 공항보다 좋지만 집집마다 달라서, 바꾸기 전에 문 앞 게시판을 비교하세요.</li>
+              <li><b>WOWPASS</b>: 외국인 전용 선불카드. 여권으로 무인 발급기에서 카드를 받고(지하철역·관광지, 전국 약 470대, 2026년 10월), 외화 현찰을 넣으면 환전 수수료가 없습니다. 카드는 T-money로도 쓸 수 있지만 교통 잔액은 원화 현금으로 따로 충전해야 합니다. 현금 인출은 1회 수수료 <span class="num">₩1,000</span>, 1회 한도 ₩10만이고, 발급비는 ₩5,000~6,000 정도(환불 없음)입니다.</li>
+              <li><b>토스 여행자 선불카드</b>: 토스 앱에서 여권으로 신청하고 호텔이나 지정 CU로 받습니다. 해외 카드(마스터카드·JCB·유니온페이)나 편의점 현금으로 충전하고, T-money 기능도 있습니다(잔액은 따로).</li>
+              <li><b>신용카드</b>: 식당, 카페, 편의점, 백화점은 거의 다 됩니다. 전통시장 노점, 지하상가 노점, 일부 작은 가게는 현금만 받습니다.</li>
+              <li><b>ATM</b>: 'Global ATM' 또는 Visa·Mastercard 표시를 찾으세요. 모든 기계가 해외 카드를 받는 것은 아니니 안 되면 옆 기계나 은행 창구로 가세요.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="유심·eSIM 유심 esim 와이파이 와이파이 로밍 데이터 網卡 上網 網路 漫遊 sim wifi wi-fi data roaming pocket 인천공항">
+          <summary><span class="ic" aria-hidden="true">📶</span><span class="t">유심, eSIM, 무료 와이파이</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>가장 간단한 방법: 출발 전에 eSIM 사기.</b> 도착해서 QR만 찍으면 됩니다. 한국 번호는 없지만 카카오T, 우버, 지도, 번역은 지금 한국 번호 없이도 됩니다.</li>
+              <li><b>한국 010 번호가 필요할 때</b>(예약, 본인 인증)만 실물 유심을 사세요. 한국은 실명제라 본인이 여권을 가지고 카운터에서 개통해야 하고, 대리 개통은 안 됩니다.</li>
+              <li><b>인천공항 T1</b> 1층 입국장: F 근처 통신사 카운터는 24시간, A 근처는 06:00~22:00. <b>T2</b>는 4번·7번 출구 근처에 24시간 카운터가 있습니다. 밤늦게 도착하면 24시간 쪽으로 가세요.</li>
+              <li><b>무료 와이파이</b>: 공항, 카페, 편의점, 지하철역. 다만 차 안과 지하 구간은 자주 끊깁니다.</li>
+              <li>지하상가에 들어가거나 차를 타기 전에 노선을 캡처하거나 오프라인으로 저장해 두세요.</li>
+              <li>포켓 와이파이는 3인 이상 함께 다닐 때 편하지만, 기계를 하나 더 들고 다니고 매일 충전하고 돌아가기 전에 반납해야 합니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="팁 팁 서비스차지 주문 메뉴 물 반찬 식당 小費 服務費 餐廳 點餐 tip tipping service charge restaurant order banchan">
+          <summary><span class="ic" aria-hidden="true">🍽️</span><span class="t">팁, 주문, 식당 예절</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>팁은 주지 않습니다.</b> 직원도 기대하지 않습니다. 호텔·고급 식당은 계산서에 10% 서비스 요금이 붙을 수 있고, 메뉴에 적혀 있습니다.</li>
+              <li><b>물과 반찬은 대부분 셀프</b>이고 더 달라고 해도 돈을 받지 않습니다. 다만 주메뉴(고기·밥·면)를 더 시키면 따로 계산합니다.</li>
+              <li><b>테이블에 호출벨이 있습니다.</b> 누르면 직원이 옵니다(소리가 작지 않습니다). 벨이 없으면 "여기요"라고 부르세요.</li>
+              <li><b>주문 방법</b>: 카운터에서, 입구의 무인 주문기(선결제), 테이블 태블릿이나 QR. 다 먹고 계산서를 카운터로 가져가 결제합니다.</li>
+              <li><b>혼자 식사</b>: 고깃집은 보통 2인분부터이고, 국밥·면·정식집은 혼자 들어가기 좋습니다.</li>
+              <li>반찬을 더 먹고 싶으면 접시를 가리키며 "더 주세요"라고 하면 됩니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="편의점 택배 충전 컵라면 전자레인지 便利商店 泡麵 convenience store cvs cu gs25 7-eleven parcel atm instant noodles">
+          <summary><span class="ic" aria-hidden="true">🏪</span><span class="t">편의점에서 할 수 있는 일</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>T-money 빈 카드 사기</b> <span class="num">₩2,500~4,000</span>(카드비는 환불 없음). 충전은 <b>현금만</b> 되고, 1회 ₩1,000~₩90,000입니다.</li>
+              <li><b>ATM</b>: 'Global ATM' 표시를 찾으세요. 같은 브랜드라도 지점마다 기계가 해외 카드를 받는지 다릅니다.</li>
+              <li><b>무료 온수기, 전자레인지</b>가 있습니다. 컵라면·삼각김밥·바나나우유면 저렴한 한 끼가 됩니다.</li>
+              <li><b>점포 간 반값 택배</b>(CU, GS25)는 한국 휴대폰 번호와 카카오톡 접수 번호가 필요해 관광객은 거의 쓰지 않습니다. 한국에서 외국으로 보낼 때는 우체국 EMS를 쓰세요.</li>
+              <li>24시간 영업은 <b>점포마다 다릅니다</b>. 역이나 대학가 점포는 한밤중에 닫을 수 있습니다.</li>
+              <li>술과 담배는 여권을 확인하고, 만 19세 미만은 살 수 없습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="긴급전화 경찰 신고 구급 구조 응급 112 119 1330 1345 1577-1366 120 다누리 緊急電話 報警 救護車 emergency police ambulance fire">
+          <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">긴급 전화와 도움 요청</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>112 경찰</b>(범죄, 분실, 신변 안전): 24시간 영어·중국어 통역이 됩니다.</li>
+              <li><b>119 소방·구급</b>: 외국어 인력이나 3자 통역이 있습니다. 말로 설명하기 어려우면 119 영상 통화나 문자 신고를 써도 됩니다.</li>
+              <li><b>1330 관광 핫라인</b>(한국관광공사): 24시간, 중국어·영어·일본어 등. 카카오톡에서 '1330관광안내'를 추가해 글로 물어도 됩니다.</li>
+              <li><b>1345 외국인종합안내센터</b>(법무부): 비자, 체류 문제, 평일 09:00~22:00(18시 이후 한국어·영어·중국어).</li>
+              <li><b>1577-1366 다문화가족 상담(Danuri)</b>: 결혼이민자와 다문화 가정의 생활·법률·통역, 연중 365일 24시간, 15개 언어.</li>
+              <li><b>120 서울 다산콜센터</b>: 서울 생활 문제, 외국어 서비스는 평일 09:00~18:00.</li>
+              <li>택시에 물건을 두고 내렸으면 영수증을 챙기고 120이나 1330에 어떻게 찾는지 물어보세요. 지하철역에서 잃어버렸으면 역무실로 바로 가면 됩니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="공항 공항철도 인천공항 서울역 리무진 직통열차 공항버스 機場 仁川 airport incheon arex seoul station limousine transfer">
+          <summary><span class="ic" aria-hidden="true">✈️</span><span class="t">인천공항에서 서울까지</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>공항철도 직통열차</b> <span class="num">₩13,000</span>: T1 43분, T2 51분에 서울역까지 직행. 전 좌석 지정석이고 서울역 도심공항터미널을 무료로 쓸 수 있습니다(일부 항공사).</li>
+              <li><b>공항철도 일반열차</b>: T1→서울역 <span class="num">₩4,750</span>(약 59분), T2 ₩5,350. T-money로 타고 홍대입구·공덕에서 지하철로 갈아탈 수 있습니다.</li>
+              <li><b>주의</b>: 기후동행카드는 공항에서 타고 올 수 없고, 서울에서 공항으로 가서 내리는 것만 됩니다.</li>
+              <li><b>공항버스</b>(리무진): 주요 호텔 지역으로 바로 갑니다. 좌석이 편하고 짐이 많은 사람에게 좋습니다. 노선과 요금은 공항 카운터나 홈페이지에서 확인하세요.</li>
+              <li><b>택시</b>: 시내까지 약 40~60분, 요금은 목적지와 시간대에 따라 다릅니다(야간 +20~40%). 밤늦게는 가장 간단하고 가장 비쌉니다.</li>
+              <li>밤늦게 도착하면 공항철도 막차 시간을 먼저 확인하세요. 놓치면 택시나 심야 공항버스를 타야 합니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="외국인등록증 외국인등록 체류 90일 비자 arc alien registration card visa stay hikorea 1345 外國人登錄證 居留證">
+          <summary><span class="ic" aria-hidden="true">🪪</span><span class="t">외국인등록증(ARC) 만드는 법</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>90일 넘게 체류</b>: 입국일부터 90일 안에 신청해야 합니다. Hi Korea(hikorea.go.kr)에서 예약하고, 사는 곳 관할 출입국·외국인청에 갑니다.</li>
+              <li><b>가져갈 것</b>: 여권, 신청서, 사진 1장(3.5×4.5cm), 거주 증명. 수수료 <span class="num">₩35,000</span>이고 17세 이상은 지문을 찍습니다.</li>
+              <li><b>왜 중요한가</b>: 등록증이 있어야 본인 이름으로 휴대폰을 개통하고 계좌를 만들 수 있고, 은행·배달·쇼핑몰의 본인 인증도 통과합니다. 카드가 없으면 관광용 유심은 인증에서 자주 막힙니다.</li>
+              <li>자세한 절차는 <a href="#ko-living">05 한국 생활 정보</a>에 있습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="건강보험 국민건강보험 병원 의원 약국 진료 진료의뢰서 6개월 nhis 健保 醫療 保險 health insurance hospital clinic pharmacy checkup">
+          <summary><span class="ic" aria-hidden="true">🏥</span><span class="t">살면 건강보험에도 들어야 하나요?</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>네.</b> 6개월 이상 사는 외국인은 자동으로 지역가입자가 됩니다(2019년 7월 16일부터). 결혼이민 F-6, 영주 F-5, 비전문취업 E-9, 유학 D-2·D-4는 입국일부터입니다.</li>
+              <li><b>보험료</b>는 매달 집으로 고지됩니다. 체납 기간에 병원에 가면 보험이 적용되지 않고 전액 자비이며, 체류기간 연장에도 영향을 줄 수 있습니다.</li>
+              <li><b>진료 순서</b>: 가까운 의원 → 필요하면 '진료의뢰서'를 받아 큰 병원 → 처방전을 약국에 내고 약 받기.</li>
+              <li>계산 방식과 예외는 <a href="#ko-living">05 한국 생활 정보</a>에 있습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="쓰레기 종량제 분리수거 음식물 대형폐기물 봉투 垃圾 回收 trash rubbish garbage recycling">
+          <summary><span class="ic" aria-hidden="true">🗑️</span><span class="t">쓰레기는 어떻게 버리나요?</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>일반 쓰레기는 종량제 봉투에.</b> 집 근처 마트나 편의점 같은 지정 판매처에서 사고, 자기 구·시 봉투를 써야 합니다.</li>
+              <li><b>음식물은 따로</b>(전용 봉투, 스티커, 또는 아파트 RFID 음식물 수거기). 플라스틱·종이·병·캔은 분리수거하고 봉투에 넣지 않습니다.</li>
+              <li><b>무단 투기는 최대 100만 원 벌금.</b> 큰 가구와 가전은 스티커를 먼저 사야 합니다.</li>
+              <li>품목과 버리는 시간은 <a href="#ko-living">05 한국 생활 정보</a>에 있습니다.</li>
+            </ul>
+          </div>
+        </details>
+
+
+        <details class="qa" data-keys="먹거리 음식 길거리 시장 전통시장 광장시장 통인시장 남대문시장 빈대떡 육회 마약김밥 칼국수 노점 현금 계좌이체 가격 시세 street food market gwangjang 美食 市場 小吃">
+          <summary><span class="ic" aria-hidden="true">🍢</span><span class="t">광장시장·전통시장 먹거리</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>가는 법</b>: 1호선 종로5가역 8번 출구에서 62m(종로구 창경궁로 88)입니다.</li>
+              <li><b>시간</b>: 먹자골목은 09:00~23:00 연중무휴, 일반 상가는 09:00~18:00, 구제상가는 일요일에 쉽니다.</li>
+              <li><b>대표 메뉴</b>: 녹두빈대떡, 육회, 마약김밥(꼬마김밥), 칼국수. 조리대를 둘러싼 벤치에 앉아 메뉴판을 가리켜 주문하고, 그 자리에서 그 상인에게 계산합니다.</li>
+              <li><b>결제</b>: 노점마다 다릅니다. 카드 결제를 받는 노점이 늘었지만(2024년 비사업자 노점 77곳에 결제 대행 도입), 2026년 현장 취재에서도 "현금이나 계좌이체"만 된다는 곳이 많았습니다. 해외 카드는 더 어렵습니다. 1,000원·5,000원권 소액 현금을 챙기세요.</li>
+              <li><b>먹는 팁</b>: 한 곳에서 배불리 먹기보다, 1인분씩 여러 곳에서 나눠 먹는 방식이 이 시장의 재미입니다. 주말 12~14시와 18~20시는 몹시 붐비니 조금 비켜서 가세요.</li>
+              <li><b>값 확인</b>: 앉기 전에 메뉴판 가격을 보고, 없으면 먼저 물어보세요. 2023년 이후 정량·가격 표시가 강화되어 메뉴판에 양과 값이 적혀 있습니다.</li>
+              <li><b>다른 시장</b>: 통인시장은 엽전을 사서 여러 가게를 돌며 도시락을 채우는 "도시락 카페"로 유명하고, 남대문시장은 야시장 먹거리, 망원시장은 한강 산책과 함께 가기 좋습니다.</li>
+            </ul>
+        <table class="ptable">
+          <caption>서울 시세 (2025~2026년 기준 · 가게·지역마다 다름)</caption>
+          <thead><tr><th>메뉴</th><th>가격</th></tr></thead>
+          <tbody>
+              <tr><td><span class="cat">길거리·분식</span>떡볶이</td><td>4,000~5,000원</td></tr>
+              <tr><td><span class="cat">길거리·분식</span>튀김 / 순대</td><td>각 4,000~5,000원</td></tr>
+              <tr><td><span class="cat">길거리·분식</span>어묵 (1꼬치)</td><td>1,000~1,500원</td></tr>
+              <tr><td><span class="cat">길거리·분식</span>호떡 (1개)</td><td>1,500~2,500원</td></tr>
+              <tr><td><span class="cat">시장</span>녹두빈대떡</td><td>5,000원~</td></tr>
+              <tr><td><span class="cat">시장</span>만두 / 칼국수</td><td>6,000~9,000원</td></tr>
+              <tr><td><span class="cat">시장</span>육회</td><td>19,000~20,000원</td></tr>
+              <tr><td><span class="cat">식당·야식</span>치킨 한 마리</td><td>20,000~25,000원</td></tr>
+              <tr><td><span class="cat">식당·야식</span>삼겹살 1인분</td><td>15,000~20,000원</td></tr>
+          </tbody>
+        </table>
+            <p class="src">출처: 서울 공식 관광정보 광장시장 · 한국관광공사 · 종로구 안내 (2026년 12월 확인)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="문화 문화체험 한복 경복궁 창덕궁 창경궁 덕수궁 궁궐 휴궁 북촌 한옥마을 찜질방 인생네컷 사진부스 culture hanbok palace bukchon 文化 韓服 古宮">
+          <summary><span class="ic" aria-hidden="true">🏯</span><span class="t">경복궁·한복·문화 체험 팁</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>한복은 4대 궁 무료</b>: 경복궁·창덕궁·창경궁·덕수궁은 한복을 입으면 관람료가 무료입니다. 저고리와 치마·바지를 갖춰 입어야 하고, 두루마기만 걸치거나 청바지에 저고리만 입으면 인정되지 않습니다(궁능유적본부 한복무료관람 가이드라인).</li>
+              <li><b>휴궁일</b>: 경복궁은 화요일, 창덕궁·창경궁·덕수궁은 월요일이 휴궁일입니다. 공휴일과 겹치면 문을 열고, 그다음 첫 비공휴일이 휴궁일이 됩니다.</li>
+              <li><b>시간·값</b>: 11~12월은 09:00~17:00(입장 마감 16:00), 3~5월·9~10월은 18:00까지, 6~8월은 18:30까지입니다. 성인 3,000원이고 한복을 입으면 무료입니다.</li>
+              <li><b>한복 대여</b>: 경복궁·안국역 주변에 대여점이 많습니다. 보통 1~2시간 단위로 빌려 입고 궁까지 걸어갑니다. 겨울에는 안에 입는 옷이 두꺼워지니 한 치수 크게 빌리는 편이 편합니다.</li>
+              <li><b>북촌 한옥마을</b>: 관광지가 아니라 주민이 사는 동네입니다. 북촌로11길 일대(레드존)는 관광 목적 방문이 10:00~17:00만 되고, 그 밖의 시간에 관광하면 과태료 10만 원입니다. 떠들지 않기, 쓰레기 되가져가기, 단체는 10명 안팎, 확성기 쓰지 않기, 문틈으로 찍지 않기가 기본 예절입니다.</li>
+              <li><b>찜질방</b>: 입장료를 내고 사우나·찜질·매점을 하루 쓸 수 있는 곳입니다. 씻을 도구와 갈아입을 옷을 챙기고 귀중품은 맡기세요. 밤 시간을 보내야 할 때 특히 유용합니다.</li>
+              <li><b>사진 부스(인생네컷)</b>: 지하철역과 번화가에 셀프 사진 부스가 많습니다. 네 컷이 나오는 형식이고 몇 천 원대이며 대부분 카드가 됩니다. 줄이 길면 같은 브랜드 다른 지점을 찾아보세요.</li>
+            </ul>
+            <p class="src">출처: 궁능유적본부 관람 안내·한복무료관람 가이드라인 · 종로구 북촌 특별관리지역 안내 (2026년 12월 확인)</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="empty" data-qa-empty>
+        <b>'<span data-qa-term></span>'를 찾지 못했습니다</b>
+        다른 말로 한번 해 보세요: 지하철, 버스, 택시, 환전, 유심, 팁, 편의점, 긴급전화.<br>
+        <a href="tel:1330">1330</a>(24시간 중국어·영어)에 전화해도 됩니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="ko-living">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>한국에서 살기: 외국인·다문화 가정 필수</h2></div>
+      <p class="sec-sub">짧은 관광에는 필요 없지만, 살기 시작하면 반드시 만나게 됩니다 — 전화, 건강보험, 쓰레기, 외국인등록증, 장보기. 모든 내용은 공식 안내를 기준으로 했습니다(2026년 12월 정리).</p>
+
+      <div class="card">
+        <h3><span class="ic">☎️</span>먼저 이 3개 번호를 휴대폰에 저장하세요</h3>
+        <ul class="hotlines">
+          <li class="hotline">
+            <span class="tel"><a href="tel:1345">1345</a><small>법무부</small></span>
+            <span class="hb"><b>외국인종합안내센터</b>비자, 체류, 외국인 등록, 생활 문제를 모두 여기서 물어보세요. 20개 언어, 평일 09:00~22:00이고 18시 이후에는 한국어·영어·중국어만 됩니다. 유선·휴대폰 모두 1345로 바로 걸고 일반 통화 요금으로 계산됩니다.</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:15771366">1577-1366</a><small>다문화 가정</small></span>
+            <span class="hb"><b>Danuri 상담센터</b>결혼이민자와 다문화 가정의 생활·법률·긴급 지원을 하고, 병원·경찰·은행·주민센터와 3자 통역도 해 줍니다. 연중 365일 24시간, 15개 언어(2026년 4월부터 아랍어·인도네시아어 추가), 무료입니다.</span>
+          </li>
+          <li class="hotline">
+            <span class="tel"><a href="tel:02120">02-120</a><small>서울시</small></span>
+            <span class="hb"><b>다산콜센터</b>서울 생활의 크고 작은 일: 교통, 수도, 지방세, 주민센터 업무. 5개 언어(영·중·일·베·몽), 평일 09:00~18:00입니다. 02-120으로 걸어 9번을 누른 뒤 언어를 고르세요. 서울 밖에서는 해당 시·군·구 대표번호로 거세요.</span>
+          </li>
+        </ul>
+        <div class="note">
+          <h4>무슨 일에 어디로 걸까</h4>
+          <ul>
+            <li><b>비자, 등록증, 체류 기간</b> → 1345, 외국인에 관한 일은 전화 한 통으로 정리됩니다.</li>
+            <li><b>한국어를 못 알아듣고 통역이 필요</b> → 1577-1366, 병원·경찰과 3자 통화를 부탁할 수 있습니다.</li>
+            <li><b>집주인, 수도·전기, 쓰레기, 주민센터</b> → 120(서울) 또는 각 지방자치단체 대표번호.</li>
+            <li><b>112 경찰, 119 소방·구급</b> → 04 빠른 검색을 보세요.</li>
+          </ul>
+        </div>
+        <p class="src">출처: <a href="https://www.moj.go.kr/moj/196/subview.do" target="_blank" rel="noopener">법무부 1345 안내</a> · <a href="https://liveinkorea.kr/web/lay1/S1T40C44/contents.do" target="_blank" rel="noopener">Danuri 상담센터</a> · <a href="https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200020" target="_blank" rel="noopener">120 다산콜센터 외국어 서비스</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🏥</span>국민건강보험: 6개월을 채우면 반드시 가입</h3>
+        <p>2019년 7월 16일부터 한국에 6개월 이상 사는 외국인은 회사 직원이나 그 가족으로 가입한 경우가 아니면 <b>자동</b>으로 지역가입자가 됩니다. 원하든 원하지 않든 의무입니다.</p>
+        <ul class="items wide">
+          <li><span class="k">6M</span><span><b>언제부터</b><span class="d">보통 입국 후 6개월이 되는 다음 날부터입니다. 결혼이민(F-6), 영주(F-5), 비전문취업(E-9), 유학(D-2·D-4) 등은 <b>입국일부터</b>입니다(유학생은 2021년 3월부터 적용). 이 6개월 동안 출국한 날이 합계 30일을 넘으면 돌아온 뒤 다시 계산합니다.</span></span></li>
+          <li><span class="k">₩</span><span><b>보험료 계산</b><span class="d">매달 집으로 고지서가 옵니다. 소득·재산으로 계산하고, 확인이 안 되면 전년도 전체 가입자 평균 보험료가 하한입니다(F-5·F-6 가구는 제외). 유학생(D-2·D-4)은 소득·재산 기준을 충족하면 50%, 종교(D-6) 등은 30% 깎아 줍니다.</span></span></li>
+          <li><span class="k">!</span><span><b>안 내면 어떻게 되나</b><span class="d">체납 기간에 병원에 가면 보험이 전혀 적용되지 않고 전액 자비입니다. 체류기간 연장이 제한될 수도 있습니다. 이사나 비자 변경은 꼭 신고하세요.</span></span></li>
+        </ul>
+        <p style="margin-top:16px"><b>병원 가는 순서</b></p>
+        <ol class="steps">
+          <li><b>먼저 집 근처 의원.</b> 감기, 장염, 피부, 이비인후과는 내과·이비인후과·가정의학과부터 가면 접수비가 가장 쌉니다.</li>
+          <li><b>큰 병원이 필요하면 의사에게 '진료의뢰서'를 받으세요.</b> 의뢰서를 받아 상급종합병원으로 갑니다. 의뢰서 없이 대형병원 외래에 가면 보험이 안 되고 전액 자비입니다. 응급, 출산, 치과, 가정의학과 등은 예외입니다.</li>
+          <li><b>처방전은 밖의 약국에서 약을 받습니다.</b> 한국 병원은 진료만 하고 약을 팔지 않습니다. 병원과 약국이 분리되어 있습니다.</li>
+        </ol>
+        <p class="src">출처: <a href="https://www.nhis.or.kr/english/wbheaa02900m01.do" target="_blank" rel="noopener">국민건강보험공단 외국인 가입</a> · <a href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0102.html" target="_blank" rel="noopener">진료 절차(진료의뢰서)</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗑️</span>쓰레기: '종량제 봉투'를 꼭 써야 합니다</h3>
+        <ul class="items wide">
+          <li><span class="k">봉</span><span><b>일반 쓰레기는 종량제 봉투에</b><span class="d">집 근처 마트나 편의점 같은 지정 판매처에서 삽니다. 봉투에 구·시 이름이 찍혀 있어 다른 구 봉투는 자주 거절되고, 가격도 구마다 다릅니다.</span></span></li>
+          <li><span class="k">음</span><span><b>음식물은 따로</b><span class="d">음식물 전용 봉투나 스티커, 또는 아파트의 RFID 음식물 수거기를 씁니다. 음식물을 일반 비닐봉지에 넣어 버리면 과태료가 붙습니다.</span></span></li>
+          <li><span class="k">분</span><span><b>재활용은 봉투에 넣지 않습니다</b><span class="d">플라스틱, 비닐, 종이, 유리병, 철·알루미늄 캔을 나눠서 내용물을 비우고 물로 헹군 뒤 뚜껑과 라벨을 떼세요. 우유·주스 종이팩은 종이류와 따로 버립니다.</span></span></li>
+          <li><span class="k">시</span><span><b>버리는 시간은 단지마다 다릅니다</b><span class="d">아파트 게시판, 구청 홈페이지를 보거나 관리실에 물어보세요. 너무 일찍 내놓으면 거절될 수 있습니다.</span></span></li>
+          <li><span class="k">대</span><span><b>가구 같은 대형 폐기물은 스티커부터</b><span class="d">대형 폐기물 스티커는 구청이나 인터넷에서 사고, 붙인 뒤 배출 예약을 합니다. 냉장고·세탁기·TV는 무료 방문 수거(1599-0903)가 됩니다.</span></span></li>
+        </ul>
+        <div class="note">
+          <h4>얼마나 부과되나</h4>
+          <ul>
+            <li>분리하지 않거나, 규정 봉투를 쓰지 않거나, 아무 데나 버리면 「폐기물관리법」에 따라 <b>100만 원 이하</b>의 과태료가 부과됩니다. 외국인도 같습니다.</li>
+          </ul>
+        </div>
+        <p class="src">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148928302" target="_blank" rel="noopener">정책브리핑(법제처) 생활폐기물 배출과 과태료</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🪪</span>외국인등록증(ARC): 한국 생활의 만능 열쇠</h3>
+        <p>90일 넘게 체류하면 입국일부터 <b>90일 안에</b> 외국인 등록을 해야 합니다. 이 카드가 없으면 계좌 개설, 휴대폰 개통, 집 구하기가 모두 어렵습니다.</p>
+        <ol class="steps">
+          <li><b>Hi Korea에서 예약</b>(hikorea.go.kr, 영어·중국어 지원), 사는 곳 관할 출입국·외국인청을 고릅니다.</li>
+          <li><b>여권, 신청서, 사진 1장(3.5×4.5cm), 거주 증명</b>(임대차계약서, 기숙사 확인서, 공과금 영수증 등)을 챙깁니다. 17세 이상은 지문을 찍습니다.</li>
+          <li><b>수수료 35,000원</b>을 현장에서 현금 또는 현금 납부를 확인할 수 있는 방법으로 냅니다. 카드를 현장에서 받거나 집으로 우편으로 받습니다.</li>
+        </ol>
+        <ul class="items wide" style="margin-top:14px">
+          <li><span class="k">증</span><span><b>신분증과 같은 효력</b><span class="d">「출입국관리법」에 따라 외국인등록증은 한국인의 주민등록증과 같은 효력이 있습니다. 항상 가지고 다녀야 하고, 없으면 과태료가 붙을 수 있습니다. 2025년 1월부터는 휴대폰으로 '모바일 등록증'도 받을 수 있습니다.</span></span></li>
+          <li><span class="k">통</span><span><b>내 이름으로 휴대폰 개통</b><span class="d">ARC가 있어야 본인 명의 번호(알뜰폰 포함)를 만들 수 있습니다. 은행 앱, 배달, 쇼핑몰의 본인 인증은 통신사에 등록된 외국인등록번호로 확인합니다.</span></span></li>
+          <li><span class="k">주</span><span><b>관광용 유심은 인증이 자주 막힙니다</b><span class="d">여권으로 개통한 단기 관광 번호는 은행·공공기관 본인 인증이 대부분 안 됩니다. 정식 번호가 필요하면 ARC 원본을 들고 매장에 한 번 다녀오는 것이 가장 빠릅니다.</span></span></li>
+        </ul>
+        <p class="src">출처: <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">Hi Korea</a> · <a href="https://www.moj.go.kr/bbs/moj/93/559234/artclView.do" target="_blank" rel="noopener">법무부 외국인등록증 안내</a></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🛒</span>장보기, 할랄, 같은 나라 사람 찾기: 생활 정보는 어디서</h3>
+        <ul class="items wide">
+          <li><span class="k">이</span><span><b>서울 이태원</b><span class="d">6호선 이태원역. 1976년에 문을 연 한국 최초의 이슬람 사원 '서울중앙성원'이 여기 있습니다. 주변(우사단길)에는 한국이슬람중앙회(KMF) 인증 할랄 식당, 할랄 정육점, 할랄 슈퍼가 있습니다.</span></span></li>
+          <li><span class="k">안</span><span><b>안산 원곡동</b><span class="d">2009년 지정된 '다문화마을특구'로, 한국 최대 외국인 밀집 지역 중 하나입니다(특구 인구 약 2만 명, 그중 외국인과 외국 국적 동포가 89%, 2024년 6월). 안산역 맞은편 다문화 음식 거리에는 12개국 식당이 있고, 각국 식료품점·외국어 은행·휴대폰 매장이 같은 거리에 있습니다. 문의 1666-1234.</span></span></li>
+          <li><span class="k">가</span><span><b>집 근처 가족센터</b><span class="d">시·군·구 가족센터에서 다문화 가정 한국어 교실, 통역, 상담을 대부분 무료로 합니다. 외국인주민센터나 주민센터에서도 물어볼 수 있습니다.</span></span></li>
+          <li><span class="k">온</span><span><b>온라인 다국어 정보</b><span class="d">Danuri 포털(liveinkorea.kr)에는 여러 언어로 된 한국 생활 안내가 있습니다. 사회통합프로그램(socinet.go.kr)에서는 한국어와 '한국사회 이해' 수업을 들을 수 있고, 영주·귀화에 도움이 됩니다.</span></span></li>
+        </ul>
+        <p class="src">출처: <a href="https://korean.visitseoul.net/attractions/%EC%9D%B4%EC%8A%AC%EB%9E%8C-%EC%84%9C%EC%9A%B8%EC%A4%91%EC%95%99%EC%84%B1%EC%9B%90/KOP004863" target="_blank" rel="noopener">서울 공식 관광 서울중앙성원</a> · <a href="https://www.ansan.go.kr/global/common/cntnts/selectContents.do?cntnts_id=C0001007" target="_blank" rel="noopener">안산시 다문화마을특구</a> · <a href="https://www.immigration.go.kr/immigration/1571/subview.do" target="_blank" rel="noopener">법무부 사회통합프로그램</a></p>
+      </div>
+
+      <div class="note">
+        <h4>이 페이지는 '살아 보는 사람'을 위한 것입니다</h4>
+        <ul>
+          <li>면세, 교통카드, 쇼핑은 01~03에, 지하철·택시·환전·유심·긴급전화는 04에 있습니다.</li>
+          <li>규정은 바뀝니다. 일을 처리하기 전에 1345(한국어·중국어)로 한 번 확인하는 것이 가장 안전합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요청·의견 남기기 -->
+  <section class="sec" id="ko-request">
+    <div class="wrap">
+      <div class="card fb">
+        <h3><span class="ic">💬</span>필요한 정보나 불편한 점이 있으면 말씀해 주세요</h3>
+        <p class="fb-lead">말로 하셔도, 글로 적으셔도 됩니다. <b>바로 보완해서 올려 드립니다</b>. 연락처는 선택이라 적지 않으셔도 됩니다.</p>
+        <form class="fb-form" data-fb-form novalidate data-lang="ko"
+              data-empty="필요한 내용을 적어 주세요." data-sending="보내는 중…" data-fail="지금은 전송이 안 됩니다. 잠시 뒤 다시 보내시거나 a90915719@gmail.com으로 보내 주세요."
+              data-novoice="이 브라우저는 음성 입력을 지원하지 않습니다. 아래에 직접 입력해 주세요." data-denied="마이크가 막혀 있습니다. 마이크를 허용한 뒤 다시 누르시거나 직접 입력해 주세요."
+              data-listening="말씀하세요…… (다시 누르면 멈춥니다)" data-nospeech="잘 못 들었습니다. 한 번 더 말씀해 주세요." data-voicefail="음성 입력이 되지 않았습니다. 직접 입력해 주세요.">
+          <textarea data-fb-message name="message" rows="4" placeholder="예: 부산 지하철 환승 정보도 넣어 주세요" aria-label="예: 부산 지하철 환승 정보도 넣어 주세요"></textarea>
+          <div class="fb-row">
+            <button type="button" class="fb-mic" data-fb-mic aria-pressed="false" data-label="🎤 말로 입력하기" data-label-on="⏹ 듣는 중 · 멈추기">🎤 말로 입력하기</button>
+            <span class="fb-mic-hint" data-fb-mic-hint>마이크를 누르고 말하면 글로 적힙니다</span>
+          </div>
+          <input type="email" data-fb-contact name="contact" placeholder="연락 이메일 (선택)" aria-label="연락 이메일 (선택)" autocomplete="email">
+          <div class="fb-row fb-actions">
+            <button type="submit" class="fb-send">보내기</button>
+            <p class="fb-msg" data-fb-msg aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="fb-done" data-fb-done hidden><p>잘 받았습니다! 확인하고 바로 반영하겠습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+
 </div>
 
 </main>
@@ -2067,10 +2962,11 @@ html{scroll-behavior:smooth}
         <p class="only-zh">想看實際畫面？K-Vibe Seoul 用短片記錄首爾——地鐵、街區、小店，走一趟給你看（影片為英文）。</p>
         <p class="only-en">Want to see it first? K-Vibe Seoul films Seoul in short clips — subway, streets, small shops.</p>
         <p class="only-ja">実際の映像を見たいなら、K-Vibe Seoul のショート動画へ。地下鉄、街、小さなお店を一緒に歩けます（動画は英語）。</p>
+        <p class="only-ko">먼저 영상으로 보고 싶다면? K-Vibe Seoul이 서울을 짧은 영상으로 담았습니다 — 지하철, 거리, 작은 가게까지 함께 걸어요(영상은 영어).</p>
         <div class="btn-row">
           <a class="btn ghost" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-            <span class="only-zh">前往頻道</span><span class="only-en">Open channel</span><span class="only-ja">チャンネルへ</span>
+            <span class="only-zh">前往頻道</span><span class="only-en">Open channel</span><span class="only-ja">チャンネルへ</span><span class="only-ko">채널 열기</span>
           </a>
         </div>
       </div>
@@ -2080,6 +2976,7 @@ html{scroll-behavior:smooth}
         <p class="only-zh">本頁由 결 GYEOL 製作。我們在韓國做網站和 AI 導覽員，也把在首爾看到的東西寫成中文。</p>
         <p class="only-en">Made by 결 GYEOL — a small web studio in Korea. We build websites and AI guides, and write down what we see in Seoul.</p>
         <p class="only-ja">このページは 결 GYEOL が作りました。韓国でウェブサイトと AI ガイドを作り、ソウルで見たことを日本語でも書いています。</p>
+        <p class="only-ko">이 페이지는 결 GYEOL이 만들었습니다. 한국에서 웹사이트와 AI 안내를 만들고, 서울에서 본 것을 기록합니다.</p>
         <div class="btn-row">
           <a class="btn" href="https://studiogyeol.kr/" target="_blank" rel="noopener">studiogyeol.kr</a>
         </div>
@@ -2088,21 +2985,23 @@ html{scroll-behavior:smooth}
     <p class="disc only-zh">價格與制度以 2026 年 12 月為準，店家、路線與規定可能變動。出發前請以官方公告與現場標示為準。</p>
     <p class="disc only-en">Prices and rules are as of December 2026 and can change. Check official notices and in-store signs before you travel.</p>
     <p class="disc only-ja">価格や制度は 2026年12月時点のものです。店舗・路線・規定は変わる可能性があるため、出発前に公式の発表と現地の表示をご確認ください。</p>
+    <p class="disc only-ko">가격과 제도는 2026년 12월 기준이고, 매장·노선·규정은 달라질 수 있습니다. 출발 전에 공식 안내와 현장 표시를 확인하세요.</p>
     <p class="copy">© 2026 결 GYEOL · studiogyeol.kr/korea/</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var LANGS = ['zh','en','ja'];
+  var LANGS = ['ko','zh','en','ja'];
   var blocks = document.querySelectorAll('[data-lang-block]');
   var btns = document.querySelectorAll('[data-set-lang]');
   var TITLES = {
     zh: '韓國自由行 3 件事＋實戰 Q&A — 退稅・逛街・地鐵換錢 | K-Vibe Seoul',
     en: 'First Trip to Korea: 3 Things + Practical Q&A — Tax Refund, Shopping, Subway, Money | K-Vibe Seoul',
-    ja: '初めての韓国旅行、まずは3つ＋実践Q&A — 免税・買い物・地下鉄両替 | K-Vibe Seoul'
+    ja: '初めての韓国旅行、まずは3つ＋実践Q&A — 免税・買い物・地下鉄両替 | K-Vibe Seoul',
+    ko: '한국 첫 여행 3가지＋실전 Q&A — 즉시 면세・쇼핑・지하철 환전 | K-Vibe Seoul'
   };
-  var HTML_LANG = { zh: 'zh-Hant', en: 'en', ja: 'ja' };
+  var HTML_LANG = { ko: 'ko', zh: 'zh-Hant', en: 'en', ja: 'ja' };
 
   function setLang(lang, remember){
     if(LANGS.indexOf(lang) < 0) lang = 'zh';
@@ -2142,6 +3041,7 @@ html{scroll-behavior:smooth}
       var v = q.toLowerCase();
       if(v.indexOf('ja') === 0){ initial = 'ja'; }
       else if(v.indexOf('en') === 0){ initial = 'en'; }
+      else if(v.indexOf('ko') === 0 || v.indexOf('kr') === 0){ initial = 'ko'; }
     }else{
       var saved = localStorage.getItem('korea_lang');
       if(LANGS.indexOf(saved) > -1){ initial = saved; }
@@ -2386,6 +3286,110 @@ html{scroll-behavior:smooth}
       apply(target);
     }
   });
+})();
+
+/* ---------- 요청·의견 남기기 (FormSubmit · 서버 없이 메일로 접수) ---------- */
+(function(){
+  var forms = document.querySelectorAll('[data-fb-form]');
+  if(!forms.length) return;
+  var FS_MAIL = 'a90915719' + '@' + 'gmail.com';
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var SR_LANG = { ko: 'ko-KR', zh: 'zh-TW', en: 'en-US', ja: 'ja-JP' };
+  var SUBJ = { ko: '코리아가이드 요청', zh: '코리아가이드 요청', en: '코리아가이드 요청', ja: '코리아가이드 요청' };
+
+  for(var i = 0; i < forms.length; i++){
+    (function(form){
+      var block = form.closest('[data-lang-block]');
+      var lang = form.getAttribute('data-lang') || (block && block.getAttribute('data-lang-block')) || 'ko';
+      var msgEl = form.querySelector('[data-fb-message]');
+      var contactEl = form.querySelector('[data-fb-contact]');
+      var msg = form.querySelector('[data-fb-msg]');
+      var micBtn = form.querySelector('[data-fb-mic]');
+      var micHint = form.querySelector('[data-fb-mic-hint]');
+      var done = block ? block.querySelector('[data-fb-done]') : null;
+      var sendBtn = form.querySelector('button[type="submit"]');
+      var sendHtml = sendBtn ? sendBtn.innerHTML : '';
+      var rec = null, listening = false;
+      var hintDefault = micHint ? micHint.textContent : '';
+
+      function d(k){ return form.getAttribute('data-' + k) || ''; }
+      function resetMic(){ listening = false; micBtn.setAttribute('aria-pressed','false'); micBtn.textContent = micBtn.getAttribute('data-label') || ''; if(micHint) micHint.textContent = hintDefault; }
+
+      micBtn.addEventListener('click', function(){
+        if(!SR){ micHint.textContent = d('novoice'); if(msgEl) msgEl.focus(); return; }
+        if(listening && rec){ try{ rec.stop(); }catch(e){} return; }
+        rec = new SR();
+        rec.lang = SR_LANG[lang] || 'ko-KR';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onstart = function(){
+          listening = true;
+          micBtn.setAttribute('aria-pressed','true');
+          micBtn.textContent = micBtn.getAttribute('data-label-on') || '';
+          micHint.textContent = d('listening');
+        };
+        rec.onresult = function(e){
+          var t = '';
+          for(var r = e.resultIndex; r < e.results.length; r++){
+            if(e.results[r].isFinal) t += e.results[r][0].transcript;
+          }
+          if(!t) return;
+          var cur = (msgEl.value || '').replace(/\s+$/, '');
+          msgEl.value = (cur ? cur + ' ' : '') + t.replace(/^\s+/, '');
+          if(micHint) micHint.textContent = hintDefault;
+        };
+        rec.onerror = function(e){
+          var err = e && e.error;
+          if(err === 'not-allowed' || err === 'service-not-allowed'){ micHint.textContent = d('denied'); }
+          else if(err === 'no-speech'){ micHint.textContent = d('nospeech'); }
+          else { micHint.textContent = d('voicefail'); }
+          resetMic();
+        };
+        rec.onend = function(){ resetMic(); };
+        try{ rec.start(); }
+        catch(err){ resetMic(); micHint.textContent = d('voicefail'); }
+      });
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var text = (msgEl && msgEl.value || '').replace(/\s+/g, ' ').trim();
+        var contact = (contactEl && contactEl.value || '').trim();
+        msg.textContent = '';
+        if(text.length < 2){ msg.textContent = d('empty'); if(msgEl) msgEl.focus(); return; }
+
+        if(sendBtn){ sendBtn.disabled = true; sendBtn.textContent = d('sending'); }
+        var payload = {
+          _subject: '[' + (SUBJ[lang] || '코리아가이드 요청') + '] ' + lang + ' · ' + text.slice(0, 40),
+          _template: 'table',
+          _captcha: 'false',
+          '요청 내용': text,
+          '연락처 (선택)': contact || '(적지 않음)',
+          '페이지 언어': lang,
+          '요청 위치': 'studiogyeol.kr/korea/ · 요청·의견 박스'
+        };
+        fetch('https://formsubmit.co/ajax/' + FS_MAIL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function(r){ return r.json(); })
+          .then(function(res){
+            if(res && (res.success === true || res.success === 'true')){
+              form.hidden = true;
+              if(done) done.hidden = false;
+              try{ if(window.gtag) gtag('event', 'feedback_submit', { lang: lang }); }catch(e2){}
+            }else{
+              if(sendBtn){ sendBtn.disabled = false; sendBtn.innerHTML = sendHtml; }
+              msg.textContent = d('fail');
+            }
+          })
+          .catch(function(){
+            if(sendBtn){ sendBtn.disabled = false; sendBtn.innerHTML = sendHtml; }
+            msg.textContent = d('fail');
+          });
+      });
+    })(forms[i]);
+  }
 })();
 </script>
 

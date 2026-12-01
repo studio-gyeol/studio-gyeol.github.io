@@ -235,6 +235,44 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
 /* Korean typography */
 [data-lang-block="ko"] .say,[data-lang-block="ko"] .sec-sub,[data-lang-block="ko"] .card p{letter-spacing:0;word-break:keep-all}
 
+/* ---------- share ---------- */
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0}
+.share-btn{
+  display:inline-flex;align-items:center;gap:8px;appearance:none;font:inherit;cursor:pointer;
+  font-size:14px;font-weight:500;line-height:1.3;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  box-shadow:0 2px 8px rgba(94,72,38,.05);
+}
+.share-btn:hover{border-color:var(--gold);background:#FFFAF0}
+.share-btn .ic{font-size:15px;line-height:1}
+.share-hint{margin:0;font-size:12px;line-height:1.55;color:var(--ink-3);font-weight:300;flex:1 1 240px}
+.share-hint b{font-weight:500;color:var(--ink-2)}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:80;
+  background:var(--ink);color:#fff;font-size:13.5px;line-height:1.45;font-weight:400;
+  padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.18);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  max-width:88vw;text-align:center;word-break:break-all;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 결 GYEOL CTA ---------- */
+.cta-sec{padding-top:26px}
+.cta-card{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FBF3E4 100%);
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;
+  box-shadow:var(--shadow);
+}
+.cta-kicker{margin:0 0 9px;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2)}
+.cta-card h3{margin:0 0 10px;font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.5;font-weight:600}
+.cta-card p{margin:0 0 17px;color:var(--ink-2);font-weight:300;font-size:15px}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:500;line-height:1.3}
+.cta-btn:hover{background:var(--gold-2);color:#fff;text-decoration:none}
+@media (max-width:430px){
+  .cta-card{padding:22px 19px}
+  .cta-card h3{font-size:17.5px}
+}
+
 /* ---------- sections ---------- */
 .sec{padding:40px 0 6px;scroll-margin-top:72px}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
@@ -701,6 +739,16 @@ html{scroll-behavior:smooth}
         <li><a href="#zh-living"><span class="n">05</span>在地生活</a></li>
       </ul>
       <p class="meta-line">繁體中文 · 2026 年 12 月整理 · 讀完約 8 分鐘 · 可搜尋</p>
+      <div class="share-row">
+        <button type="button" class="share-btn" data-share
+                data-share-title="韓國自由行 3 件事＋實戰 Q&amp;A | K-Vibe Seoul"
+                data-share-text="地鐵、換錢、市場、外縣市旅行、二手挖寶、合法打工，四種語言整理好的韓國指南"
+                data-share-done="已複製網址，貼到 LINE 或訊息裡就行。"
+                data-share-fail="複製失敗，請直接傳這個網址：">
+          <span class="ic" aria-hidden="true">📤</span><span>分享給朋友</span>
+        </button>
+        <p class="share-hint">📱 <b>存到手機主畫面</b> — 瀏覽器選單（⋮ 或分享）→ <b>加到主畫面</b></p>
+      </div>
     </div>
   </section>
 
@@ -869,9 +917,13 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="機場">✈️ 機場</button></li>
           <li><button type="button" data-key="美食">🍢 美食</button></li>
           <li><button type="button" data-key="文化體驗">🏯 文化</button></li>
+          <li><button type="button" data-key="市場散策">🏛️ 市場散策</button></li>
+          <li><button type="button" data-key="外縣市旅行">🚅 外縣市旅行</button></li>
+          <li><button type="button" data-key="二手挖寶">🛍️ 二手挖寶</button></li>
+          <li><button type="button" data-key="工作">💼 工作</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="14 個主題" data-count="{n} / {t} 個主題">14 個主題</span>
+          <span data-qa-status aria-live="polite" data-none="18 個主題" data-count="{n} / {t} 個主題">18 個主題</span>
           <span>點標題展開</span>
         </p>
       </div>
@@ -1089,11 +1141,73 @@ html{scroll-behavior:smooth}
             <p class="src">出處：宮陵遺蹟本部參觀指南・韓服免費參觀指引 · 鐘路區北村特別管理地區公告（2026 年 12 月確認）</p>
           </div>
         </details>
+
+        <details class="qa" data-keys="市場散策 市場 散策 南大門 南大門市場 東大門 東大門市場 清溪川 批發 零售 童裝 帶魚 刀削麵 ddp 東大門設計廣場 夜間 散步 市場散策 market markets namdaemun dongdaemun cheonggyecheon wholesale retail night walk">
+          <summary><span class="ic" aria-hidden="true">🏛️</span><span class="t">南大門・東大門・清溪川：市場與夜間散步</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>南大門市場</b>：4 號線會賢站 5 號出口 179m。平日 00:00~23:00，<b>週日固定公休</b>（外側店家自主營業）。童裝商街規模約佔全韓國市場的 80%，生活用品、進口雜貨也很多；地下進口商街 06:00~18:30。</li>
+              <li><b>帶魚鍋・刀削麵巷</b>：帶魚鍋巷 03:00~21:00。每家價格不同，坐下來前先看菜單；怕辣可以找也有烤魚的店。</li>
+              <li><b>東大門的批發和零售時間不同</b>：批發 22 棟 21:00~翌日 07:00，其中 6 棟 24 小時（東大門時尚城觀光特區）。批發以店家為對象，旅客多半是參觀，買東西到零售賣場比較方便。</li>
+              <li><b>零售賣場</b>：Doota Mall 10:30~24:00、Migliore 10:30~02:00（週一休）。<b>DDP</b> 在東大門歷史文化公園站 1 號出口，每天 10:00~20:00，晚上來看建築燈光也很好。</li>
+              <li><b>清溪川</b>：清溪廣場到高山水橋 5.84km（整條溪 8.12km），<b>24 小時開放</b>，夜間景觀照明 18:00~02:00。從光化門站 5 號出口出發，往廣藏市場、DDP 方向走，就是一條晚間路線。</li>
+              <li><b>行程建議</b>：南大門避開週日；東大門白天逛零售、深夜看批發；清溪川傍晚開始走。冬天河邊風冷，多穿一層。</li>
+            </ul>
+            <p class="src">出處：<a href="https://www.namdaemunmarket.co.kr/01_int/04.php" target="_blank" rel="noopener">南大門市場商人會店鋪指南</a> · <a href="https://dft.co.kr/theme/daontheme_simple05/html/company/02.php" target="_blank" rel="noopener">東大門時尚城觀光特區</a> · <a href="https://www.doota-mall.com/m/store/location.do" target="_blank" rel="noopener">Doota Mall</a> · <a href="https://www.sisul.or.kr/open_content/cheonggye/intro/summary.jsp" target="_blank" rel="noopener">首爾設施公團 清溪川</a>（2026 年 12 月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="外縣市旅行 外縣市 地方旅行 ktx 韓國鐵路 慶州 佛國寺 釜山 海雲台 甘川 札嘎其 濟州 租車 機票 day trip day trips train korail gyeongju bulguksa busan jeju rental car rail pass">
+          <summary><span class="ic" aria-hidden="true">🚅</span><span class="t">首爾以外：KTX 去慶州・釜山，飛機去濟州</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>訂票</b>：Korail 官方英文網站（korail.com/global）、Korail+ App、車站窗口與售票機。外國旅客也能買 KORAIL PASS（2・3・4・5 日）。詢問 1599-7777（08:00~22:00，英・日・中）。</li>
+              <li><b>車程</b>：首爾–釜山約 2 小時 30 分、首爾–慶州約 2 小時 10 分，依列車而異，訂票畫面會顯示。週末、連假的票很快就賣完。</li>
+              <li><b>慶州</b>：KTX 站名是<b>慶州站</b>（舊稱新慶州站）。不在市區，而在西邊 12km 的乾川邑，要再轉巴士或計程車。站前搭 700 號（約 50~60 分）或 711 號去佛國寺。</li>
+              <li><b>佛國寺</b>：2023 年 5 月 4 日起<b>免費</b>，全年無休。入場截止 11~1 月 17:00、2・10 月 17:30、3~9 月 18:00。停車自小客車 2,000 韓元。</li>
+              <li><b>釜山</b>：釜山站就在舊市區，到南浦洞、札嘎其搭地鐵很快。札嘎其市場 05:00~22:00（每月第 1、3 個週二休）；甘川文化村免費，3~10 月 09:00~18:00、11~2 月 09:00~17:00，從土城站 6 號出口轉村巴士。海雲台海邊列車單程 8,000 韓元、天空艙另計，冬季 08:30~18:00。</li>
+              <li><b>濟州</b>：金浦–濟州約 1 小時多，是全球最繁忙的航線，務必提早訂。機場利木津 600・800・800-1 號，市內巴士 1,200 韓元（交通卡 1,150）。T-money 上下車都要感應，40 分鐘內可免費轉乘 2 次。</li>
+              <li><b>濟州租車</b>：需國際駕照（日內瓦・維也納公約締約國發行）與護照。旺季車子很快租完，請先預約。</li>
+            </ul>
+            <p class="src">出處：<a href="https://www.korail.com/global/en" target="_blank" rel="noopener">Korail（英文）</a> · <a href="http://www.bulguksa.or.kr/bbs/content.php?co_id=application" target="_blank" rel="noopener">佛國寺參觀時間・費用</a> · <a href="https://www.bisco.or.kr/jagalchimarket/" target="_blank" rel="noopener">釜山設施公團 札嘎其市場</a> · <a href="https://www.gamcheon.or.kr/" target="_blank" rel="noopener">甘川文化村</a> · <a href="https://www.bluelinepark.com/" target="_blank" rel="noopener">海雲台 Blue Line Park</a> · <a href="https://www.visitjeju.net/" target="_blank" rel="noopener">Visit Jeju</a>（2026 年 12 月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="二手挖寶 二手 古著 挖寶 跳蚤市場 東廟 東廟市場 廣藏市場 進口二手 高速巴士客運站 地下街 大創 省錢 二手挖寶 thrift vintage flea market dongmyo gwangjang goto mall daiso">
+          <summary><span class="ic" aria-hidden="true">🛍️</span><span class="t">省錢的二手・挖寶購物</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>東廟二手市場</b>：東廟前站 3 號出口 61m。全年無休 10:00~17:00（部分到 18:00）；平日只開一部分，<b>週末整條街最熱鬧</b>。新衣、古著、雜貨、生活用品混在一起，挖寶很有趣。</li>
+              <li><b>廣藏市場 2 樓進口二手商街</b>：10:00~19:00，週日休。鐘路五街站 8 號出口 62m。上樓的樓梯又窄又不顯眼，認「2층 구제상가」招牌。</li>
+              <li><b>Goto Mall</b>（高速巴士客運站地下街）：3・7・9 號線高速巴士客運站，10:00~22:00，全年無休（春節・中秋當天休）。約 620 家店，先記住出口號碼。</li>
+              <li><b>Daiso</b>：500・1,000・1,500・2,000・3,000・5,000 韓元六段均一價。約 80% 商品在 2,000 韓元以下，1,000 韓元商品佔一半，補旅行小物、生活用品很好用。</li>
+              <li><b>帶點現金</b>：市場、攤位很多只收現金或轉帳。帶 1,000・5,000 韓元小鈔，價格先問再坐。</li>
+              <li><b>買二手衣</b>：尺寸標示各家不同，很多店不能退換。能試穿就一定要試。</li>
+            </ul>
+            <p class="src">出處：<a href="https://korean.visitseoul.net/shopping/%EB%8F%99%EB%AC%98-%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5-KR/KOP009646" target="_blank" rel="noopener">首爾官方觀光 東廟跳蚤市場</a> · <a href="https://korean.visitseoul.net/area/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5/KOP000286" target="_blank" rel="noopener">廣藏市場</a> · <a href="https://www.sisul.or.kr/open_content/undershop/guide/terminal/gangnam.jsp" target="_blank" rel="noopener">首爾設施公團 Goto Mall</a> · <a href="https://www.daiso.co.kr/" target="_blank" rel="noopener">Daiso</a>（2026 年 12 月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="工作 打工 就業 求職 留學生 時間制就業 許可 簽證 非法就業 1345 1577-0071 僱用24 就業24 job jobs work part-time student visa employment">
+          <summary><span class="ic" aria-hidden="true">💼</span><span class="t">外國人・留學生的合法工作與打工</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>留學生（D-2）、語言研修（D-4-1）打工前一定要先取得時間制就業許可。</b>沒有許可就是非法就業，可處 <b>3 年以下有期徒刑或 3,000 萬韓元以下罰金</b>，也可能被強制出境（《出入國管理法》）。</li>
+              <li><b>怎麼申請</b>：先拿學校留學生負責人的「時間制就業確認書」，到 Hi Korea 線上申請或管轄出入國・外國人官署辦理。手續費免費。需申請書、護照、外國人登錄證、勞動契約書、事業者登錄證副本等。</li>
+              <li><b>條件與時數</b>：最近學期成績 C（2.0）以上，韓語 TOPIK 3 級（1~2 年級）或 4 級（3~4 年級・研究所）等。學期中平日每週 25 小時（認證大學・成績優良 30 小時），週末與假期不限。各校・各簽證不同，先向國際處確認。</li>
+              <li><b>可以做的工作</b>：餐廳助手、辦公室助理、販售助理等學生程度的單純勞務。製造業・建設業、風俗娛樂業、外送・代駕等特殊僱用不予許可。</li>
+              <li><b>官方窗口</b>：<a href="tel:1345">1345</a>（法務部，20 種語言）・<a href="tel:1350">1350</a>（僱用勞動部）・<a href="tel:15770071">1577-0071</a>（外國人力諮詢中心，18 種語言，09:00~18:00）・<a href="https://www.work24.go.kr/" target="_blank" rel="noopener">僱用24</a>・<a href="https://www.eps.go.kr/" target="_blank" rel="noopener">EPS 外國人僱用管理系統</a>。</li>
+              <li><b>民間平台</b>：Saramin KoMate、KOWORK、ViaKorea 等。投履歷前先確認自己的簽證能否在那個行業・店家工作；先收費的非法仲介、派遣介紹要避開。</li>
+              <li><b>畢業後</b>：可換 D-10 求職簽證，合法找工作。其他生活資訊在 <a href="#zh-living">05 在地生活</a>。</li>
+            </ul>
+            <p class="src">出處：<a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=2&csmfldSeq=2853&itrfldNo=3&itritmNo=6&itrrlNo=1" target="_blank" rel="noopener">法制處 生活法令 外國人留學生</a> · <a href="https://www.gov.kr/portal/foreigner/ko/m020103" target="_blank" rel="noopener">政府24 留學生時間制就業</a> · <a href="https://cdn.studyinkorea.go.kr/ko/work/aboutForeignerEmploymentSystem.do?tab=part-time" target="_blank" rel="noopener">Study in Korea 時間制就業</a> · <a href="https://www.hrdkorea.or.kr/1/3/3/4" target="_blank" rel="noopener">外國人力諮詢中心</a>（2026 年 12 月確認）</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
         <b>找不到「<span data-qa-term></span>」</b>
-        換個說法試試：地鐵、公車、計程車、換錢、網卡、小費、便利商店、緊急電話。<br>
+        換個說法試試：地鐵、公車、計程車、換錢、網卡、小費、便利商店、緊急電話、市場、KTX、二手、工作。<br>
         也可以打 <a href="tel:1330">1330</a>（24 小時中文・英文）。
       </div>
     </div>
@@ -1199,6 +1313,7 @@ html{scroll-behavior:smooth}
         <h4>這一頁是給「住下來的人」</h4>
         <ul>
           <li>退稅、交通卡、逛街在 01–03；地鐵、計程車、換錢、網卡、緊急電話在 04。</li>
+          <li><b>打工、就業</b>請看 <a href="#zh-lookup">04 快速查找</a>的 💼 卡片。</li>
           <li>規定會改。辦事前打 1345（有中文）確認一次最保險。</li>
         </ul>
       </div>
@@ -1227,6 +1342,18 @@ html{scroll-behavior:smooth}
           </div>
         </form>
         <div class="fb-done" data-fb-done hidden><p>收到了！確認後我們會馬上補上。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결(GYEOL) 製作詢問 -->
+  <section class="sec cta-sec" id="zh-biz">
+    <div class="wrap">
+      <div class="cta-card">
+        <p class="cta-kicker">결 GYEOL · 網站與 AI</p>
+        <h3>要在韓國開店、開始事業嗎？</h3>
+        <p>從多語言網站、AI 導覽助理到宣傳・行銷，什麼都可以輕鬆問我們。결(GYEOL) 陪你一起做。</p>
+        <a class="cta-btn" href="https://studiogyeol.kr/#apply">결(GYEOL) 免費諮詢 →</a>
       </div>
     </div>
   </section>
@@ -1273,6 +1400,16 @@ html{scroll-behavior:smooth}
         <li><a href="#en-living"><span class="n">05</span>Living in Korea</a></li>
       </ul>
       <p class="meta-line">English · Updated December 2026 · 8 min read · Searchable</p>
+      <div class="share-row">
+        <button type="button" class="share-btn" data-share
+                data-share-title="First Trip to Korea: 3 Things + Practical Q&amp;A | K-Vibe Seoul"
+                data-share-text="Subway, money, markets, day trips, thrift shopping and legal work — a Korea guide in four languages"
+                data-share-done="Link copied. Paste it into a message."
+                data-share-fail="Couldn't copy the link. Please send this address:">
+          <span class="ic" aria-hidden="true">📤</span><span>Share with a friend</span>
+        </button>
+        <p class="share-hint">📱 <b>Save it to your home screen</b> — browser menu (⋮ or Share) → <b>Add to Home Screen</b></p>
+      </div>
     </div>
   </section>
 
@@ -1441,9 +1578,13 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="Airport">✈️ Airport</button></li>
           <li><button type="button" data-key="Food">🍢 Food</button></li>
           <li><button type="button" data-key="Culture">🏯 Culture</button></li>
+          <li><button type="button" data-key="Markets">🏛️ Markets</button></li>
+          <li><button type="button" data-key="Day trips">🚅 Day trips</button></li>
+          <li><button type="button" data-key="Thrift">🛍️ Thrift</button></li>
+          <li><button type="button" data-key="Jobs">💼 Jobs</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="14 topics" data-count="{n} / {t} topics">14 topics</span>
+          <span data-qa-status aria-live="polite" data-none="18 topics" data-count="{n} / {t} topics">18 topics</span>
           <span>Tap a title to open</span>
         </p>
       </div>
@@ -1661,11 +1802,73 @@ html{scroll-behavior:smooth}
             <p class="src">Sources: Royal Palaces and Tombs Center visiting guide and hanbok guideline; Jongno-gu Bukchon special management area notice (checked December 2026)</p>
           </div>
         </details>
+
+        <details class="qa" data-keys="markets market namdaemun namdaemun market dongdaemun dongdaemun market cheonggyecheon stream walk wholesale retail children's clothing galchi kalguksu ddp night walk 市場 南大門 東大門 清溪川">
+          <summary><span class="ic" aria-hidden="true">🏛️</span><span class="t">Namdaemun, Dongdaemun and Cheonggyecheon: markets and an evening walk</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Namdaemun Market</b>: Hoehyeon Station (Line 4), Exit 5, 179 m. Weekdays 00:00–23:00, <b>closed on Sundays</b> (outward-facing shops open on their own). Its children's-clothing arcades handle about 80% of the country's market trade in kids' wear, and there are plenty of household and imported-goods shops. The underground import arcades open 06:00–18:30.</li>
+              <li><b>Galchi-jorim and kalguksu alleys</b>: the braised-hairtail alley runs 03:00–21:00. Prices vary by shop — read the menu before you sit; if spicy food is a problem, pick a shop that also grills fish.</li>
+              <li><b>Dongdaemun wholesale and retail keep different hours</b>: the 22 wholesale buildings run 21:00–07:00, six of them around the clock (Dongdaemun Fashion Town tourist zone). Wholesale is for businesses, so visitors mostly look around and buy in the retail malls.</li>
+              <li><b>Retail malls</b>: Doota Mall 10:30–24:00, Migliore 10:30–02:00 (closed Mondays). <b>DDP</b> is at Dongdaemun History &amp; Culture Park Station Exit 1, daily 10:00–20:00 — worth a look at night for the lighting alone.</li>
+              <li><b>Cheonggyecheon</b>: 5.84 km from Cheonggye Plaza to Gosanja Bridge (8.12 km of stream in all), <b>open 24 hours</b>; the evening lighting runs 18:00–02:00. Start at Gwanghwamun Station Exit 5 and leave towards Gwangjang Market or DDP for an evening route.</li>
+              <li><b>Timing</b>: skip Namdaemun on Sunday, shop Dongdaemun retail by day and wholesale late at night, and start Cheonggyecheon at dusk. The riverside wind is cold in winter — take an extra layer.</li>
+            </ul>
+            <p class="src">Sources: <a href="https://www.namdaemunmarket.co.kr/01_int/04.php" target="_blank" rel="noopener">Namdaemun Market merchants' shop guide</a> · <a href="https://dft.co.kr/theme/daontheme_simple05/html/company/02.php" target="_blank" rel="noopener">Dongdaemun Fashion Town tourist zone</a> · <a href="https://www.doota-mall.com/m/store/location.do" target="_blank" rel="noopener">Doota Mall</a> · <a href="https://www.sisul.or.kr/open_content/cheonggye/intro/summary.jsp" target="_blank" rel="noopener">Seoul Facilities Corporation — Cheonggyecheon</a> (checked December 2026)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="day trips day trip ktx korail train gyeongju bulguksa busan haeundae gamcheon jagalchi jeju rental car flight rail pass 地方旅行 慶州 佛國寺 釜山 濟州">
+          <summary><span class="ic" aria-hidden="true">🚅</span><span class="t">Beyond Seoul: Gyeongju and Busan by KTX, Jeju by air</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Booking</b>: Korail's official English site (korail.com/global), the Korail+ app, station counters and ticket machines. Foreign visitors can also buy a KORAIL PASS (2, 3, 4 or 5 days). Questions: 1599-7777 (08:00–22:00, English/Japanese/Chinese).</li>
+              <li><b>Journey times</b>: Seoul–Busan about 2 h 30 min, Seoul–Gyeongju about 2 h 10 min; it varies by train, so check the booking screen. Weekend and holiday trains sell out early.</li>
+              <li><b>Gyeongju</b>: the KTX station is simply <b>Gyeongju</b> (formerly Sin-gyeongju), 12 km west of downtown in Geoncheon-eup, so you need a bus or taxi. For Bulguksa take bus 700 from the station (about 50–60 min) or 711.</li>
+              <li><b>Bulguksa</b>: <b>free</b> since 4 May 2023 and open every day. Last entry 17:00 Nov–Jan, 17:30 in Feb and Oct, 18:00 Mar–Sep. Parking ₩2,000 for a car.</li>
+              <li><b>Busan</b>: Busan Station sits in the old downtown, a short subway ride from Nampo-dong and Jagalchi. Jagalchi Market 05:00–22:00 (closed the 1st and 3rd Tuesday each month); Gamcheon Culture Village is free, 09:00–18:00 Mar–Oct and 09:00–17:00 Nov–Feb, with a village bus from Toseong Station Exit 6. Haeundae Beach Train ₩8,000 one ride, Sky Capsule separate, winter 08:30–18:00.</li>
+              <li><b>Jeju</b>: Gimpo–Jeju takes a little over an hour and is the world's busiest air route, so book early. Airport limousines 600, 800 and 800-1; city buses ₩1,200 (₩1,150 with a card). On T-money tap in and out; transfers are free twice within 40 minutes.</li>
+              <li><b>Jeju rental cars</b>: you need an International Driving Permit (issued in a Geneva or Vienna Convention country) and your passport. Cars run out in high season — reserve ahead.</li>
+            </ul>
+            <p class="src">Sources: <a href="https://www.korail.com/global/en" target="_blank" rel="noopener">Korail (English)</a> · <a href="http://www.bulguksa.or.kr/bbs/content.php?co_id=application" target="_blank" rel="noopener">Bulguksa hours and fees</a> · <a href="https://www.bisco.or.kr/jagalchimarket/" target="_blank" rel="noopener">Busan Facilities Corporation — Jagalchi Market</a> · <a href="https://www.gamcheon.or.kr/" target="_blank" rel="noopener">Gamcheon Culture Village</a> · <a href="https://www.bluelinepark.com/" target="_blank" rel="noopener">Haeundae Blue Line Park</a> · <a href="https://www.visitjeju.net/" target="_blank" rel="noopener">Visit Jeju</a> (checked December 2026)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="thrift vintage flea market dongmyo dongmyo flea market gwangjang gwangjang market imported vintage goto mall express bus terminal underground shopping daiso bargain 二手 古著 跳蚤市場 東廟">
+          <summary><span class="ic" aria-hidden="true">🛍️</span><span class="t">Thrift and bargain shopping</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Dongmyo Flea Market</b>: Dongmyo Station Exit 3, 61 m. Open daily 10:00–17:00 (some stalls to 18:00); weekdays are partial, and <b>weekends fill the whole street</b>. New clothes, vintage, bric-a-brac and household goods all mixed together.</li>
+              <li><b>Gwangjang Market's second-floor imported-vintage arcade</b>: 10:00–19:00, closed Sundays. Jongno 5-ga Station Exit 8, 62 m. The stairs up are narrow and easy to miss — look for the “2층 구제상가” sign.</li>
+              <li><b>Goto Mall</b> under Express Bus Terminal: Lines 3, 7 and 9, 10:00–22:00, open all year (closed only on Lunar New Year's and Chuseok days), about 620 shops. Note your exit number first.</li>
+              <li><b>Daiso</b>: six fixed prices — ₩500, 1,000, 1,500, 2,000, 3,000 and 5,000. About 80% of items are ₩2,000 or less and half are ₩1,000, so it's good for travel bits and household goods.</li>
+              <li><b>Carry some cash</b>: many market stalls take cash or bank transfer only. Keep ₩1,000 and ₩5,000 notes and ask the price before you sit down.</li>
+              <li><b>Buying second-hand clothes</b>: sizes are labelled inconsistently and many stalls don't accept returns, so try things on when you can.</li>
+            </ul>
+            <p class="src">Sources: <a href="https://korean.visitseoul.net/shopping/%EB%8F%99%EB%AC%98-%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5-KR/KOP009646" target="_blank" rel="noopener">Visit Seoul — Dongmyo Flea Market</a> · <a href="https://korean.visitseoul.net/area/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5/KOP000286" target="_blank" rel="noopener">Gwangjang Market</a> · <a href="https://www.sisul.or.kr/open_content/undershop/guide/terminal/gangnam.jsp" target="_blank" rel="noopener">Seoul Facilities Corporation — Goto Mall</a> · <a href="https://www.daiso.co.kr/" target="_blank" rel="noopener">Daiso</a> (checked December 2026)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="jobs job work part-time employment student d-2 d-4 visa work permit illegal 1345 1577-0071 work24 eps kowork viakorea 工作 打工 就業 留學生">
+          <summary><span class="ic" aria-hidden="true">💼</span><span class="t">Legal work and part-time jobs for foreigners and students</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Students on D-2 and language students on D-4-1 must get part-time work permission before starting.</b> Working without it is illegal employment: <b>up to 3 years in prison or a fine up to ₩30 million</b>, and possible deportation (Immigration Act).</li>
+              <li><b>How to apply</b>: get the part-time work confirmation from your school's international office, then apply on Hi Korea or at the local immigration office. There is no fee. You need the application form, passport, ARC, employment contract, business registration copy and more.</li>
+              <li><b>Requirements and hours</b>: a C (2.0) average last term; Korean at TOPIK level 3 (years 1–2) or 4 (years 3–4, graduate). During term, 25 hours a week on weekdays (30 at accredited universities or with good grades); no limit at weekends and in vacations. Rules differ by school and visa — confirm with your international office first.</li>
+              <li><b>What you may do</b>: student-level simple work such as restaurant, office or sales assistance. Manufacturing, construction, adult-entertainment businesses and delivery or designated-driver work are not permitted.</li>
+              <li><b>Official channels</b>: <a href="tel:1345">1345</a> (Justice Ministry, 20 languages) · <a href="tel:1350">1350</a> (Labour Ministry) · <a href="tel:15770071">1577-0071</a> (Foreign Workforce Counselling Centre, 18 languages, 09:00–18:00) · <a href="https://www.work24.go.kr/" target="_blank" rel="noopener">Work24</a> · <a href="https://www.eps.go.kr/" target="_blank" rel="noopener">EPS foreign employment system</a>.</li>
+              <li><b>Private platforms</b>: Saramin KoMate, KOWORK and ViaKorea also list jobs. Check first whether your visa allows that industry and workplace, and avoid illegal brokers or dispatch agencies that ask for fees up front.</li>
+              <li><b>After graduation</b>: switch to a D-10 job-seeking visa and look for work legally. More on daily life in <a href="#en-living">05 Living in Korea</a>.</li>
+            </ul>
+            <p class="src">Sources: <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=2&csmfldSeq=2853&itrfldNo=3&itritmNo=6&itrrlNo=1" target="_blank" rel="noopener">Ministry of Government Legislation — Easy Law, foreign students</a> · <a href="https://www.gov.kr/portal/foreigner/ko/m020103" target="_blank" rel="noopener">Gov24 — student part-time work</a> · <a href="https://cdn.studyinkorea.go.kr/ko/work/aboutForeignerEmploymentSystem.do?tab=part-time" target="_blank" rel="noopener">Study in Korea — part-time work</a> · <a href="https://www.hrdkorea.or.kr/1/3/3/4" target="_blank" rel="noopener">Foreign Workforce Counselling Centre</a> (checked December 2026)</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
         <b>Nothing found for “<span data-qa-term></span>”</b>
-        Try another word: subway, bus, taxi, money, SIM, tipping, convenience store, emergency.<br>
+        Try another word: subway, bus, taxi, money, SIM, tipping, convenience store, emergency, markets, KTX, thrift, jobs.<br>
         Or call <a href="tel:1330">1330</a> (24 hours, Chinese and English).
       </div>
     </div>
@@ -1771,6 +1974,7 @@ html{scroll-behavior:smooth}
         <h4>This section is for people who stay</h4>
         <ul>
           <li>Tax refunds, transit cards and shopping are in 01–03; subway, taxis, money, SIMs and emergency numbers are in 04.</li>
+          <li><b>Jobs and part-time work</b> are in the 💼 card under <a href="#en-lookup">04 Quick answers</a>.</li>
           <li>Rules change. One call to 1345 (Chinese available) before you act is the safest check.</li>
         </ul>
       </div>
@@ -1799,6 +2003,18 @@ html{scroll-behavior:smooth}
           </div>
         </form>
         <div class="fb-done" data-fb-done hidden><p>Got it! We will check and add it right away.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결(GYEOL) — website enquiry -->
+  <section class="sec cta-sec" id="en-biz">
+    <div class="wrap">
+      <div class="cta-card">
+        <p class="cta-kicker">결 GYEOL · Web &amp; AI</p>
+        <h3>Opening a shop or starting a business in Korea?</h3>
+        <p>From a multilingual website and an AI guide to promotion and marketing — ask us anything, comfortably. 결(GYEOL) will build it with you.</p>
+        <a class="cta-btn" href="https://studiogyeol.kr/#apply">결(GYEOL) free consultation →</a>
       </div>
     </div>
   </section>
@@ -1845,6 +2061,16 @@ html{scroll-behavior:smooth}
         <li><a href="#ja-living"><span class="n">05</span>暮らしの基本</a></li>
       </ul>
       <p class="meta-line">日本語 · 2026年12月更新 · 読了約8分 · 検索できます</p>
+      <div class="share-row">
+        <button type="button" class="share-btn" data-share
+                data-share-title="初めての韓国旅行、まずは3つ＋実践Q&amp;A | K-Vibe Seoul"
+                data-share-text="地下鉄・両替・市場・地方旅行・古着掘り出し・合法アルバイトまで、4言語でまとめた韓国ガイド"
+                data-share-done="URLをコピーしました。メッセージに貼り付けてください。"
+                data-share-fail="コピーできませんでした。このURLを直接送ってください：">
+          <span class="ic" aria-hidden="true">📤</span><span>友だちにシェア</span>
+        </button>
+        <p class="share-hint">📱 <b>ホーム画面に保存</b> — ブラウザのメニュー（⋮ または共有）→ <b>ホーム画面に追加</b></p>
+      </div>
     </div>
   </section>
 
@@ -2013,9 +2239,13 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="空港">✈️ 空港</button></li>
           <li><button type="button" data-key="グルメ">🍢 グルメ</button></li>
           <li><button type="button" data-key="文化">🏯 文化</button></li>
+          <li><button type="button" data-key="市場散歩">🏛️ 市場散歩</button></li>
+          <li><button type="button" data-key="地方旅行">🚅 地方旅行</button></li>
+          <li><button type="button" data-key="古着掘り出し">🛍️ 古着掘り出し</button></li>
+          <li><button type="button" data-key="仕事">💼 仕事</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="14件のテーマ" data-count="{n} / {t} 件のテーマ">14件のテーマ</span>
+          <span data-qa-status aria-live="polite" data-none="18件のテーマ" data-count="{n} / {t} 件のテーマ">18件のテーマ</span>
           <span>タイトルを押すと開きます</span>
         </p>
       </div>
@@ -2233,11 +2463,73 @@ html{scroll-behavior:smooth}
             <p class="src">出典：宮陵遺蹟本部の観覧案内・韓服無料観覧ガイドライン、鍾路区 北村特別管理地区のお知らせ（2026年12月確認）</p>
           </div>
         </details>
+
+        <details class="qa" data-keys="市場散歩 市場 散歩 南大門 南大門市場 東大門 東大門市場 清渓川 卸売 小売 子ども服 タチウオ カルグクス ddp 夜 夜景 markets market namdaemun dongdaemun cheonggyecheon wholesale retail night walk">
+          <summary><span class="ic" aria-hidden="true">🏛️</span><span class="t">南大門・東大門・清渓川：市場と夜の散歩</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>南大門市場</b>：4号線 会賢（フェヒョン）駅5番出口から179m。平日 00:00〜23:00、<b>日曜は定休</b>（外側の店は自主営業）。子ども服商街は全国の市場の約80%を扱う規模で、生活用品・輸入雑貨の店も多い。地下の輸入商街は 06:00〜18:30。</li>
+              <li><b>タチウオ煮込み・カルグクス横丁</b>：タチウオ煮込み横丁は 03:00〜21:00。店ごとに値段が違うので、座る前にメニューを確認。辛いのが苦手なら焼き魚もある店を選ぶと安心。</li>
+              <li><b>東大門は卸売と小売で時間が違う</b>：卸売は22棟が 21:00〜翌07:00（うち6棟は24時間）。卸売は事業者向けなので、旅行者は見学と小売モールでの買い物が中心。</li>
+              <li><b>小売モール</b>：Doota Mall 10:30〜24:00、Migliore 10:30〜翌02:00（月曜休）。<b>DDP</b> は東大門歴史文化公園駅1番出口、毎日 10:00〜20:00で、夜は建物の照明だけでも見る価値があります。</li>
+              <li><b>清渓川</b>：清渓広場から高山水橋まで5.84km（川全体8.12km）、<b>24時間開放</b>、夜間の景観照明は 18:00〜02:00。光化門駅5番出口から歩き、広蔵市場やDDPへ抜けると夜のコースになる。</li>
+              <li><b>回り方</b>：南大門は日曜を避け、東大門は昼に小売・深夜に卸売、清渓川は日暮れから。冬は川沿いの風が冷たいので一枚多く。</li>
+            </ul>
+            <p class="src">出典：<a href="https://www.namdaemunmarket.co.kr/01_int/04.php" target="_blank" rel="noopener">南大門市場商人会の店舗案内</a> · <a href="https://dft.co.kr/theme/daontheme_simple05/html/company/02.php" target="_blank" rel="noopener">東大門ファッションタウン観光特区</a> · <a href="https://www.doota-mall.com/m/store/location.do" target="_blank" rel="noopener">Doota Mall</a> · <a href="https://www.sisul.or.kr/open_content/cheonggye/intro/summary.jsp" target="_blank" rel="noopener">ソウル施設公団 清渓川</a>（2026年12月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="地方旅行 地方 ktx コレール 列車 慶州 仏国寺 釜山 海雲台 甘川 チャガルチ 済州 レンタカー 航空券 day trip day trips train korail gyeongju bulguksa busan jeju rental car rail pass">
+          <summary><span class="ic" aria-hidden="true">🚅</span><span class="t">ソウルの外へ：KTXで慶州・釜山、飛行機で済州</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>予約</b>：コレール公式の英語サイト（korail.com/global）、Korail+ アプリ、駅窓口・券売機。外国人は KORAIL PASS（2・3・4・5日）も使えます。問い合わせ 1599-7777（08:00〜22:00、英・日・中）。</li>
+              <li><b>所要時間</b>：ソウル〜釜山 約2時間30分、ソウル〜慶州 約2時間10分。列車によって違うので予約画面で確認を。週末・連休の切符は早く売り切れます。</li>
+              <li><b>慶州</b>：KTXの駅名は<b>慶州駅</b>（旧・新慶州駅）。市街ではなく西へ12kmの乾川邑なので、バスかタクシーで移動します。駅前から仏国寺へは700番（約50〜60分）か711番。</li>
+              <li><b>仏国寺</b>：2023年5月4日から<b>無料</b>、年中無休。入場締切は11〜1月 17:00、2・10月 17:30、3〜9月 18:00。駐車料は乗用車2,000ウォン。</li>
+              <li><b>釜山</b>：釜山駅は旧市街にあり、南浦洞・チャガルチへは地下鉄ですぐ。チャガルチ市場 05:00〜22:00（毎月第1・3火曜休）、甘川文化村は無料で3〜10月 09:00〜18:00・11〜2月 09:00〜17:00、土城（トソン）駅6番出口から村バス。海雲台のビーチトレインは1回8,000ウォン、スカイカプセルは別料金で、冬は 08:30〜18:00。</li>
+              <li><b>済州</b>：金浦〜済州は1時間余り。世界で最も混む路線なので早めに予約を。空港リムジンは600・800・800-1番、市内バスは1,200ウォン（交通カード1,150ウォン）。T-moneyは乗り降りともタッチ、40分以内の乗り換えは2回まで無料。</li>
+              <li><b>済州のレンタカー</b>：国際運転免許証（ジュネーブ・ウィーン条約加盟国発行）とパスポートが必要。繁忙期は車が先に無くなるので早めに予約を。</li>
+            </ul>
+            <p class="src">出典：<a href="https://www.korail.com/global/en" target="_blank" rel="noopener">Korail（英語）</a> · <a href="http://www.bulguksa.or.kr/bbs/content.php?co_id=application" target="_blank" rel="noopener">仏国寺の観覧時間・料金</a> · <a href="https://www.bisco.or.kr/jagalchimarket/" target="_blank" rel="noopener">釜山施設公団 チャガルチ市場</a> · <a href="https://www.gamcheon.or.kr/" target="_blank" rel="noopener">甘川文化村</a> · <a href="https://www.bluelinepark.com/" target="_blank" rel="noopener">海雲台ブルーラインパーク</a> · <a href="https://www.visitjeju.net/" target="_blank" rel="noopener">Visit Jeju</a>（2026年12月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="古着掘り出し 古着 リサイクル 掘り出し物 フリーマーケット 東廟 東廟市場 広蔵市場 輸入古着 高速ターミナル 地下街 ダイソー 節約 thrift vintage flea market dongmyo gwangjang goto mall daiso">
+          <summary><span class="ic" aria-hidden="true">🛍️</span><span class="t">節約の古着・掘り出し物ショッピング</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>東廟（トンミョ）古着市場</b>：東廟前駅3番出口から61m。年中無休 10:00〜17:00（一部18:00）。平日は一部だけ、<b>週末は通り全体に店が並びます</b>。新品同様の服、ヴィンテージ、雑貨、生活用品が混在。</li>
+              <li><b>広蔵市場2階の輸入古着商街</b>：10:00〜19:00、日曜休。鐘路5街駅8番出口から62m。上りの階段が狭くて見落としやすいので「2층 구제상가」の看板を探してください。</li>
+              <li><b>Goto Mall</b>（高速ターミナル地下街）：3・7・9号線 高速ターミナル駅、10:00〜22:00、年中無休（旧正月・秋夕の当日のみ休）。約620店舗なので出口番号を先に覚えて。</li>
+              <li><b>Daiso</b>：500・1,000・1,500・2,000・3,000・5,000ウォンの6段階均一価格。約80%が2,000ウォン以下で、1,000ウォン商品が半分。旅行用の小物と生活用品を揃えるのに便利。</li>
+              <li><b>現金を少し</b>：市場や屋台は現金か口座振替のみの店が多い。1,000・5,000ウォン札を持ち、値段は座る前に聞いて。</li>
+              <li><b>古着を買うとき</b>：サイズ表記がばらばらで、返品不可の店も多い。試着できるなら必ず試す。</li>
+            </ul>
+            <p class="src">出典：<a href="https://korean.visitseoul.net/shopping/%EB%8F%99%EB%AC%98-%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5-KR/KOP009646" target="_blank" rel="noopener">ソウル公式観光 東廟フリーマーケット</a> · <a href="https://korean.visitseoul.net/area/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5/KOP000286" target="_blank" rel="noopener">広蔵市場</a> · <a href="https://www.sisul.or.kr/open_content/undershop/guide/terminal/gangnam.jsp" target="_blank" rel="noopener">ソウル施設公団 Goto Mall</a> · <a href="https://www.daiso.co.kr/" target="_blank" rel="noopener">Daiso</a>（2026年12月確認）</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="仕事 アルバイト 就職 求職 留学生 時間制就業 許可 ビザ 不法就業 1345 1577-0071 雇用24 job jobs work part-time student visa employment">
+          <summary><span class="ic" aria-hidden="true">💼</span><span class="t">外国人・留学生の合法的な仕事とアルバイト</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>留学（D-2）・語学留学（D-4-1）は働く前に時間制就業許可を。</b>無許可で働くと不法就業で、<b>3年以下の懲役または3,000万ウォン以下の罰金</b>、強制退去もあり（出入国管理法）。</li>
+              <li><b>申請のしかた</b>：学校の留学生担当者の「時間制就業確認書」をもらい、ハイコリアの電子申請か管轄の出入国・外国人官署へ。手数料は無料。申請書、パスポート、外国人登録証、労働契約書、事業者登録証のコピーなどが必要。</li>
+              <li><b>条件と時間</b>：直前学期の成績C（2.0）以上、韓国語はTOPIK 3級（1〜2年）または4級（3〜4年・大学院）など。学期中は平日週25時間（認証大学・成績優秀者は30時間）、週末と休暇中は制限なし。学校・ビザで違うので国際処に先に確認を。</li>
+              <li><b>できる仕事</b>：飲食店補助、事務補助、販売補助など学生レベルの単純労務。製造業・建設業、風俗・娯楽業、配達・代行運転などの特殊雇用は許可されません。</li>
+              <li><b>公式窓口</b>：<a href="tel:1345">1345</a>（法務部、20言語）・<a href="tel:1350">1350</a>（雇用労働部）・<a href="tel:15770071">1577-0071</a>（外国人材相談センター、18言語、09:00〜18:00）・<a href="https://www.work24.go.kr/" target="_blank" rel="noopener">雇用24</a>・<a href="https://www.eps.go.kr/" target="_blank" rel="noopener">EPS 外国人雇用管理システム</a>。</li>
+              <li><b>民間サービス</b>：Saramin KoMate、KOWORK、ViaKorea など。応募前に自分のビザでその業種・職場で働けるか確認し、先にお金を求める不法ブローカーや派遣紹介は避けて。</li>
+              <li><b>卒業後</b>：D-10（求職）ビザに変えれば合法的に就職活動ができます。暮らしの情報は <a href="#ja-living">05 暮らしの基本</a> へ。</li>
+            </ul>
+            <p class="src">出典：<a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=2&csmfldSeq=2853&itrfldNo=3&itritmNo=6&itrrlNo=1" target="_blank" rel="noopener">法制処 生活法令 外国人留学生</a> · <a href="https://www.gov.kr/portal/foreigner/ko/m020103" target="_blank" rel="noopener">政府24 留学生の時間制就業</a> · <a href="https://cdn.studyinkorea.go.kr/ko/work/aboutForeignerEmploymentSystem.do?tab=part-time" target="_blank" rel="noopener">Study in Korea 時間制就業</a> · <a href="https://www.hrdkorea.or.kr/1/3/3/4" target="_blank" rel="noopener">外国人材相談センター</a>（2026年12月確認）</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
         <b>「<span data-qa-term></span>」は見つかりませんでした</b>
-        別の言葉で：地下鉄、バス、タクシー、両替、SIM、チップ、コンビニ、緊急電話。<br>
+        別の言葉で：地下鉄、バス、タクシー、両替、SIM、チップ、コンビニ、緊急電話、市場、KTX、古着、仕事。<br>
         または <a href="tel:1330">1330</a>（24時間、中国語・英語・日本語）へ。
       </div>
     </div>
@@ -2343,6 +2635,7 @@ html{scroll-behavior:smooth}
         <h4>このページは「住む人」のため</h4>
         <ul>
           <li>免税・交通カード・買い物は01〜03、地下鉄・タクシー・両替・SIM・緊急電話は04へ。</li>
+          <li><b>仕事・アルバイト</b>は<a href="#ja-lookup">04 すぐ探せるQ&amp;A</a>の💼カードにまとめました。</li>
           <li>制度は変わります。動く前に1345（中国語あり）で一度確認するのが確実です。</li>
         </ul>
       </div>
@@ -2371,6 +2664,18 @@ html{scroll-behavior:smooth}
           </div>
         </form>
         <div class="fb-done" data-fb-done hidden><p>受け取りました！確認してすぐに反映します。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결(GYEOL) 制作のご相談 -->
+  <section class="sec cta-sec" id="ja-biz">
+    <div class="wrap">
+      <div class="cta-card">
+        <p class="cta-kicker">결 GYEOL · Web &amp; AI</p>
+        <h3>韓国でお店・ビジネスを始めますか？</h3>
+        <p>多言語サイトからAI案内アシスタント、宣伝・マーケティングまで——何でも気軽にご相談ください。결(GYEOL)が一緒に作ります。</p>
+        <a class="cta-btn" href="https://studiogyeol.kr/#apply">결(GYEOL) 無料相談 →</a>
       </div>
     </div>
   </section>
@@ -2418,6 +2723,16 @@ html{scroll-behavior:smooth}
         <li><a href="#ko-living"><span class="n">05</span>한국 생활 정보</a></li>
       </ul>
       <p class="meta-line">한국어 · 2026년 12월 정리 · 읽는 데 약 8분 · 검색 가능</p>
+      <div class="share-row">
+        <button type="button" class="share-btn" data-share
+                data-share-title="한국 첫 여행 3가지＋실전 Q&amp;A | K-Vibe Seoul"
+                data-share-text="지하철·환전·시장·지방여행·구제 쇼핑·일자리까지, 네 개 언어로 정리한 한국 가이드"
+                data-share-done="주소를 복사했습니다. 카톡에 붙여 넣으세요."
+                data-share-fail="주소를 복사하지 못했습니다. 이 주소를 직접 보내 주세요:">
+          <span class="ic" aria-hidden="true">📤</span><span>친구에게 공유하기</span>
+        </button>
+        <p class="share-hint">📱 <b>폰 바탕화면에 저장</b> — 브라우저 메뉴(⋮ 또는 공유) → <b>홈 화면에 추가</b></p>
+      </div>
     </div>
   </section>
 
@@ -2586,9 +2901,13 @@ html{scroll-behavior:smooth}
           <li><button type="button" data-key="공항">✈️ 공항</button></li>
           <li><button type="button" data-key="먹거리">🍢 먹거리</button></li>
           <li><button type="button" data-key="문화">🏯 문화</button></li>
+          <li><button type="button" data-key="시장·산책">🏛️ 시장·산책</button></li>
+          <li><button type="button" data-key="지방여행">🚅 지방여행</button></li>
+          <li><button type="button" data-key="구제쇼핑">🛍️ 구제쇼핑</button></li>
+          <li><button type="button" data-key="일자리">💼 일자리</button></li>
         </ul>
         <p class="searchmeta">
-          <span data-qa-status aria-live="polite" data-none="14개 주제" data-count="{n} / {t}개 주제">14개 주제</span>
+          <span data-qa-status aria-live="polite" data-none="18개 주제" data-count="{n} / {t}개 주제">18개 주제</span>
           <span>제목을 누르면 펼쳐집니다</span>
         </p>
       </div>
@@ -2806,11 +3125,73 @@ html{scroll-behavior:smooth}
             <p class="src">출처: 궁능유적본부 관람 안내·한복무료관람 가이드라인 · 종로구 북촌 특별관리지역 안내 (2026년 12월 확인)</p>
           </div>
         </details>
+
+        <details class="qa" data-keys="시장·산책 시장 산책 남대문 남대문시장 동대문 동대문시장 청계천 도매 소매 아동복 갈치조림 칼국수 ddp 동대문디자인플라자 밤 산책로 市場 南大門 東大門 清溪川 批發 零售 market markets namdaemun dongdaemun cheonggyecheon wholesale retail night walk">
+          <summary><span class="ic" aria-hidden="true">🏛️</span><span class="t">남대문·동대문·청계천: 시장과 밤 산책</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>남대문시장</b>: 4호선 회현역 5번 출구에서 179m. 평일 00:00~23:00이고 <b>일요일은 정기휴무</b>입니다(바깥쪽 점포는 자율영업). 아동복 상가가 전국 시장의 80%를 차지할 만큼 크고, 생활용품·수입 잡화 상가도 많습니다. 지하 수입상가는 06:00~18:30에 엽니다.</li>
+              <li><b>갈치조림·칼국수 골목</b>: 갈치조림 골목은 03:00~21:00. 집집마다 값이 다르니 앉기 전에 메뉴판을 보세요. 매운 음식이 부담되면 생선구이도 파는 집을 고르면 됩니다.</li>
+              <li><b>동대문은 도매와 소매의 시간이 다릅니다</b>: 도매 상가는 밤 21:00~다음 날 07:00에 도는데 24시간 상가도 6곳 있습니다(동대문패션타운관광특구). 도매는 사업자 대상이라 여행자는 구경하거나 소매 매장에서 사는 쪽이 편합니다.</li>
+              <li><b>소매 쇼핑몰</b>: 두타몰 10:30~24:00, 밀리오레 10:30~02:00(월요일 휴무). <b>DDP</b>는 동대문역사문화공원역 1번 출구, 매일 10:00~20:00이라 밤에 조명만 봐도 좋습니다.</li>
+              <li><b>청계천</b>: 청계광장에서 고산자교까지 5.84km(하천 전체 8.12km). <b>24시간 개방</b>이고 야간 경관조명은 18:00~02:00입니다. 광화문역 5번 출구에서 시작해 광장시장·DDP 쪽으로 빠지면 저녁 코스가 됩니다.</li>
+              <li><b>동선 팁</b>: 남대문은 일요일을 피하고, 동대문은 낮에 소매·밤늦게 도매, 청계천은 해 질 무렵 시작하세요. 겨울 밤에는 물가 바람이 차니 한 겹 더 입으세요.</li>
+            </ul>
+            <p class="src">출처: <a href="https://www.namdaemunmarket.co.kr/01_int/04.php" target="_blank" rel="noopener">남대문시장상인회 점포 안내</a> · <a href="https://dft.co.kr/theme/daontheme_simple05/html/company/02.php" target="_blank" rel="noopener">동대문패션타운관광특구</a> · <a href="https://www.doota-mall.com/m/store/location.do" target="_blank" rel="noopener">두타몰</a> · <a href="https://www.sisul.or.kr/open_content/cheonggye/intro/summary.jsp" target="_blank" rel="noopener">서울시설공단 청계천</a> (2026년 12월 확인)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="지방여행 ktx 코레일 기차 경주 불국사 부산 해운대 감천 자갈치 제주 렌터카 항공 地方旅行 慶州 佛國寺 釜山 濟州 day trip day trips train korail gyeongju bulguksa busan jeju rental car rail pass">
+          <summary><span class="ic" aria-hidden="true">🚅</span><span class="t">서울 밖 지방 여행: KTX로 경주·부산, 비행기로 제주</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>예매</b>: 코레일 공식 영문 사이트(korail.com/global)나 Korail+ 앱, 역 창구·무인발매기에서 삽니다. 외국인 여행자는 KORAIL PASS(2·3·4·5일)도 쓸 수 있습니다. 문의 1599-7777(08:00~22:00, 영어·일본어·중국어).</li>
+              <li><b>걸리는 시간</b>: 서울–부산 약 2시간 30분, 서울–경주 약 2시간 10분입니다. 열차마다 다르니 예매 화면에서 확인하고, 주말·연휴 표는 일찍 매진됩니다.</li>
+              <li><b>경주</b>: KTX 역 이름은 <b>경주역</b>(옛 신경주역)입니다. 시내가 아니라 서쪽 12km 건천읍에 있어 버스나 택시로 한 번 더 움직여야 합니다. 역 앞에서 불국사행 700번(약 50~60분)이나 711번을 타세요.</li>
+              <li><b>불국사</b>: 2023년 5월 4일부터 관람료가 <b>무료</b>이고 연중무휴입니다. 입장 마감은 11~1월 17:00, 2·10월 17:30, 3~9월 18:00입니다. 주차는 승용차 2,000원.</li>
+              <li><b>부산</b>: 부산역이 원도심이라 남포동·자갈치는 지하철로 금방입니다. 자갈치시장 05:00~22:00(매달 1·3번째 화요일 휴무), 감천문화마을은 무료이고 3~10월 09:00~18:00·11~2월 09:00~17:00이며 토성역 6번 출구에서 마을버스로 갑니다. 해운대 해변열차는 1회 8,000원, 스카이캡슐은 별도이고 겨울에는 08:30~18:00에만 다닙니다.</li>
+              <li><b>제주</b>: 김포–제주는 1시간 남짓이고 세계에서 가장 붐비는 노선이라 미리 예약하세요. 공항 리무진은 600·800·800-1번, 시내버스는 1,200원(교통카드 1,150원)입니다. T-money는 타고 내릴 때 모두 태그하고 40분 안에 두 번까지 무료로 갈아탈 수 있습니다.</li>
+              <li><b>제주 렌터카</b>: 국제운전면허증(제네바·비엔나 협약 가입국에서 발급)과 여권이 필요합니다. 성수기는 차가 먼저 동나니 미리 예약하세요.</li>
+            </ul>
+            <p class="src">출처: <a href="https://www.korail.com/global/en" target="_blank" rel="noopener">Korail(영문)</a> · <a href="http://www.bulguksa.or.kr/bbs/content.php?co_id=application" target="_blank" rel="noopener">불국사 관람시간·요금</a> · <a href="https://www.bisco.or.kr/jagalchimarket/" target="_blank" rel="noopener">부산시설공단 자갈치시장</a> · <a href="https://www.gamcheon.or.kr/" target="_blank" rel="noopener">감천문화마을</a> · <a href="https://www.bluelinepark.com/" target="_blank" rel="noopener">해운대블루라인파크</a> · <a href="https://www.visitjeju.net/" target="_blank" rel="noopener">비짓제주</a> (2026년 12월 확인)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="구제쇼핑 구제 쇼핑 알뜰 득템 동묘 동묘시장 벼룩시장 광장시장 수입구제 고투몰 고속터미널 지하상가 다이소 빈티지 二手 古著 跳蚤市場 東廟 廣藏市場 thrift vintage flea market dongmyo gwangjang goto mall daiso">
+          <summary><span class="ic" aria-hidden="true">🛍️</span><span class="t">돈 아끼는 구제·알뜰 쇼핑 (득템 코너)</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>동묘 구제시장</b>: 동묘앞역 3번 출구에서 61m. 연중무휴 10:00~17:00(일부 18:00)이고, 평일은 일부만 서고 <b>주말에 장이 가장 크게</b> 섭니다. 새 옷·빈티지·잡화·생활용품이 뒤섞여 있어 골라 보는 재미가 있습니다.</li>
+              <li><b>광장시장 2층 수입구제상가</b>: 10:00~19:00, 일요일 휴무. 종로5가역 8번 출구에서 62m입니다. 올라가는 계단이 좁고 눈에 잘 안 띄니 '2층 구제상가' 표지를 찾으세요.</li>
+              <li><b>고투몰</b>(고속터미널 지하상가): 3·7·9호선 고속터미널역, 10:00~22:00, 연중무휴(설·추석 당일 휴무). 점포가 620개라 출구 번호를 먼저 기억해 두세요.</li>
+              <li><b>다이소</b>: 500·1,000·1,500·2,000·3,000·5,000원 여섯 단계 균일가입니다. 상품의 80%가 2,000원 이하이고 1,000원 상품이 절반쯤이라, 여행용 소품과 생활용품을 채우기 좋습니다.</li>
+              <li><b>현금을 조금</b>: 시장과 노점은 현금이나 계좌이체만 받는 곳이 많습니다. 1,000·5,000원권을 챙기고, 값은 앉기 전에 물어보세요.</li>
+              <li><b>구제 옷 살 때</b>: 사이즈 표기가 제각각이고 교환·환불이 안 되는 곳이 많습니다. 입어 볼 수 있으면 꼭 입어 보세요.</li>
+            </ul>
+            <p class="src">출처: <a href="https://korean.visitseoul.net/shopping/%EB%8F%99%EB%AC%98-%EB%B2%BC%EB%A3%A9%EC%8B%9C%EC%9E%A5-KR/KOP009646" target="_blank" rel="noopener">서울 공식 관광 동묘 벼룩시장</a> · <a href="https://korean.visitseoul.net/area/%EA%B4%91%EC%9E%A5%EC%8B%9C%EC%9E%A5/KOP000286" target="_blank" rel="noopener">광장시장</a> · <a href="https://www.sisul.or.kr/open_content/undershop/guide/terminal/gangnam.jsp" target="_blank" rel="noopener">서울시설공단 고투몰</a> · <a href="https://www.daiso.co.kr/" target="_blank" rel="noopener">다이소</a> (2026년 12월 확인)</p>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="일자리 아르바이트 알바 취업 유학생 시간제취업 허가 비자 불법취업 1345 1577-0071 고용24 코메이트 코워크 비아코리아 工作 打工 就業 留學生 job jobs work part-time student visa employment">
+          <summary><span class="ic" aria-hidden="true">💼</span><span class="t">외국인·유학생 합법 일자리·알바</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>유학생(D-2)·어학연수(D-4-1)는 일하기 전에 시간제취업 허가부터.</b> 허가 없이 일하면 불법취업으로 <b>3년 이하 징역 또는 3천만 원 이하 벌금</b>에 처해지고 강제퇴거될 수 있습니다(출입국관리법).</li>
+              <li><b>신청 방법</b>: 학교 유학생 담당자의 '시간제취업 확인서'를 받아 하이코리아 전자민원이나 관할 출입국·외국인관서에 냅니다. 수수료는 무료입니다. 신청서·여권·외국인등록증·근로계약서·사업자등록증 사본 등이 필요합니다.</li>
+              <li><b>조건과 시간</b>: 최근 학기 성적 C(2.0) 이상, 한국어는 TOPIK 3급(1~2학년) 또는 4급(3~4학년·대학원) 등입니다. 학기 중 주중 25시간(인증대학·성적우수 30시간)이고 주말·방학은 제한이 없습니다. 학교와 비자에 따라 다르니 국제처에 먼저 확인하세요.</li>
+              <li><b>할 수 있는 일</b>: 식당 보조, 사무 보조, 판매 보조처럼 학생이 하는 수준의 단순노무입니다. 제조업·건설업, 유흥·풍속 업종, 배달·대리운전 같은 특수고용은 허가되지 않습니다.</li>
+              <li><b>공식 창구</b>: <a href="tel:1345">1345</a>(법무부, 20개 언어) · <a href="tel:1350">1350</a>(고용노동부) · <a href="tel:15770071">1577-0071</a>(외국인력상담센터, 18개 언어, 09:00~18:00) · <a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24</a> · <a href="https://www.eps.go.kr/" target="_blank" rel="noopener">EPS 외국인고용관리시스템</a>.</li>
+              <li><b>민간 플랫폼</b>: 사람인 코메이트, 코워크(KOWORK), 비아코리아 같은 곳도 있습니다. 지원 전에 내 비자로 그 업종·사업장에서 일할 수 있는지 먼저 확인하고, 수수료를 먼저 요구하는 불법 브로커나 파견·알선은 피하세요.</li>
+              <li><b>졸업 후</b>: D-10 구직비자로 바꾸면 합법적으로 일자리를 찾을 수 있습니다. 자세한 생활 정보는 <a href="#ko-living">05 한국 생활 정보</a>에 있습니다.</li>
+            </ul>
+            <p class="src">출처: <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=2&csmfldSeq=2853&itrfldNo=3&itritmNo=6&itrrlNo=1" target="_blank" rel="noopener">법제처 찾기 쉬운 생활법령 외국인유학생</a> · <a href="https://www.gov.kr/portal/foreigner/ko/m020103" target="_blank" rel="noopener">정부24 유학생 시간제취업</a> · <a href="https://cdn.studyinkorea.go.kr/ko/work/aboutForeignerEmploymentSystem.do?tab=part-time" target="_blank" rel="noopener">Study in Korea 시간제취업</a> · <a href="https://www.hrdkorea.or.kr/1/3/3/4" target="_blank" rel="noopener">외국인력상담센터</a> (2026년 12월 확인)</p>
+          </div>
+        </details>
       </div>
 
       <div class="empty" data-qa-empty>
         <b>'<span data-qa-term></span>'를 찾지 못했습니다</b>
-        다른 말로 한번 해 보세요: 지하철, 버스, 택시, 환전, 유심, 팁, 편의점, 긴급전화.<br>
+        다른 말로 한번 해 보세요: 지하철, 버스, 택시, 환전, 유심, 팁, 편의점, 긴급전화, 시장, KTX, 구제, 일자리.<br>
         <a href="tel:1330">1330</a>(24시간 중국어·영어)에 전화해도 됩니다.
       </div>
     </div>
@@ -2916,6 +3297,7 @@ html{scroll-behavior:smooth}
         <h4>이 페이지는 '살아 보는 사람'을 위한 것입니다</h4>
         <ul>
           <li>면세, 교통카드, 쇼핑은 01~03에, 지하철·택시·환전·유심·긴급전화는 04에 있습니다.</li>
+          <li><b>일자리·아르바이트</b>는 <a href="#ko-lookup">04 빠른 검색</a>의 💼 카드에 정리해 두었습니다.</li>
           <li>규정은 바뀝니다. 일을 처리하기 전에 1345(한국어·중국어)로 한 번 확인하는 것이 가장 안전합니다.</li>
         </ul>
       </div>
@@ -2944,6 +3326,18 @@ html{scroll-behavior:smooth}
           </div>
         </form>
         <div class="fb-done" data-fb-done hidden><p>잘 받았습니다! 확인하고 바로 반영하겠습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결(GYEOL) 제작 문의 -->
+  <section class="sec cta-sec" id="ko-biz">
+    <div class="wrap">
+      <div class="cta-card">
+        <p class="cta-kicker">결 GYEOL · Web &amp; AI</p>
+        <h3>한국에서 가게·사업을 시작하시나요?</h3>
+        <p>다국어 홈페이지부터 AI 안내 비서, 홍보·마케팅까지 — 무엇이든 편하게 물어보세요. 결(GYEOL)이 함께 만들어 드립니다.</p>
+        <a class="cta-btn" href="https://studiogyeol.kr/#apply">결(GYEOL) 무료 상담 →</a>
       </div>
     </div>
   </section>
@@ -3421,6 +3815,73 @@ html{scroll-behavior:smooth}
           .catch(function(){ fallbackSubmit(text, contact); });
       });
     })(forms[i]);
+  }
+})();
+</script>
+
+<script>
+/* ---------- 친구에게 공유하기 (navigator.share → URL 복사) ---------- */
+(function(){
+  var btns = document.querySelectorAll('[data-share]');
+  if(!btns.length) return;
+  var toast = null, timer = null;
+
+  function showToast(msg){
+    if(!toast){
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var t = document.createElement('textarea');
+        t.value = text;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.left = '-9999px';
+        document.body.appendChild(t);
+        t.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(t);
+        if(ok){ resolve(); } else { reject(); }
+      }catch(e){ reject(e); }
+    });
+  }
+
+  for(var i = 0; i < btns.length; i++){
+    (function(b){
+      b.addEventListener('click', function(){
+        var url = 'https://studiogyeol.kr/korea/';
+        var title = b.getAttribute('data-share-title') || document.title;
+        var text = b.getAttribute('data-share-text') || '';
+        var done = b.getAttribute('data-share-done') || 'Link copied.';
+        var fail = b.getAttribute('data-share-fail') || '';
+        try{ if(window.gtag) gtag('event', 'share_click', {method: navigator.share ? 'native' : 'copy', lang: document.body.getAttribute('data-lang') || ''}); }catch(e){}
+        if(navigator.share){
+          try{
+            navigator.share({title: title, text: text, url: url}).catch(function(){});
+            return;
+          }catch(e){}
+        }
+        copyText(url).then(function(){
+          showToast(done);
+        }).catch(function(){
+          showToast((fail ? fail + ' ' : '') + url);
+        });
+      });
+    })(btns[i]);
   }
 })();
 </script>

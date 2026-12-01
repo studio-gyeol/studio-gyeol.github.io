@@ -1631,7 +1631,8 @@ html{scroll-behavior:smooth}
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
     });
     document.title = TITLES[lang];
-    try{ if(window.__stopGuide) window.__stopGuide(); }catch(e){}
+    var wasPlaying = false;
+    try{ if(window.__stopGuide) wasPlaying = window.__stopGuide(); }catch(e){}
     if(remember !== false){
       try{ localStorage.setItem('korea_lang', lang); }catch(e){}
       try{
@@ -1639,6 +1640,9 @@ html{scroll-behavior:smooth}
         if(lang === 'zh'){ u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
         history.replaceState(null, '', u.toString());
       }catch(e){}
+    }
+    if(wasPlaying && prev !== lang){
+      try{ if(window.__playGuide) window.__playGuide(lang); }catch(e){}
     }
   }
   window.__setKoreaLang = setLang;
@@ -1687,9 +1691,11 @@ html{scroll-behavior:smooth}
   }
 
   function stop(){
+    var was = active !== null;
     try{ au.pause(); au.currentTime = 0; }catch(e){}
     setState(active, false);
     active = null;
+    return was;
   }
   window.__stopGuide = stop;
 
@@ -1711,6 +1717,11 @@ html{scroll-behavior:smooth}
   }
 
   au.addEventListener('ended', stop);
+
+  window.__playGuide = function(lang){
+    var g = document.querySelector('[data-lang-block="' + lang + '"] [data-guide]');
+    if(g) play(g);
+  };
 
   guides.forEach(function(g){
     var btn = g.querySelector('[data-guide-play]');

@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<!-- Google Analytics 4 (GA4) 시작 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LP3CJVE85C"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-LP3CJVE85C');
+/* GA4 간단 이벤트: 언어 전환, 유튜브 이동, 앱 설치 링크 */
+(function(){
+  try{
+    document.addEventListener('click', function(e){
+      var el = e.target;
+      if(!el || !el.closest) return;
+      var lb = el.closest('[data-set-lang]');
+      if(lb){ gtag('event', 'lang_toggle', {lang: lb.getAttribute('data-set-lang')}); return; }
+      var a = el.closest('a[href]');
+      if(a){
+        var href = (a.getAttribute('href') || '').toLowerCase();
+        if(href.indexOf('youtube') > -1){ gtag('event', 'youtube_click', {link_url: href}); return; }
+        if(a.hasAttribute('data-app')){ gtag('event', 'app_click', {app: a.getAttribute('data-app')}); return; }
+      }
+    }, true);
+  }catch(e){}
+})();
+</script>
+<!-- Google Analytics 4 (GA4) 끝 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>韓國自由行 3 件事 — Olive Young 退稅・首爾逛街・第一天必備 | K-Vibe Seoul</title>
+<meta name="description" content="給台灣、香港朋友的韓國旅行實戰筆記：Olive Young 現場退稅（滿 15,000 韓元、護照正本）、首爾三個逛街區（聖水洞・延南洞弘大・高速巴士客運站地下街）、落地第一天要辦的交通卡與 App。繁體中文，附英文版。">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://studiogyeol.kr/korea/">
+<link rel="alternate" hreflang="zh-Hant" href="https://studiogyeol.kr/korea/">
+<link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="韓國自由行 3 件事 — Olive Young 退稅・首爾逛街・第一天必備">
+<meta property="og:description" content="買什麼、去哪逛、落地第一天先辦什麼。給第一次來韓國的朋友，繁體中文實戰筆記。">
+<meta property="og:image" content="https://studiogyeol.kr/assets/img/guide-hanbok.jpg">
+<meta property="og:url" content="https://studiogyeol.kr/korea/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="K-Vibe Seoul × 결 GYEOL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF5EC;
+  --paper-2:#F2E9DA;
+  --card:#FFFDF8;
+  --ink:#26221E;
+  --ink-2:#5C5349;
+  --ink-3:#8A7E6E;
+  --line:#E6D9C2;
+  --gold:#B08A4F;
+  --gold-2:#8C6B34;
+  --gold-soft:#F6ECD8;
+  --warm-bg:#FBF3E4;
+  --radius:20px;
+  --shadow:0 14px 34px rgba(94,72,38,.07);
+  --wrap:760px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 520px at 88% -6%, #F7E7CB 0%, rgba(247,231,203,0) 62%),
+    radial-gradient(700px 420px at -10% 12%, #F3EADA 0%, rgba(243,234,218,0) 60%),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans TC","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-weight:400;
+  font-size:16.5px;
+  line-height:1.78;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,245,236,.88);
+  backdrop-filter:saturate(140%) blur(12px);
+  -webkit-backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hdr .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.brand b{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15.5px;letter-spacing:.06em}
+.brand span.sep{color:var(--ink-3);font-size:12px}
+.brand span.sub{font-family:"Cormorant Garamond",serif;font-size:13.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+.lang{display:flex;align-items:center;gap:2px;background:#F1E6D2;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{
+  appearance:none;border:0;background:transparent;color:var(--ink-2);
+  font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.04em;
+  padding:6px 13px;border-radius:999px;cursor:pointer;line-height:1.2;
+}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(94,72,38,.14)}
+body[data-lang="en"] .only-zh{display:none!important}
+body[data-lang="zh"] .only-en{display:none!important}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 12px}
+.stamp{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:"Cormorant Garamond",serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-2);border:1px solid var(--line);background:var(--card);
+  padding:5px 12px;border-radius:999px;
+}
+.hero h1{
+  font-family:"Noto Serif TC",serif;font-weight:600;
+  font-size:clamp(29px,7.2vw,44px);line-height:1.36;letter-spacing:.01em;
+  margin:20px 0 0;
+}
+.hero h1 .em{color:var(--gold-2)}
+.hero p.lead{margin:16px 0 0;color:var(--ink-2);font-size:16px;font-weight:300;max-width:38em}
+.hero p.lead b{font-weight:500;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.chips a{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;font-size:14px;color:var(--ink);
+  box-shadow:0 2px 8px rgba(94,72,38,.04);
+}
+.chips a:hover{text-decoration:none;border-color:var(--gold);background:#FFFAF0}
+.chips .n{font-family:"Cormorant Garamond",serif;font-size:14.5px;color:var(--gold);letter-spacing:.06em}
+.meta-line{margin:18px 0 0;font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- sections ---------- */
+.sec{padding:40px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+.sec-head .no{
+  font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1;
+  color:var(--gold);letter-spacing:.02em;flex:none;
+}
+.sec-head h2{
+  font-family:"Noto Serif TC",serif;font-weight:600;font-size:clamp(21px,4.6vw,27px);
+  line-height:1.4;margin:0;
+}
+.sec-sub{margin:2px 0 22px;color:var(--ink-2);font-weight:300;font-size:15.5px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;box-shadow:var(--shadow);margin:0 0 16px;
+}
+.card h3{
+  font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;line-height:1.5;
+  margin:0 0 12px;display:flex;gap:10px;align-items:flex-start;
+}
+.card h3 .ic{font-size:19px;line-height:1.45;flex:none}
+.card p{margin:0 0 10px;color:var(--ink-2);font-weight:300}
+.card p:last-child{margin-bottom:0}
+.card strong{font-weight:500;color:var(--ink)}
+
+/* item rows */
+.items{margin:0;padding:0;list-style:none}
+.items li{display:flex;gap:12px;padding:14px 0;border-top:1px dashed var(--line)}
+.items li:first-child{border-top:0;padding-top:2px}
+.items li:last-child{padding-bottom:0}
+.items .k{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);
+  color:var(--gold-2);font-size:13px;font-weight:500;display:grid;place-items:center;margin-top:3px;
+  font-family:"Cormorant Garamond",serif;
+}
+.items b{display:block;font-weight:500;color:var(--ink);margin-bottom:2px}
+.items span.d{color:var(--ink-2);font-weight:300;font-size:15px}
+.price{color:var(--gold-2);font-weight:500;white-space:nowrap}
+
+/* steps */
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{
+  position:relative;padding:0 0 0 40px;margin:0 0 16px;counter-increment:s;
+  color:var(--ink-2);font-weight:300;
+}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:1px;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:#fff;font-size:13px;font-weight:500;
+  display:grid;place-items:center;font-family:"Cormorant Garamond",serif;
+}
+.steps b{color:var(--ink);font-weight:500}
+
+/* note */
+.note{
+  background:var(--warm-bg);border:1px solid #EFDFC0;border-left:3px solid var(--gold);
+  border-radius:14px;padding:18px 20px;margin:16px 0 0;
+}
+.note h4{
+  margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:14.5px;font-weight:600;
+  color:var(--gold-2);letter-spacing:.02em;
+}
+.note ul{margin:0;padding-left:1.15em;color:var(--ink-2);font-weight:300;font-size:15px}
+.note li{margin:0 0 7px}
+.note li:last-child{margin-bottom:0}
+.note b{font-weight:500;color:var(--ink)}
+
+/* place cards */
+.place{position:relative;padding-top:22px}
+.place .tag{
+  position:absolute;top:18px;right:18px;
+  font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);
+  background:var(--gold-soft);border-radius:999px;padding:3px 10px;
+}
+.place h3{padding-right:0;margin-bottom:4px}
+.place .kr{
+  font-size:13.5px;color:var(--ink-3);letter-spacing:.05em;margin:0 0 12px;
+  display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;
+}
+.place .kr .line{display:inline-flex;align-items:center;gap:5px}
+.place .kr .line::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+.place dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.place dt{color:var(--ink-3);font-size:13px;letter-spacing:.04em;padding-top:2px;white-space:nowrap}
+.place dd{margin:0;color:var(--ink-2);font-weight:300}
+
+/* rate table */
+.rates{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 4px;
+  list-style:none;padding:0;
+}
+.rates li{
+  background:var(--warm-bg);border:1px solid #EFDFC0;border-radius:12px;
+  padding:10px 6px;text-align:center;
+}
+.rates span{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+.rates b{display:block;font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600;color:var(--gold-2);margin-top:2px}
+@media (max-width:430px){
+  .rates{grid-template-columns:repeat(3,1fr)}
+}
+
+/* checklist */
+.check{list-style:none;margin:4px 0 0;padding:0}
+.check li{
+  display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line);
+  color:var(--ink-2);font-weight:300;
+}
+.check li:first-child{border-top:0}
+.check .box{
+  flex:none;width:18px;height:18px;border:1.5px solid var(--gold);border-radius:5px;margin-top:4px;
+  background:#fff;
+}
+.check b{font-weight:500;color:var(--ink)}
+
+/* link buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:#FBF6EC;border-radius:999px;
+  padding:11px 20px;font-size:14.5px;font-weight:400;letter-spacing:.02em;
+  border:1px solid var(--ink);
+}
+.btn:hover{text-decoration:none;background:#3A332B}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:#fff;border-color:var(--gold)}
+.btn svg{width:13px;height:13px;flex:none}
+
+/* footer */
+.ft{margin-top:52px;border-top:1px solid var(--line);background:rgba(255,253,248,.6);padding:34px 0 40px}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.ft-grid{grid-template-columns:1fr}}
+.ft-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ft-card .lb{
+  font-family:"Cormorant Garamond",serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-2);margin:0 0 8px;
+}
+.ft-card h4{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:16px;font-weight:600}
+.ft-card p{margin:0;color:var(--ink-2);font-size:14px;font-weight:300;line-height:1.7}
+.ft-card a.inline{font-size:14px;border-bottom:1px solid rgba(176,138,79,.4)}
+.disc{margin:26px 0 0;font-size:12.5px;color:var(--ink-3);font-weight:300;line-height:1.7}
+.copy{margin:14px 0 0;font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+
+@media (min-width:820px){
+  .hero{padding:60px 0 16px}
+  .sec{padding:48px 0 6px}
+  .card{padding:28px 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body data-lang="zh">
+
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="https://studiogyeol.kr/" aria-label="결 GYEOL">
+      <span class="dot" aria-hidden="true"></span>
+      <b>K-Vibe Seoul</b>
+      <span class="sep" aria-hidden="true">×</span>
+      <span class="sub">결 GYEOL</span>
+    </a>
+    <div class="lang" role="group" aria-label="語言 / Language">
+      <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-Hant">繁中</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 繁體中文 ================= -->
+<div data-lang-block="zh">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="stamp">Seoul · First Trip · 2026</p>
+      <h1>第一次來韓國，<br>先把這 <span class="em">3</span> 件事收好。</h1>
+      <p class="lead">買什麼、去哪裡逛、落地第一天要先辦什麼。<br>不是廣告清單，是<b>在首爾生活的人真的會用的方法</b>。</p>
+      <ul class="chips">
+        <li><a href="#zh-oliveyoung"><span class="n">01</span>Olive Young &amp; 退稅</a></li>
+        <li><a href="#zh-shopping"><span class="n">02</span>首爾逛街地圖</a></li>
+        <li><a href="#zh-firstday"><span class="n">03</span>第一天必備</a></li>
+      </ul>
+      <p class="meta-line">繁體中文 · 2026 年 12 月整理 · 讀完約 5 分鐘</p>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="sec" id="zh-oliveyoung">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>Olive Young 購物 &amp; 現場退稅</h2></div>
+      <p class="sec-sub">韓國女生進去不是拿廣告商品，而是這三類。</p>
+
+      <div class="card">
+        <h3><span class="ic">🧴</span>進去先拿這三種</h3>
+        <ul class="items">
+          <li>
+            <span class="k">1</span>
+            <span><b>面膜與化妝棉片</b><span class="d">一天一片也不心疼的大容量包裝。搭完飛機、曬了一整天之後，晚上急救最有感。價格帶 <span class="price">₩10,000～25,000</span>。</span></span>
+          </li>
+          <li>
+            <span class="k">2</span>
+            <span><b>自有品牌護唇膏・保濕霜</b><span class="d">Olive Young 自己出的基礎保養，成分簡單、單價 <span class="price">₩5,000</span> 上下。送人不怕出錯，自己用完也不心痛。</span></span>
+          </li>
+          <li>
+            <span class="k">3</span>
+            <span><b>旅行裝小容量</b><span class="d">洗髮、防曬、護手霜的小瓶裝。帶回台灣、香港都方便，行李箱空間留給真正的戰利品。</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🧾</span>結帳時多做這一步，直接省 5～8%</h3>
+        <p>韓國對外國旅客有「即時退稅」：符合條件的門市，在<b>結帳的當下</b>就把增值稅扣掉，不用等出境到機場排隊。</p>
+        <ol class="steps">
+          <li><b>湊到同一張收據 ₩15,000 以上</b>（以可退稅商品計算，不是購物袋的錢）。</li>
+          <li><b>在店員輸入金額之前，拿出護照正本。</b>手機照片、影本、外國人登錄證都不行。</li>
+          <li><b>說「Tax free, please」</b>→ 稅金當場從總金額扣掉，你付的就是折價後的金額。</li>
+        </ol>
+        <div class="note">
+          <h4>先確認這 4 件事</h4>
+          <ul>
+            <li><b>不是每間都能辦。</b>要看得到「即時退稅 / Tax Free」標示；明洞 Town、江南 Town、弘大等大型店多半可以，社區型小店通常只能開退稅單，出境時在機場退。</li>
+            <li><b>有些商品不算。</b>衛生用品（衛生棉等）、購物袋、果乾不列入退稅金額——差一點點就湊別的東西，不要在櫃檯前重排一次。</li>
+            <li><b>有上限。</b>單筆未滿 ₩100 萬、整趟旅程合計 ₩500 萬以內。超過的部分改拿退稅單，出境時在機場辦理。</li>
+            <li><b>已經當場退過的收據，不要再去機場重複申請。</b>退兩次不會成功，只會浪費時間。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="zh-shopping">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>首爾逛街地圖</h2></div>
+      <p class="sec-sub">買衣服只逛明洞有點可惜。韓國人現在去的三個地方，性質完全不同——先看你想買什麼。</p>
+
+      <div class="card place">
+        <span class="tag">設計師・快閃</span>
+        <h3>聖水洞</h3>
+        <p class="kr"><span class="line">성수동</span><span class="line">2 號線 聖水站</span></p>
+        <dl>
+          <dt>買什麼</dt><dd>設計師品牌、選物店、期間限定快閃店。舊工廠改建的空間，逛的是氣氛跟品味。</dd>
+          <dt>預算</dt><dd>₩30,000 起，單價偏高。</dd>
+          <dt>注意</dt><dd>平日白天最舒服，週末熱門店要排隊。逛累了咖啡廳很多，可以慢慢走。</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">街頭・划算</span>
+        <h3>延南洞・弘大</h3>
+        <p class="kr"><span class="line">연남동・홍대</span><span class="line">2 號線・機場鐵路 弘大入口站</span></p>
+        <dl>
+          <dt>買什麼</dt><dd>年輕人的街頭時尚。款式多、換季快，₩10,000～30,000 就能買到一整套。</dd>
+          <dt>預算</dt><dd>₩10,000～30,000。</dd>
+          <dt>注意</dt><dd>延南洞巷子裡的獨立小店比主街好逛；晚上有街頭表演，人多但熱鬧。</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">₩10,000 起</span>
+        <h3>高速巴士客運站地下街</h3>
+        <p class="kr"><span class="line">고투몰 Goto Mall</span><span class="line">3・7・9 號線 高速巴士客運站</span></p>
+        <dl>
+          <dt>買什麼</dt><dd>和車站直結的地下商街，長到會迷路。上衣、褲子、鞋包大多是 ₩10,000 上下。</dd>
+          <dt>預算</dt><dd>₩10,000 起，整套下來比弘大再便宜一些。</dd>
+          <dt>注意</dt><dd>平日白天最好逛。先記住出口號碼，不然買完會走不回車站。</dd>
+        </dl>
+      </div>
+
+      <div class="note">
+        <h4>韓國的尺寸與結帳小提醒</h4>
+        <ul>
+          <li>尺寸偏小，平常穿的尺寸常常剛好或偏緊，能試穿就先試。</li>
+          <li>地下街有些小店小額不刷卡，帶一點現金比較順。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="zh-firstday">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>韓國自由行第一天必備</h2></div>
+      <p class="sec-sub">飛機落地、拿到行李之後，先花 30 分鐘把這兩件事辦好，整趟旅程會輕鬆很多。</p>
+
+      <div class="card">
+        <h3><span class="ic">🚇</span>① 交通卡：短期旅客選「氣候同行卡」</h3>
+        <p>氣候同行卡（기후동행카드）是首爾市的無限搭乘卡。短期券不用月租，按天買，天數到了就結束：</p>
+        <ul class="rates">
+          <li><span>1 日</span><b>₩5,000</b></li>
+          <li><span>2 日</span><b>₩8,000</b></li>
+          <li><span>3 日</span><b>₩10,000</b></li>
+          <li><span>5 日</span><b>₩15,000</b></li>
+          <li><span>7 日</span><b>₩20,000</b></li>
+        </ul>
+        <ul class="items" style="margin-top:16px">
+          <li><span class="k">買</span><span><b>地鐵站附近的便利商店</b><span class="d">GS25、CU、7-Eleven 買空卡（約 ₩2,500～4,000），再到站內充值機選天數充值。</span></span></li>
+          <li><span class="k">注</span><span><b>充值當天就開始算</b><span class="d">不能提前充值，行程確定再充。</span></span></li>
+          <li><span class="k">含</span><span><b>首爾地鐵＋首爾市區公車</b><span class="d">無限次搭乘。不含新盆唐線、GTX、首爾以外的地鐵、機場巴士。</span></span></li>
+          <li><span class="k">注</span><span><b>仁川機場的例外</b><span class="d">從首爾搭到仁川機場 T1・T2 <b>下車可以</b>，從機場上車不行。</span></span></li>
+          <li><span class="k">卡</span><span><b>iPhone 要買實體卡</b><span class="d">Android 12 以上可以用手機版；iPhone 目前用實體卡最省事。</span></span></li>
+        </ul>
+        <p style="margin-top:14px">只在首爾待 2 天的話，<b>T-money</b>（便利商店買卡、現金充值，地鐵・公車・計程車都能用）也很夠用。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📱</span>② 兩個 App：Naver Map 和 Papago</h3>
+        <ul class="items">
+          <li><span class="k">地</span><span><b>Naver Map（네이버 지도）</b><span class="d">在韓國找路用它。有英文介面，公車到站時間準。Google 地圖在韓國常常帶錯路——不是你的問題，是地圖資料的限制，當地人也不拿它導航。</span></span></li>
+          <li><span class="k">譯</span><span><b>Papago（파파고）</b><span class="d">拍菜單、拍招牌就能翻譯，比一般翻譯 App 準。點餐、問路都用得到。</span></span></li>
+          <li><span class="k">網</span><span><b>兩個都要網路</b><span class="d">出發前先辦好 eSIM 或漫遊，下飛機就能用。地下街、地鐵裡訊號會斷，先把路線存好再進站。</span></span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">✅</span>落地 30 分鐘清單</h3>
+        <ul class="check">
+          <li><span class="box" aria-hidden="true"></span><span><b>便利商店買交通卡</b>（空卡＋當天需要的天數）</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>站內充值機選天數</b>（當天開始，不能提前）</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>裝好 Naver Map・Papago</b>，順手把飯店位置存起來</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>護照放好拿的地方</b>——買東西退稅要用</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= English ================= -->
+<div data-lang-block="en" hidden>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="stamp">Seoul · First Trip · 2026</p>
+      <h1>Your first trip to Korea:<br>just <span class="em">3</span> things to get right.</h1>
+      <p class="lead">What to buy, where to shop, and what to sort out on day one.<br>No ad list — just <b>what people actually living in Seoul do</b>.</p>
+      <ul class="chips">
+        <li><a href="#en-oliveyoung"><span class="n">01</span>Olive Young &amp; tax refund</a></li>
+        <li><a href="#en-shopping"><span class="n">02</span>Where to shop</a></li>
+        <li><a href="#en-firstday"><span class="n">03</span>Day-one essentials</a></li>
+      </ul>
+      <p class="meta-line">English · Updated December 2026 · 5 min read</p>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="sec" id="en-oliveyoung">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>Olive Young &amp; the instant tax refund</h2></div>
+      <p class="sec-sub">Korean shoppers walk past the advertised items. They pick up these three.</p>
+
+      <div class="card">
+        <h3><span class="ic">🧴</span>Start with these three</h3>
+        <ul class="items">
+          <li>
+            <span class="k">1</span>
+            <span><b>Sheet masks &amp; toner pads</b><span class="d">Big multipacks you can use one a day without thinking about it. Best after a long flight or a day in the sun. <span class="price">₩10,000–25,000</span>.</span></span>
+          </li>
+          <li>
+            <span class="k">2</span>
+            <span><b>Olive Young’s own lip balm &amp; moisturiser</b><span class="d">Simple formulas, around <span class="price">₩5,000</span>. Safe as a gift, painless to use up yourself.</span></span>
+          </li>
+          <li>
+            <span class="k">3</span>
+            <span><b>Travel sizes</b><span class="d">Shampoo, sunscreen, hand cream in small bottles. Easy to carry home, and it leaves suitcase space for the real finds.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🧾</span>One extra step at the counter saves 5–8%</h3>
+        <p>Korea runs an <b>immediate tax refund</b>: at participating stores the VAT comes off <b>at the till</b>, so you don’t queue at the airport on the way home.</p>
+        <ol class="steps">
+          <li><b>Reach ₩15,000 on one receipt</b> (of refundable items — the shopping bag doesn’t count).</li>
+          <li><b>Hand over your physical passport before the cashier enters the total.</b> A photo, a copy or an ARC won’t work.</li>
+          <li><b>Say “Tax free, please.”</b> The tax is deducted and you pay the reduced amount.</li>
+        </ol>
+        <div class="note">
+          <h4>Four things to check first</h4>
+          <ul>
+            <li><b>Not every branch does it.</b> Look for the “Tax Free / Immediate Refund” sign. Big tourist-area stores such as Myeongdong Town, Gangnam Town and Hongdae usually can; small neighbourhood shops often only issue a refund form for the airport.</li>
+            <li><b>Some items don’t qualify.</b> Sanitary products, shopping bags and dried fruit are excluded — if you’re a few hundred won short, add something else rather than re-ringing the whole basket.</li>
+            <li><b>There are limits.</b> Under ₩1,000,000 per receipt and ₩5,000,000 across your stay. Above that you take a refund form and claim at the airport.</li>
+            <li><b>Don’t claim the same receipt again at the airport.</b> It has already been refunded.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="en-shopping">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>Where to shop in Seoul</h2></div>
+      <p class="sec-sub">Myeongdong alone is a shame. These three areas are where locals go now — and they’re nothing alike.</p>
+
+      <div class="card place">
+        <span class="tag">Designers · pop-ups</span>
+        <h3>Seongsu-dong</h3>
+        <p class="kr"><span class="line">성수동</span><span class="line">Line 2, Seongsu Stn.</span></p>
+        <dl>
+          <dt>Buy</dt><dd>Designer labels, concept stores and limited-time pop-ups in converted factories. You come for the mood as much as the clothes.</dd>
+          <dt>Budget</dt><dd>From ₩30,000; prices run high.</dd>
+          <dt>Note</dt><dd>Weekday daytime is calmest. Popular spots queue on weekends. Plenty of cafés when you need a break.</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">Street · value</span>
+        <h3>Yeonnam-dong &amp; Hongdae</h3>
+        <p class="kr"><span class="line">연남동・홍대</span><span class="line">Line 2 / Airport Railroad, Hongik Univ. Stn.</span></p>
+        <dl>
+          <dt>Buy</dt><dd>Young street fashion. Lots of styles, fast turnover — a full outfit for ₩10,000–30,000.</dd>
+          <dt>Budget</dt><dd>₩10,000–30,000.</dd>
+          <dt>Note</dt><dd>The small independent shops in Yeonnam’s alleys beat the main street. Buskers in the evening; busy but fun.</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">From ₩10,000</span>
+        <h3>Express Bus Terminal underground mall</h3>
+        <p class="kr"><span class="line">고투몰 Goto Mall</span><span class="line">Lines 3, 7, 9, Express Bus Terminal Stn.</span></p>
+        <dl>
+          <dt>Buy</dt><dd>A long underground arcade connected straight to the station. Tops, trousers, shoes and bags mostly around ₩10,000.</dd>
+          <dt>Budget</dt><dd>From ₩10,000 — a little cheaper than Hongdae for a full look.</dd>
+          <dt>Note</dt><dd>Best on a weekday daytime. Note your exit number or you’ll struggle to find your way back to the platform.</dd>
+        </dl>
+      </div>
+
+      <div class="note">
+        <h4>Sizes and paying</h4>
+        <ul>
+          <li>Korean sizing runs small — your usual size is often snug, so try before you buy.</li>
+          <li>Some small underground stalls don’t take cards for low amounts. Carry a little cash.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="en-firstday">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>Day-one essentials</h2></div>
+      <p class="sec-sub">Thirty minutes after you land, sort out these two things and the rest of the trip gets easy.</p>
+
+      <div class="card">
+        <h3><span class="ic">🚇</span>① A transit card: the Climate Card short pass</h3>
+        <p>The Climate Card (기후동행카드) is Seoul’s unlimited transit pass. The short-term version needs no monthly commitment — you buy days:</p>
+        <ul class="rates">
+          <li><span>1 day</span><b>₩5,000</b></li>
+          <li><span>2 days</span><b>₩8,000</b></li>
+          <li><span>3 days</span><b>₩10,000</b></li>
+          <li><span>5 days</span><b>₩15,000</b></li>
+          <li><span>7 days</span><b>₩20,000</b></li>
+        </ul>
+        <ul class="items" style="margin-top:16px">
+          <li><span class="k">Buy</span><span><b>Convenience store near a subway station</b><span class="d">GS25, CU or 7-Eleven sell the blank card (about ₩2,500–4,000). Load the pass on a machine inside the station.</span></span></li>
+          <li><span class="k">When</span><span><b>The pass starts the day you load it</b><span class="d">No advance loading — top it up once your dates are set.</span></span></li>
+          <li><span class="k">Covers</span><span><b>Seoul subway + Seoul city buses</b><span class="d">Unlimited rides. Not included: Shinbundang Line, GTX, subway outside Seoul, airport limousine buses.</span></span></li>
+          <li><span class="k">Note</span><span><b>The Incheon Airport exception</b><span class="d">You <b>can ride from Seoul and get off at Incheon Airport T1/T2</b>; you can’t board there.</span></span></li>
+          <li><span class="k">Card</span><span><b>iPhone: physical card</b><span class="d">Android 12+ can use the mobile card. On iPhone the physical card is the simplest route.</span></span></li>
+        </ul>
+        <p style="margin-top:14px">Staying only two days? <b>T-money</b> — buy the card at a convenience store, top up with cash, use it on subway, bus and taxis — is plenty.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📱</span>② Two apps: Naver Map and Papago</h3>
+        <ul class="items">
+          <li><span class="k">Map</span><span><b>Naver Map (네이버 지도)</b><span class="d">This is how you find your way here. English interface, accurate bus arrival times. Google Maps often gets it wrong in Korea — a map-data restriction, not your mistake; locals don’t navigate with it either.</span></span></li>
+          <li><span class="k">Tr.</span><span><b>Papago (파파고)</b><span class="d">Point the camera at a menu or a sign and it translates, more reliably than general apps. Useful for ordering and asking directions.</span></span></li>
+          <li><span class="k">Net</span><span><b>Both need data</b><span class="d">Set up an eSIM or roaming before you fly. Signal drops underground — save your route before you go down.</span></span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">✅</span>Your first 30 minutes</h3>
+        <ul class="check">
+          <li><span class="box" aria-hidden="true"></span><span><b>Buy a transit card</b> at a convenience store (blank card + the days you need)</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>Load the pass</b> at the station machine (starts today)</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>Install Naver Map &amp; Papago</b>, and save your hotel pin</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>Keep your passport somewhere easy</b> — you need it for tax refunds</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-card">
+        <p class="lb">Watch</p>
+        <h4>K-Vibe Seoul</h4>
+        <p class="only-zh">想看實際畫面？K-Vibe Seoul 用短片記錄首爾——地鐵、街區、小店，走一趟給你看（影片為英文）。</p>
+        <p class="only-en">Want to see it first? K-Vibe Seoul films Seoul in short clips — subway, streets, small shops.</p>
+        <div class="btn-row">
+          <a class="btn ghost" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            <span class="only-zh">前往頻道</span><span class="only-en">Open channel</span>
+          </a>
+        </div>
+      </div>
+      <div class="ft-card">
+        <p class="lb">Made by</p>
+        <h4>결 GYEOL</h4>
+        <p class="only-zh">本頁由 결 GYEOL 製作。我們在韓國做網站和 AI 導覽員，也把在首爾看到的東西寫成中文。</p>
+        <p class="only-en">Made by 결 GYEOL — a small web studio in Korea. We build websites and AI guides, and write down what we see in Seoul.</p>
+        <div class="btn-row">
+          <a class="btn" href="https://studiogyeol.kr/" target="_blank" rel="noopener">studiogyeol.kr</a>
+        </div>
+      </div>
+    </div>
+    <p class="disc only-zh">價格與制度以 2026 年 12 月為準，店家、路線與規定可能變動。出發前請以官方公告與現場標示為準。</p>
+    <p class="disc only-en">Prices and rules are as of December 2026 and can change. Check official notices and in-store signs before you travel.</p>
+    <p class="copy">© 2026 결 GYEOL · studiogyeol.kr/korea/</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var zhBlocks = document.querySelectorAll('[data-lang-block="zh"]');
+  var enBlocks = document.querySelectorAll('[data-lang-block="en"]');
+  var btns = document.querySelectorAll('[data-set-lang]');
+  var zhTitle = '韓國自由行 3 件事 — Olive Young 退稅・首爾逛街・第一天必備 | K-Vibe Seoul';
+  var enTitle = 'First Trip to Korea: Olive Young Tax Refund, Where to Shop, Day-One Essentials | K-Vibe Seoul';
+
+  function setLang(lang, remember){
+    var isEn = lang === 'en';
+    document.body.setAttribute('data-lang', isEn ? 'en' : 'zh');
+    document.documentElement.lang = isEn ? 'en' : 'zh-Hant';
+    zhBlocks.forEach(function(el){ el.hidden = isEn; });
+    enBlocks.forEach(function(el){ el.hidden = !isEn; });
+    btns.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === (isEn ? 'en' : 'zh')));
+    });
+    document.title = isEn ? enTitle : zhTitle;
+    if(remember !== false){
+      try{ localStorage.setItem('korea_lang', isEn ? 'en' : 'zh'); }catch(e){}
+      try{
+        var u = new URL(window.location.href);
+        if(isEn){ u.searchParams.set('lang','en'); } else { u.searchParams.delete('lang'); }
+        history.replaceState(null, '', u.toString());
+      }catch(e){}
+    }
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); });
+  });
+
+  var initial = 'zh';
+  try{
+    var q = new URLSearchParams(window.location.search).get('lang');
+    if(q && q.toLowerCase().indexOf('en') === 0){ initial = 'en'; }
+    else if(!q){ var saved = localStorage.getItem('korea_lang'); if(saved === 'en'){ initial = 'en'; } }
+  }catch(e){
+    if(/[?&]lang=en/i.test(window.location.search)){ initial = 'en'; }
+  }
+  setLang(initial, false);
+})();
+</script>
+
+</body>
+</html>

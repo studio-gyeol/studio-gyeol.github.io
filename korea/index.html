@@ -36,6 +36,7 @@ gtag('config', 'G-LP3CJVE85C');
 <link rel="canonical" href="https://studiogyeol.kr/korea/">
 <link rel="alternate" hreflang="zh-Hant" href="https://studiogyeol.kr/korea/">
 <link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://studiogyeol.kr/korea/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="韓國自由行 3 件事＋實戰 Q&A — 退稅・逛街・地鐵換錢">
@@ -48,7 +49,7 @@ gtag('config', 'G-LP3CJVE85C');
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FAF5EC;
@@ -112,8 +113,18 @@ a:hover{text-decoration:underline}
   padding:6px 13px;border-radius:999px;cursor:pointer;line-height:1.2;
 }
 .lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(94,72,38,.14)}
-body[data-lang="en"] .only-zh{display:none!important}
-body[data-lang="zh"] .only-en{display:none!important}
+body[data-lang="en"] .only-zh,
+body[data-lang="ja"] .only-zh,
+body[data-lang="ja"] .only-en,
+body[data-lang="zh"] .only-en,
+body[data-lang="zh"] .only-ja,
+body[data-lang="en"] .only-ja{display:none!important}
+@media (max-width:430px){
+  .hdr .bar{gap:8px}
+  .brand span.sep,.brand span.sub{display:none}
+  .brand b{font-size:14.5px}
+  .lang button{padding:6px 9px;font-size:12px}
+}
 
 /* ---------- hero ---------- */
 .hero{padding:46px 0 12px}
@@ -141,6 +152,63 @@ body[data-lang="zh"] .only-en{display:none!important}
 .chips a:hover{text-decoration:none;border-color:var(--gold);background:#FFFAF0}
 .chips .n{font-family:"Cormorant Garamond",serif;font-size:14.5px;color:var(--gold);letter-spacing:.06em}
 .meta-line{margin:18px 0 0;font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- AI guide ---------- */
+.guide{
+  display:flex;gap:13px;align-items:flex-start;max-width:38em;
+  margin:22px 0 0;padding:13px 15px;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FBF3E4 100%);
+  border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 10px 26px rgba(94,72,38,.07);
+}
+.guide .av{
+  position:relative;flex:none;width:62px;height:62px;border-radius:50%;
+  background:var(--paper-2);border:2px solid #fff;box-shadow:0 4px 12px rgba(94,72,38,.16);
+}
+.guide .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 16%}
+.guide .av .ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
+.guide.playing .av .ring{animation:gping 1.6s ease-out infinite}
+@keyframes gping{0%{opacity:.55;transform:scale(.94)}70%{opacity:0;transform:scale(1.3)}100%{opacity:0;transform:scale(1.3)}}
+.guide .bd{flex:1;min-width:0}
+.guide .tag{
+  display:flex;align-items:center;gap:6px;margin:0 0 7px;
+  font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+}
+.guide .tag i{width:5px;height:5px;border-radius:50%;background:#8FA37B;flex:none}
+.guide .say{
+  margin:0 0 10px;padding:10px 12px;background-color:#FFFAF0;
+  border:1px solid var(--line);border-radius:3px 14px 14px 14px;
+  color:var(--ink-2);font-size:13.5px;line-height:1.72;font-weight:300;
+  transition:background-color .35s ease,border-color .35s ease,color .35s ease;
+}
+.guide.playing .say{background-color:var(--gold-soft);border-color:#E2C795;color:var(--ink)}
+.guide .foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gplay{
+  display:inline-flex;align-items:center;gap:7px;appearance:none;font:inherit;
+  font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;
+  color:var(--gold-2);background:#fff;border:1px solid var(--gold);border-radius:999px;padding:7px 14px;
+}
+.gplay:hover{background:var(--gold);color:#fff}
+.gplay .eq{display:none;align-items:flex-end;gap:2px;height:13px}
+.gplay .eq i{width:3px;height:4px;border-radius:2px;background:currentColor;animation:geq .9s ease-in-out infinite}
+.gplay .eq i:nth-child(2){animation-delay:.15s}
+.gplay .eq i:nth-child(3){animation-delay:.3s}
+@keyframes geq{0%,100%{height:4px}50%{height:13px}}
+.guide.playing .gplay{background:var(--gold);color:#fff;border-color:var(--gold)}
+.guide.playing .gplay .eq{display:inline-flex}
+.guide .hint{margin:0;font-size:11px;line-height:1.55;color:var(--ink-3);font-weight:300}
+@media (max-width:430px){
+  .guide{gap:11px;padding:12px 13px;margin-top:20px}
+  .guide .av{width:54px;height:54px}
+  .guide .say{font-size:13px;padding:9px 11px}
+  .guide .hint{font-size:10.5px}
+}
+/* Japanese typography */
+[data-lang-block="ja"]{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans JP","Noto Sans TC",system-ui,sans-serif}
+[data-lang-block="ja"] h1,[data-lang-block="ja"] h2,[data-lang-block="ja"] h3,
+[data-lang-block="ja"] .qa>summary,[data-lang-block="ja"] .place h3,
+[data-lang-block="ja"] .empty b{font-family:"Noto Serif JP","Noto Serif TC",serif}
+[data-lang-block="ja"] .say{letter-spacing:0}
 
 /* ---------- sections ---------- */
 .sec{padding:40px 0 6px;scroll-margin-top:72px}
@@ -447,7 +515,7 @@ html{scroll-behavior:smooth}
 </head>
 <body data-lang="zh">
 
-<a class="skip" href="#main"><span class="only-zh">跳到主要內容</span><span class="only-en">Skip to content</span></a>
+<a class="skip" href="#main"><span class="only-zh">跳到主要內容</span><span class="only-en">Skip to content</span><span class="only-ja">コンテンツへ</span></a>
 
 <header class="hdr">
   <div class="wrap bar">
@@ -460,6 +528,7 @@ html{scroll-behavior:smooth}
     <div class="lang" role="group" aria-label="語言 / Language">
       <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-Hant">繁中</button>
       <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false" lang="ja">日本語</button>
     </div>
   </div>
 </header>
@@ -474,6 +543,23 @@ html{scroll-behavior:smooth}
       <p class="stamp">Seoul · First Trip · 2026</p>
       <h1>第一次來韓國，<br>先把這 <span class="em">3</span> 件事收好。</h1>
       <p class="lead">買什麼、去哪裡逛、落地第一天要先辦什麼。<br>不是廣告清單，是<b>在首爾生活的人真的會用的方法</b>。</p>
+      <div class="guide" data-guide data-audio="audio/guide-zh-tw.mp3" data-lang-name="zh">
+        <div class="av">
+          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
+          <span class="ring" aria-hidden="true"></span>
+        </div>
+        <div class="bd">
+          <p class="tag"><i aria-hidden="true"></i>AI 語音導覽 · 虛擬角色，非真人</p>
+          <p class="say">歡迎來到韓國旅行指南！這裡幫你整理了 Olive Young 現場退稅、首爾逛街地圖，往下滑還能直接搜尋地鐵、公車、計程車、換錢和緊急電話。請在下方點選標籤或輸入關鍵字，馬上找到需要的資訊！最後，如果你訂閱 <a href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">K-Vibe Seoul 的 YouTube 頻道</a>，順手按個讚（免費），就能看到更多韓國旅行的實用資訊！</p>
+          <div class="foot">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 聽語音導覽（29 秒）" data-stop="⏹ 停止播放">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-guide-label>🔊 聽語音導覽（29 秒）</span>
+            </button>
+            <p class="hint">AI 朗讀 · 播放中按一下可停止</p>
+          </div>
+        </div>
+      </div>
       <ul class="chips">
         <li><a href="#zh-oliveyoung"><span class="n">01</span>Olive Young &amp; 退稅</a></li>
         <li><a href="#zh-shopping"><span class="n">02</span>首爾逛街地圖</a></li>
@@ -803,6 +889,23 @@ html{scroll-behavior:smooth}
       <p class="stamp">Seoul · First Trip · 2026</p>
       <h1>Your first trip to Korea:<br>just <span class="em">3</span> things to get right.</h1>
       <p class="lead">What to buy, where to shop, and what to sort out on day one.<br>No ad list — just <b>what people actually living in Seoul do</b>.</p>
+      <div class="guide" data-guide data-audio="audio/guide-en.mp3" data-lang-name="en">
+        <div class="av">
+          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
+          <span class="ring" aria-hidden="true"></span>
+        </div>
+        <div class="bd">
+          <p class="tag"><i aria-hidden="true"></i>AI voice guide · virtual character</p>
+          <p class="say">Welcome to your Korea travel guide! Here you'll find Olive Young tax-free tips, Seoul shopping spots, and a quick search below for subway, bus, taxi, money exchange, and emergency numbers. Just tap a tag or type a keyword to get started! And if you subscribe to the <a href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">K-Vibe Seoul YouTube channel</a> and tap like, which is free, you'll get more practical Korea travel guides.</p>
+          <div class="foot">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 Listen to Voice Guide (25 sec)" data-stop="⏹ Stop">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-guide-label>🔊 Listen to Voice Guide (25 sec)</span>
+            </button>
+            <p class="hint">AI voice · tap again to stop</p>
+          </div>
+        </div>
+      </div>
       <ul class="chips">
         <li><a href="#en-oliveyoung"><span class="n">01</span>Olive Young &amp; tax refund</a></li>
         <li><a href="#en-shopping"><span class="n">02</span>Where to shop</a></li>
@@ -1124,6 +1227,352 @@ html{scroll-behavior:smooth}
 
 </div>
 
+<!-- ================= 日本語 ================= -->
+<div data-lang-block="ja" lang="ja" hidden>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="stamp">Seoul · First Trip · 2026</p>
+      <h1>初めての韓国旅行、<br>まずはこの <span class="em">3</span> つだけ。</h1>
+      <p class="lead">何を買うか、どこを歩くか、着いた日に何を済ませるか。<br>広告のリストではなく、<b>ソウルで暮らす人が実際に使っている方法</b>です。</p>
+      <div class="guide" data-guide data-audio="audio/guide-ja.mp3" data-lang-name="ja">
+        <div class="av">
+          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
+          <span class="ring" aria-hidden="true"></span>
+        </div>
+        <div class="bd">
+          <p class="tag"><i aria-hidden="true"></i>AI音声ガイド・バーチャルキャラクター</p>
+          <p class="say">韓国旅行ガイドへようこそ！Olive Young の免税、ソウルのショッピングマップ、地下鉄・バス・タクシー・両替・緊急電話の情報もここから探せます。下のタグをタップするか、キーワードを入力して、必要な情報をすぐに見つけてください！最後に、<a href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">K-Vibe Seoul の YouTube チャンネル</a>を登録して、いいね（無料）を押していただけると、韓国旅行に役立つ情報をもっとお届けできます！</p>
+          <div class="foot">
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 音声ガイドを聞く（33秒）" data-stop="⏹ 停止する">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-guide-label>🔊 音声ガイドを聞く（33秒）</span>
+            </button>
+            <p class="hint">AI の読み上げ音声です · もう一度押すと停止</p>
+          </div>
+        </div>
+      </div>
+      <ul class="chips">
+        <li><a href="#ja-oliveyoung"><span class="n">01</span>Olive Young と免税</a></li>
+        <li><a href="#ja-shopping"><span class="n">02</span>ソウルの買い物マップ</a></li>
+        <li><a href="#ja-firstday"><span class="n">03</span>初日にそろえるもの</a></li>
+        <li><a href="#ja-lookup"><span class="n">04</span>すぐ探せる Q&amp;A</a></li>
+      </ul>
+      <p class="meta-line">日本語 · 2026年12月更新 · 読了約5分 · 検索できます</p>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="sec" id="ja-oliveyoung">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>Olive Young の買い物と即時免税</h2></div>
+      <p class="sec-sub">韓国の女性が入ってまず手に取るのは、広告の商品ではなくこの3種類です。</p>
+
+      <div class="card">
+        <h3><span class="ic">🧴</span>まずはこの3種類</h3>
+        <ul class="items">
+          <li>
+            <span class="k">1</span>
+            <span><b>シートマスクとトナーパッド</b><span class="d">1日1枚使っても惜しくない大容量パック。長いフライトのあとや、一日中外にいた夜のレスキューに一番効きます。価格帯 <span class="price">₩10,000〜25,000</span>。</span></span>
+          </li>
+          <li>
+            <span class="k">2</span>
+            <span><b>Olive Young の自社ブランドのリップ・保湿クリーム</b><span class="d">成分がシンプルで、1本 <span class="price">₩5,000</span> 前後。人にあげても外れにくく、自分で使い切っても惜しくない。</span></span>
+          </li>
+          <li>
+            <span class="k">3</span>
+            <span><b>トラベルサイズ</b><span class="d">シャンプー、日焼け止め、ハンドクリームの小さいサイズ。日本に持ち帰りやすく、スーツケースの場所は本当の戦利品のために空けられます。</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🧾</span>レジでこの一手間で、その場で 5〜8% 安くなる</h3>
+        <p>韓国には外国人旅行者向けの「即時免税」があります。対象店舗なら<b>会計のその場で</b>付加価値税が引かれ、空港で並ぶ必要がありません。</p>
+        <ol class="steps">
+          <li><b>1枚のレシートで ₩15,000 以上</b>にする（免税対象の商品で計算。買い物袋の代金は含みません）。</li>
+          <li><b>店員が金額を入力する前に、パスポートの原本を出す。</b>スマホの写真、コピー、外国人登録証は認められません。</li>
+          <li><b>「Tax free, please」</b>と言う → その場で税金が引かれ、割引後の金額を支払うだけ。</li>
+        </ol>
+        <div class="note">
+          <h4>先に確認しておく4つのこと</h4>
+          <ul>
+            <li><b>どの店でもできるわけではありません。</b>「即時免税 / Tax Free」の表示を確認。明洞タウン、江南タウン、弘大などの大型店はほぼ可能で、地域の小さな店は免税書類の発行のみ、出国時に空港で手続きします。</li>
+            <li><b>対象外の商品もあります。</b>衛生用品（生理用品など）、買い物袋、ドライフルーツは免税金額に含まれません。少し足りないときは別の商品を足して、レジに並び直さないように。</li>
+            <li><b>上限があります。</b>1回の会計で ₩100万未満、旅行全体で ₩500万以内。超える分は免税書類を受け取り、出国時に空港で手続きします。</li>
+            <li><b>その場で免税したレシートで、空港でもう一度申請しない。</b>二重には戻りません。時間の無駄です。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="ja-shopping">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>ソウルの買い物マップ</h2></div>
+      <p class="sec-sub">明洞だけで服を買うのはもったいない。今ソウルの人が行く3か所は、性格がまったく違います。まず何を買いたいかで選んでください。</p>
+
+      <div class="card place">
+        <span class="tag">デザイナー・ポップアップ</span>
+        <h3>聖水洞（ソンスドン）</h3>
+        <p class="kr"><span class="line">성수동</span><span class="line">2号線 聖水駅</span></p>
+        <dl>
+          <dt>買うもの</dt><dd>デザイナーズブランド、セレクトショップ、期間限定のポップアップ。古い工場を改装した空間で、買っているのは雰囲気とセンスです。</dd>
+          <dt>予算</dt><dd>₩30,000 から。単価は高め。</dd>
+          <dt>注意</dt><dd>平日の昼が一番歩きやすい。週末は人気店に行列ができます。疲れたらカフェが多いので、ゆっくり休めます。</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">ストリート・コスパ</span>
+        <h3>延南洞・弘大（ヨンナムドン・ホンデ）</h3>
+        <p class="kr"><span class="line">연남동・홍대</span><span class="line">2号線・空港鉄道 弘大入口駅</span></p>
+        <dl>
+          <dt>買うもの</dt><dd>若い世代のストリートファッション。種類が多く、入れ替わりも早い。₩10,000〜30,000 で一式そろいます。</dd>
+          <dt>予算</dt><dd>₩10,000〜30,000。</dd>
+          <dt>注意</dt><dd>延南洞は路地裏の個人店のほうが大通りより楽しい。夜は路上ライブがあり、人は多いですが活気があります。</dd>
+        </dl>
+      </div>
+
+      <div class="card place">
+        <span class="tag">₩10,000 から</span>
+        <h3>高速ターミナル地下街</h3>
+        <p class="kr"><span class="line">고투몰 Goto Mall</span><span class="line">3・7・9号線 高速ターミナル駅</span></p>
+        <dl>
+          <dt>買うもの</dt><dd>駅と直結した地下商店街。長すぎて迷子になるほど。トップス、パンツ、靴やバッグがだいたい ₩10,000 前後です。</dd>
+          <dt>予算</dt><dd>₩10,000 から。一式そろえると弘大よりも少し安い。</dd>
+          <dt>注意</dt><dd>平日の昼がいちばん。出口番号を先に覚えておかないと、買い物のあと駅に戻れなくなります。</dd>
+        </dl>
+      </div>
+
+      <div class="note">
+        <h4>韓国のサイズと会計のひとこと</h4>
+        <ul>
+          <li>サイズは小さめ。いつものサイズがぴったりか、きついことが多いので、試着できるなら先に試してください。</li>
+          <li>地下街の小さな店は少額のカード決済ができないことがあります。現金を少し持っておくとスムーズです。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="ja-firstday">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>韓国旅行の初日にそろえるもの</h2></div>
+      <p class="sec-sub">飛行機を降りて荷物を受け取ったら、まず30分でこの2つを済ませてください。旅全体がぐっと楽になります。</p>
+
+      <div class="card">
+        <h3><span class="ic">🚇</span>① 交通カード：短期旅行なら「気候同行カード」</h3>
+        <p>気候同行カード（기후동행카드）はソウル市の乗り放題カード。短期券は月額なし、日数で買って、その日数が終われば終了です：</p>
+        <ul class="rates">
+          <li><span>1日</span><b>₩5,000</b></li>
+          <li><span>2日</span><b>₩8,000</b></li>
+          <li><span>3日</span><b>₩10,000</b></li>
+          <li><span>5日</span><b>₩15,000</b></li>
+          <li><span>7日</span><b>₩20,000</b></li>
+        </ul>
+        <ul class="items" style="margin-top:16px">
+          <li><span class="k">買</span><span><b>駅近くのコンビニ</b><span class="d">GS25、CU、7-Eleven で空カード（約 ₩2,500〜4,000）を買い、駅のチャージ機で日数を選んでチャージします。</span></span></li>
+          <li><span class="k">注</span><span><b>チャージした当日からカウント</b><span class="d">前日チャージはできません。日程が決まってから。</span></span></li>
+          <li><span class="k">含</span><span><b>ソウル地下鉄＋ソウル市内バス</b><span class="d">乗り放題。新盆唐線、GTX、ソウル以外の地下鉄、空港バスは含まれません。</span></span></li>
+          <li><span class="k">注</span><span><b>仁川空港は例外</b><span class="d">ソウルから仁川空港 T1・T2 へ<b>降りるのは可</b>、空港から乗るのは不可。</span></span></li>
+          <li><span class="k">カ</span><span><b>iPhone は実物カードを</b><span class="d">Android 12 以上はスマホ版も使えます。iPhone は今のところ実物カードが一番楽です。</span></span></li>
+        </ul>
+        <p style="margin-top:14px">ソウルに2日だけなら、<b>T-money</b>（コンビニでカードを買い、現金でチャージ。地下鉄・バス・タクシーで使える）でも十分です。</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📱</span>② アプリ2つ：Naver Map と Papago</h3>
+        <ul class="items">
+          <li><span class="k">地</span><span><b>Naver Map（네이버 지도）</b><span class="d">韓国で道を探すならこれ。英語の画面があり、バスの到着時刻も正確です。Google マップは韓国でよく変な道に案内します——あなたのせいではなく地図データの制約で、現地の人もナビには使いません。</span></span></li>
+          <li><span class="k">訳</span><span><b>Papago（파파고）</b><span class="d">メニューや看板を撮るだけで翻訳。一般的な翻訳アプリより正確です。注文や道を聞くときにも。</span></span></li>
+          <li><span class="k">網</span><span><b>どちらも通信が必要</b><span class="d">出発前に eSIM かローミングを用意して、飛行機を降りたらすぐ使えるように。地下街や地下鉄では電波が切れるので、路線は先に保存してから改札へ。</span></span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">✅</span>到着後30分のチェックリスト</h3>
+        <ul class="check">
+          <li><span class="box" aria-hidden="true"></span><span><b>コンビニで交通カードを買う</b>（空カード＋必要な日数分）</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>駅のチャージ機で日数を選ぶ</b>（当日から、前日チャージ不可）</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>Naver Map・Papago を入れる</b>。ホテルの場所も保存しておく</span></li>
+          <li><span class="box" aria-hidden="true"></span><span><b>パスポートは取り出しやすい場所に</b>——免税で必要です</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="ja-lookup">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>すぐ探せる旅行 Q&amp;A</h2></div>
+      <p class="sec-sub">ショート動画で言い切れなかったことは全部ここに。キーワードを1つ打つか、下のタグを押せば、その質問にすぐ届きます。</p>
+
+      <div class="lookup" data-lookup>
+        <div class="searchbox">
+          <span class="ic" aria-hidden="true">🔎</span>
+          <input type="search" data-qa-input placeholder="キーワードを入力：地下鉄、両替、タクシー…" aria-label="韓国旅行の質問を検索" autocomplete="off">
+          <button type="button" class="clear" data-qa-clear aria-label="キーワードを消す">✕</button>
+        </div>
+        <ul class="tags" data-qa-tags aria-label="よく聞かれるキーワード">
+          <li><button type="button" data-key="地下鉄">🚇 地下鉄</button></li>
+          <li><button type="button" data-key="バス">🚌 バス</button></li>
+          <li><button type="button" data-key="タクシー">🚕 タクシー</button></li>
+          <li><button type="button" data-key="両替">💳 両替</button></li>
+          <li><button type="button" data-key="SIM">📶 SIM</button></li>
+          <li><button type="button" data-key="チップ">🍽️ チップ</button></li>
+          <li><button type="button" data-key="コンビニ">🏪 コンビニ</button></li>
+          <li><button type="button" data-key="緊急電話">☎️ 緊急電話</button></li>
+          <li><button type="button" data-key="空港">✈️ 空港</button></li>
+        </ul>
+        <p class="searchmeta">
+          <span data-qa-status aria-live="polite" data-none="9件のテーマ" data-count="{n} / {t} 件のテーマ">9件のテーマ</span>
+          <span>タイトルを押すと開きます</span>
+        </p>
+      </div>
+
+      <div data-qa-list>
+
+        <details class="qa" open data-keys="地下鉄 電車 乗り換え 運賃 終電 出口 交通カード subway metro mrt transit card transfer exit last train fare t-money climate card 지하철 환승 막차 교통카드">
+          <summary><span class="ic" aria-hidden="true">🚇</span><span class="t">地下鉄の乗り方・乗り換え</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>運賃</b>：交通カードをタッチして <span class="num">₩1,550</span>（10km以内）、現金の片道券は <span class="num">₩1,650</span>。10kmを超えると5kmごとに <span class="num">₩100</span> 追加。</li>
+              <li><b>入るときも出るときもタッチ。</b>2026年3月7日から、出るときにタッチしないと、次回の乗車で基本運賃 <span class="num">₩1,550</span>（大人）を追加で取られます。</li>
+              <li><b>乗り換え</b>：降りてから30分以内（21:00〜翌07:00は60分）に次の区間に乗ると、最大4回（合計5区間）まで基本運賃1回＋距離の加算だけで乗れます。</li>
+              <li><b>路線の色</b>：1号線は濃紺、2号線は緑、3号線はオレンジ、4号線は水色、5号線は紫、6号線は茶色、7号線はオリーブ、8号線はピンク、9号線は黄金色。空港鉄道は青です。</li>
+              <li><b>出口は番号で</b>：Naver Map は「3番出口」と表示します。番号を覚えてから階段を上がると、地図を見るよりずっと早い。</li>
+              <li><b>終電</b>：都心はおおむね 00:10〜00:30、終点で最大 01:00 ごろ。週末と祝日はもっと早いです。出発前に Naver Map で「この駅・この方向」の終電を確認を。</li>
+              <li><b>ひとこと</b>：2号線は内回り・外回りがあるので、乗る前にホームの方向を確認。急行（급행）は小さい駅を飛ばします。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="バス 停留所 降りる 現金 降車ボタン 幹線 支線 bus tap cash stop button 지선 간선 버스 하차">
+          <summary><span class="ic" aria-hidden="true">🚌</span><span class="t">バス：降りるときも必ずタッチ</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>前の扉から乗るときも、後ろの扉から降りるときもタッチ。</b>タッチしないと乗り換えの割引がなくなり、次回に基本運賃（ソウル市内 <span class="num">₩1,500</span>）を追加で取られます。</li>
+              <li><b>乗り換えの時間は地下鉄と同じ</b>：30分以内（21:00〜07:00は60分）、最大4回。</li>
+              <li><b>現金では乗れないことがあります。</b>ソウルの394路線のうち180路線が現金運賃をやめました（2026年4月）。交通カードを先に用意してから乗りましょう。</li>
+              <li><b>車体の色</b>：青は幹線、緑は支線、赤は広域、黄は循環。観光客が使うのは青と緑がほとんどです。</li>
+              <li><b>降りる前に赤い降車ボタンを押す。</b>車内放送は韓国語だけのことが多いので、Naver Map を開いて現在地を見るのが安心です。</li>
+              <li>ラッシュ時（07〜09時、17〜19時）はとても混みます。荷物があるならなるべく避けて。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="タクシー 配車 初乗り 夜間 深夜 模範 黒 taxi cab kakao t kakao uber k.ride deluxe surcharge fare taxi app 카카오T 택시 우버">
+          <summary><span class="ic" aria-hidden="true">🚕</span><span class="t">タクシー：アプリ・初乗り・夜間割増</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>一般タクシー</b>は初乗り <span class="num">₩4,800</span>（1.6km、昼間）。夜間割増は22〜23時と02〜04時が+20%（初乗り ₩5,800）、<b>23〜02時は+40%</b>（初乗り ₩6,700）。</li>
+              <li><b>模範タクシー</b>（黒、Deluxe）は初乗り <span class="num">₩7,000</span>（3km）。車が大きく運転手もベテランですが、その分高い。アプリで「Deluxe」を選ぶとこれです。</li>
+              <li><b>Kakao T</b>：韓国で一番使われていて英語の画面もありますが、Kakao アカウントが必要。<b>k.ride</b>：Kakao が外国人旅行者向けに作った版で、繁体字中国語／英語、カード登録による自動支払いが必要。<b>Uber</b>：いつものアカウントで呼べて、来るのは韓国のタクシーです。</li>
+              <li>海外発行のカードは Kakao T に登録できないことが多い。そのときは <b>「Pay to the driver」</b>（車内払い）を選びます。車内でカードも T-money も使えます。</li>
+              <li>道で手を上げて乗ることもでき、アプリは要りません。乗る前に屋根のランプが点いているか、車番がアプリと一致するか確認を。</li>
+              <li><b>23:00〜02:00 はつかまらず、一番高い。</b>予定は地下鉄の終電前に終えるか、早めに配車を。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="両替 換金 レート クレジットカード カード 引き出し 現金 プリペイド チャージ exchange money changer currency card atm cash prepaid wowpass toss 환전 카드 현금">
+          <summary><span class="ic" aria-hidden="true">💳</span><span class="t">両替・カード・プリペイド</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>空港では交通カードに使う分だけ</b>（₩3〜5万ほど）にして、大きい金額は市内で両替。</li>
+              <li><b>市内の両替所</b>は明洞、弘大、東大門に集中しています。レートは空港より良いことが多いですが店ごとに違うので、入る前に入口のボードを見比べて。</li>
+              <li><b>WOWPASS</b>：外国人専用のプリペイド。パスポートで無人機から発行（地下鉄駅・観光エリア、全国約470台、2026年10月）。外貨の現金を入れても両替手数料は無料。カードは T-money としても使えますが、交通の残高はウォン現金で別にチャージします。現金の引き出しは1回 <span class="num">₩1,000</span>、1回の上限 ₩10万。発行手数料は約 ₩5,000〜6,000（返金なし）。</li>
+              <li><b>Toss 旅行者プリペイド</b>：パスポートで Toss アプリから申請し、ホテルか指定の CU で受け取り。海外カード（Mastercard／JCB／UnionPay）かコンビニの現金でチャージし、T-money の機能もあります（残高は別）。</li>
+              <li><b>クレジットカード</b>：レストラン、カフェ、コンビニ、百貨店はほぼ使えます。伝統市場の屋台、地下街の小さな店、一部の店は現金だけ。</li>
+              <li><b>ATM</b>：「Global ATM」か Visa／Mastercard のマークを探します。すべての ATM が外国のカードに対応しているわけではないので、出せなければ隣の台か銀行へ。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="SIM eSIM 通信 データ ローミング 無料wifi ポケットwifi sim data roaming pocket 유심 와이파이 인천공항">
+          <summary><span class="ic" aria-hidden="true">📶</span><span class="t">SIM・eSIM・無料 WiFi</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>一番楽なのは出発前に eSIM を買うこと</b>。着いたら QR を読むだけ。韓国の番号はありませんが、Kakao T、Uber、地図、翻訳は今どれも韓国番号なしで使えます。</li>
+              <li><b>韓国の010番号が必要</b>な場合（予約、本人認証）だけ実物 SIM を。韓国は実名制で、本人がパスポートを持ってカウンターで開通する必要があり、代理はできません。</li>
+              <li><b>仁川空港 T1</b> は1階の到着ロビー、F 付近の通信カウンターが24時間、A 付近が 06:00〜22:00。<b>T2</b> は4番・7番出口付近に24時間のカウンターがあります。深夜到着なら24時間の側へ。</li>
+              <li><b>無料 WiFi</b>：空港、カフェ、コンビニ、地下鉄の駅。車内や地下の区間ではよく切れます。</li>
+              <li>地下街に入るときや乗車の前に、ルートをスクリーンショットするかオフラインで保存しておく。</li>
+              <li>ポケット WiFi（レンタル）は3人以上なら便利。ただし機器が1台増え、毎日充電し、帰国前に返却が必要です。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="チップ サービス料 注文 呼び出しベル 水 おかず tip tipping service charge restaurant order banchan 식당 팁">
+          <summary><span class="ic" aria-hidden="true">🍽️</span><span class="t">チップ・注文・レストランのルール</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>チップは不要</b>で、店員も期待しません。ホテルや高級店は会計に10%のサービス料が付くことがあり、メニューに書いてあります。</li>
+              <li><b>水とおかずはセルフが多い</b>。おかわりは無料、メイン（肉・ご飯・麺）のおかわりは別注文です。</li>
+              <li><b>テーブルに呼び出しベル</b>があり、押せば店員が来ます（結構な音です）。ベルがなければ「여기요（ヨギヨ）」と声を。</li>
+              <li><b>注文の仕方</b>：カウンター、入口のセルフ注文機（先払い）、テーブルのタブレットか QR。食べ終わったら伝票をレジへ。</li>
+              <li><b>一人ごはん</b>：焼肉店は2人前からが多め。スープご飯、麺、定食は一人でも入りやすいです。</li>
+              <li>おかずをもっと欲しいときは、皿を指して「더 주세요（ド・ジュセヨ）」で通じます。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="コンビニ カップ麺 チャージ 宅配 荷物 電子レンジ お湯 convenience convenience store cvs cu gs25 7-eleven parcel atm instant noodles 편의점 택배">
+          <summary><span class="ic" aria-hidden="true">🏪</span><span class="t">コンビニでできること</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>T-money の空カードを買う</b> <span class="num">₩2,500〜4,000</span>（カード代は返金なし）。チャージは<b>現金のみ</b>、1回 ₩1,000〜₩90,000。</li>
+              <li><b>ATM</b>：「Global ATM」の表示を探します。同じブランドでも店舗によって外国のカードへの対応が違います。</li>
+              <li><b>無料の給湯器と電子レンジ</b>。カップ麺、おにぎり、バナナ牛乳で節約ごはんになります。</li>
+              <li><b>店舗間の半額宅配</b>（CU、GS25）は韓国の携帯番号と KakaoTalk の受け取りコードが必要で、観光客はほとんど使いません。日本へ送るなら郵便局の EMS で。</li>
+              <li>24時間営業は<b>店舗によります</b>。駅や大学街の店は深夜に閉まることがあります。</li>
+              <li>酒・タバコはパスポートの確認があり、19歳未満は買えません。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="緊急電話 緊急 警察 救急車 消防 紛失 安全 助け emergency police ambulance fire 112 119 1330 1345 120">
+          <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話と相談窓口</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>112 警察</b>（犯罪、紛失、身の安全）：24時間、英語・中国語の通訳があります。</li>
+              <li><b>119 消防・救急</b>：外国語のスタッフか三者通訳。うまく話せないときは 119 の映像通報やメッセージ通報も使えます。</li>
+              <li><b>1330 観光ホットライン</b>（韓国観光公社）：24時間、中国語・英語・日本語など。KakaoTalk で「1330관광안내」を追加して文字で聞くこともできます。</li>
+              <li><b>1345 外国人総合案内センター</b>（法務部）：ビザ・滞在の相談、平日 09:00〜22:00（18時以降は韓国語／英語／中国語）。</li>
+              <li><b>120 ソウル茶山コールセンター</b>：ソウルでの暮らしの質問、外国語対応は平日 09:00〜18:00。</li>
+              <li>タクシーに忘れ物をしたらレシートを取り置き、120 か 1330 に聞く。駅なら駅務室へ直接。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="空港 空港鉄道 仁川 ソウル駅 リムジン 直通 airport incheon arex seoul station limousine transfer 인천공항 공항철도">
+          <summary><span class="ic" aria-hidden="true">✈️</span><span class="t">仁川空港からソウルへ</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>空港鉄道 直通列車</b> <span class="num">₩13,000</span>：T1 から43分、T2 から51分でソウル駅へ直行。全席指定で、ソウル駅の都心空港ターミナルも無料で使えます（一部の航空会社）。</li>
+              <li><b>空港鉄道 一般列車</b>：T1→ソウル駅 <span class="num">₩4,750</span>（約59分）、T2 から ₩5,350。T-money が使え、弘大入口・孔徳で地下鉄に乗り換え。</li>
+              <li><b>注意</b>：気候同行カードは空港から乗ることはできず、ソウルから空港へ向かうときだけ降りられます。</li>
+              <li><b>空港バス</b>（リムジン）：主要ホテルエリアへ直行。席が楽で、荷物が多い人向け。路線と運賃は空港のカウンターか公式サイトで。</li>
+              <li><b>タクシー</b>：都心まで約40〜60分。料金は行き先と時間帯で変わり（夜間 +20〜40%）。深夜は一番楽で、一番高い。</li>
+              <li>深夜着なら空港鉄道の終電を先に確認。逃したらタクシーか深夜の空港バスで。</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="empty" data-qa-empty>
+        <b>「<span data-qa-term></span>」は見つかりませんでした</b>
+        別の言葉で：地下鉄、バス、タクシー、両替、SIM、チップ、コンビニ、緊急電話。<br>
+        または <a href="tel:1330">1330</a>（24時間、中国語・英語・日本語）へ。
+      </div>
+    </div>
+  </section>
+
+</div>
+
 </main>
 
 <footer class="ft">
@@ -1134,10 +1583,11 @@ html{scroll-behavior:smooth}
         <h4>K-Vibe Seoul</h4>
         <p class="only-zh">想看實際畫面？K-Vibe Seoul 用短片記錄首爾——地鐵、街區、小店，走一趟給你看（影片為英文）。</p>
         <p class="only-en">Want to see it first? K-Vibe Seoul films Seoul in short clips — subway, streets, small shops.</p>
+        <p class="only-ja">実際の映像を見たいなら、K-Vibe Seoul のショート動画へ。地下鉄、街、小さなお店を一緒に歩けます（動画は英語）。</p>
         <div class="btn-row">
           <a class="btn ghost" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-            <span class="only-zh">前往頻道</span><span class="only-en">Open channel</span>
+            <span class="only-zh">前往頻道</span><span class="only-en">Open channel</span><span class="only-ja">チャンネルへ</span>
           </a>
         </div>
       </div>
@@ -1146,6 +1596,7 @@ html{scroll-behavior:smooth}
         <h4>결 GYEOL</h4>
         <p class="only-zh">本頁由 결 GYEOL 製作。我們在韓國做網站和 AI 導覽員，也把在首爾看到的東西寫成中文。</p>
         <p class="only-en">Made by 결 GYEOL — a small web studio in Korea. We build websites and AI guides, and write down what we see in Seoul.</p>
+        <p class="only-ja">このページは 결 GYEOL が作りました。韓国でウェブサイトと AI ガイドを作り、ソウルで見たことを日本語でも書いています。</p>
         <div class="btn-row">
           <a class="btn" href="https://studiogyeol.kr/" target="_blank" rel="noopener">studiogyeol.kr</a>
         </div>
@@ -1153,37 +1604,44 @@ html{scroll-behavior:smooth}
     </div>
     <p class="disc only-zh">價格與制度以 2026 年 12 月為準，店家、路線與規定可能變動。出發前請以官方公告與現場標示為準。</p>
     <p class="disc only-en">Prices and rules are as of December 2026 and can change. Check official notices and in-store signs before you travel.</p>
+    <p class="disc only-ja">価格や制度は 2026年12月時点のものです。店舗・路線・規定は変わる可能性があるため、出発前に公式の発表と現地の表示をご確認ください。</p>
     <p class="copy">© 2026 결 GYEOL · studiogyeol.kr/korea/</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var zhBlocks = document.querySelectorAll('[data-lang-block="zh"]');
-  var enBlocks = document.querySelectorAll('[data-lang-block="en"]');
+  var LANGS = ['zh','en','ja'];
+  var blocks = document.querySelectorAll('[data-lang-block]');
   var btns = document.querySelectorAll('[data-set-lang]');
-  var zhTitle = '韓國自由行 3 件事＋實戰 Q&A — 退稅・逛街・地鐵換錢 | K-Vibe Seoul';
-  var enTitle = 'First Trip to Korea: 3 Things + Practical Q&A — Tax Refund, Shopping, Subway, Money | K-Vibe Seoul';
+  var TITLES = {
+    zh: '韓國自由行 3 件事＋實戰 Q&A — 退稅・逛街・地鐵換錢 | K-Vibe Seoul',
+    en: 'First Trip to Korea: 3 Things + Practical Q&A — Tax Refund, Shopping, Subway, Money | K-Vibe Seoul',
+    ja: '初めての韓国旅行、まずは3つ＋実践Q&A — 免税・買い物・地下鉄両替 | K-Vibe Seoul'
+  };
+  var HTML_LANG = { zh: 'zh-Hant', en: 'en', ja: 'ja' };
 
   function setLang(lang, remember){
-    var isEn = lang === 'en';
-    document.body.setAttribute('data-lang', isEn ? 'en' : 'zh');
-    document.documentElement.lang = isEn ? 'en' : 'zh-Hant';
-    zhBlocks.forEach(function(el){ el.hidden = isEn; });
-    enBlocks.forEach(function(el){ el.hidden = !isEn; });
+    if(LANGS.indexOf(lang) < 0) lang = 'zh';
+    window.__koreaPrevLang = document.body.getAttribute('data-lang') || 'zh';
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.lang = HTML_LANG[lang];
+    blocks.forEach(function(el){ el.hidden = el.getAttribute('data-lang-block') !== lang; });
     btns.forEach(function(b){
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === (isEn ? 'en' : 'zh')));
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
     });
-    document.title = isEn ? enTitle : zhTitle;
+    document.title = TITLES[lang];
+    try{ if(window.__stopGuide) window.__stopGuide(); }catch(e){}
     if(remember !== false){
-      try{ localStorage.setItem('korea_lang', isEn ? 'en' : 'zh'); }catch(e){}
+      try{ localStorage.setItem('korea_lang', lang); }catch(e){}
       try{
         var u = new URL(window.location.href);
-        if(isEn){ u.searchParams.set('lang','en'); } else { u.searchParams.delete('lang'); }
+        if(lang === 'zh'){ u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
         history.replaceState(null, '', u.toString());
       }catch(e){}
     }
   }
+  window.__setKoreaLang = setLang;
 
   btns.forEach(function(b){
     b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); });
@@ -1192,12 +1650,76 @@ html{scroll-behavior:smooth}
   var initial = 'zh';
   try{
     var q = new URLSearchParams(window.location.search).get('lang');
-    if(q && q.toLowerCase().indexOf('en') === 0){ initial = 'en'; }
-    else if(!q){ var saved = localStorage.getItem('korea_lang'); if(saved === 'en'){ initial = 'en'; } }
+    if(q){
+      var v = q.toLowerCase();
+      if(v.indexOf('ja') === 0){ initial = 'ja'; }
+      else if(v.indexOf('en') === 0){ initial = 'en'; }
+    }else{
+      var saved = localStorage.getItem('korea_lang');
+      if(LANGS.indexOf(saved) > -1){ initial = saved; }
+    }
   }catch(e){
-    if(/[?&]lang=en/i.test(window.location.search)){ initial = 'en'; }
+    if(/[?&]lang=ja/i.test(window.location.search)){ initial = 'ja'; }
+    else if(/[?&]lang=en/i.test(window.location.search)){ initial = 'en'; }
   }
   setLang(initial, false);
+})();
+
+/* ---------- AI guide voice ---------- */
+(function(){
+  var guides = document.querySelectorAll('[data-guide]');
+  if(!guides.length) return;
+
+  var au = new Audio();
+  au.preload = 'none';
+  var active = null;
+
+  function setState(g, on){
+    if(!g) return;
+    g.classList.toggle('playing', on);
+    var btn = g.querySelector('[data-guide-play]');
+    var lab = g.querySelector('[data-guide-label]');
+    if(btn){
+      btn.setAttribute('aria-pressed', String(on));
+      var txt = btn.getAttribute(on ? 'data-stop' : 'data-start');
+      if(lab && txt) lab.textContent = txt;
+    }
+  }
+
+  function stop(){
+    try{ au.pause(); au.currentTime = 0; }catch(e){}
+    setState(active, false);
+    active = null;
+  }
+  window.__stopGuide = stop;
+
+  function play(g){
+    var src = g.getAttribute('data-audio');
+    if(!src) return;
+    stop();
+    active = g;
+    setState(g, true);
+    try{
+      au.src = src;
+      var p = au.play();
+      if(p && p.catch){ p.catch(function(){ if(active === g) stop(); }); }
+    }catch(e){
+      stop();
+      return;
+    }
+    try{ if(window.gtag) gtag('event', 'guide_play', { lang: g.getAttribute('data-lang-name') || '' }); }catch(e){}
+  }
+
+  au.addEventListener('ended', stop);
+
+  guides.forEach(function(g){
+    var btn = g.querySelector('[data-guide-play]');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      if(g.classList.contains('playing')){ stop(); }
+      else { play(g); }
+    });
+  });
 })();
 
 /* ---------- quick lookup: pure client-side filter (no server) ---------- */
@@ -1349,7 +1871,7 @@ html{scroll-behavior:smooth}
     if(lb){
       /* carry a tag selection across languages; a free-typed query is cleared */
       var lang = lb.getAttribute('data-set-lang');
-      var fromLang = (lang === 'en') ? 'zh' : 'en';
+      var fromLang = window.__koreaPrevLang || 'zh';
       var fromInput = document.querySelector('[data-lang-block="' + fromLang + '"] [data-qa-input]');
       var target = document.querySelector('[data-lang-block="' + lang + '"] [data-qa-input]');
       if(!fromInput || !target) return;

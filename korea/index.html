@@ -1346,9 +1346,27 @@ html{scroll-behavior:smooth}
     }
 
     var lb = el.closest('[data-set-lang]');
-    if(lb && currentQuery){
-      var target = document.querySelector('[data-lang-block="' + lb.getAttribute('data-set-lang') + '"] [data-qa-input]');
-      if(target){ target.value = currentQuery; apply(target); }
+    if(lb){
+      /* carry a tag selection across languages; a free-typed query is cleared */
+      var lang = lb.getAttribute('data-set-lang');
+      var fromLang = (lang === 'en') ? 'zh' : 'en';
+      var fromInput = document.querySelector('[data-lang-block="' + fromLang + '"] [data-qa-input]');
+      var target = document.querySelector('[data-lang-block="' + lang + '"] [data-qa-input]');
+      if(!fromInput || !target) return;
+      var v = norm(fromInput.value);
+      var srcChips = fromInput.closest('[data-lookup]').querySelectorAll('[data-qa-tags] button');
+      var tgtChips = target.closest('[data-lookup]').querySelectorAll('[data-qa-tags] button');
+      var idx = -1;
+      for(var i2 = 0; i2 < srcChips.length; i2++){
+        if(v && norm(srcChips[i2].getAttribute('data-key')) === v){ idx = i2; break; }
+      }
+      if(idx > -1 && tgtChips[idx]){
+        target.value = tgtChips[idx].getAttribute('data-key');
+      }else{
+        target.value = '';
+      }
+      currentQuery = target.value;
+      apply(target);
     }
   });
 })();

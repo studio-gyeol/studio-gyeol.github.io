@@ -29,8 +29,8 @@ gtag('config', 'G-LP3CJVE85C');
 <!-- Google Analytics 4 (GA4) 끝 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>韓國自由行 3 件事 — Olive Young 退稅・首爾逛街・第一天必備 | K-Vibe Seoul</title>
-<meta name="description" content="給台灣、香港朋友的韓國旅行實戰筆記：Olive Young 現場退稅（滿 15,000 韓元、護照正本）、首爾三個逛街區（聖水洞・延南洞弘大・高速巴士客運站地下街）、落地第一天要辦的交通卡與 App。繁體中文，附英文版。">
+<title>韓國自由行 3 件事＋實戰 Q&amp;A — 退稅・逛街・地鐵換錢 | K-Vibe Seoul</title>
+<meta name="description" content="給台灣、香港朋友的韓國旅行實戰筆記：Olive Young 現場退稅、首爾三個逛街區、落地第一天必備，加上可搜尋的地鐵・公車・計程車・換錢・網卡・小費・便利商店・緊急電話 Q&amp;A。繁體中文，附英文版。">
 <meta name="theme-color" content="#FAF5EC">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://studiogyeol.kr/korea/">
@@ -274,6 +274,71 @@ body[data-lang="zh"] .only-en{display:none!important}
 .btn.ghost:hover{background:#fff;border-color:var(--gold)}
 .btn svg{width:13px;height:13px;flex:none}
 
+/* ---------- quick lookup ---------- */
+.searchbox{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:6px 8px 6px 14px;box-shadow:var(--shadow);
+}
+.searchbox .ic{font-size:16px;flex:none;line-height:1}
+.searchbox input{
+  flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;
+  color:var(--ink);padding:10px 0;outline:none;
+}
+.searchbox input::placeholder{color:var(--ink-3);font-weight:300}
+.searchbox input::-webkit-search-cancel-button,.searchbox input::-webkit-search-decoration{display:none}
+.searchbox .clear{
+  display:none;flex:none;border:0;background:#F1E6D2;color:var(--ink-2);
+  width:28px;height:28px;border-radius:50%;font-size:13px;line-height:1;cursor:pointer;
+}
+.searchbox.has-q .clear{display:block}
+.searchbox .clear:hover{background:var(--gold-soft);color:var(--gold-2)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0;padding:0;list-style:none}
+.tags button{
+  appearance:none;font:inherit;font-size:13.5px;letter-spacing:.01em;
+  background:var(--card);color:var(--ink-2);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;cursor:pointer;
+}
+.tags button:hover{border-color:var(--gold);color:var(--ink)}
+.tags button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.searchmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 2px 0;font-size:12.5px;color:var(--ink-3)}
+
+.qa{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin:0 0 10px;overflow:hidden;
+}
+.qa[hidden]{display:none}
+.qa>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;
+  padding:16px 18px;font-family:"Noto Serif TC",serif;font-weight:600;font-size:16px;
+  color:var(--ink);line-height:1.5;
+}
+.qa>summary::-webkit-details-marker{display:none}
+.qa>summary .ic{font-size:18px;flex:none;line-height:1.4}
+.qa>summary .t{flex:1}
+.qa>summary .ch{
+  flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold-soft);
+  color:var(--gold-2);display:grid;place-items:center;font-size:10px;
+}
+.qa[open]>summary{border-bottom:1px dashed var(--line)}
+.qa[open]>summary .ch{transform:rotate(180deg)}
+.qa .bd{padding:14px 18px 18px}
+.qa .bd ul{margin:0;padding-left:1.15em;color:var(--ink-2);font-weight:300;font-size:15px}
+.qa .bd li{margin:0 0 8px}
+.qa .bd li:last-child{margin-bottom:0}
+.qa .bd b{font-weight:500;color:var(--ink)}
+.qa .bd .num{white-space:nowrap;color:var(--gold-2);font-weight:500}
+.empty{
+  display:none;background:var(--warm-bg);border:1px dashed #E7D3AE;border-radius:16px;
+  padding:22px 20px;text-align:center;color:var(--ink-2);font-size:14.5px;font-weight:300;line-height:1.7;
+}
+.empty.show{display:block}
+.empty b{display:block;font-family:"Noto Serif TC",serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px}
+@media (max-width:430px){
+  .qa>summary{font-size:15px;padding:15px}
+  .qa .bd{padding:13px 15px 16px}
+}
+
 /* footer */
 .ft{margin-top:52px;border-top:1px solid var(--line);background:rgba(255,253,248,.6);padding:34px 0 40px}
 .ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -299,6 +364,86 @@ body[data-lang="zh"] .only-en{display:none!important}
 }
 html{scroll-behavior:smooth}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "首爾地鐵怎麼搭？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用交通卡進站、出站都要感應，基本運費 ₩1,550（10 公里內）。出站後 30 分鐘內轉乘最多 4 次，只收一次基本運費；2026 年 3 月 7 日起出站沒感應，下次搭車會加收 ₩1,550。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "首爾公車下車要再刷卡嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "要。下車沒感應就沒有轉乘優惠，下次搭車會補收基本運費 ₩1,500。首爾 394 條公車路線中已有 180 條不收現金（2026 年 4 月）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "韓國計程車起跳價多少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一般計程車 ₩4,800（1.6 公里，白天），23:00–02:00 加價 40%（起跳 ₩6,700）；模範計程車 ₩7,000（3 公里）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "韓國怎麼換錢比較划算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "機場只換交通卡用的少量現金，其餘到明洞、弘大、東大門的換錢所比較匯率；也可用 WOWPASS 無人機台以護照發卡，外幣現鈔存入免換匯手續費。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "韓國上網要買 SIM 還是 eSIM？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "只查地圖、叫車就買 eSIM，出發前裝好、落地即用；需要韓國 010 號碼才買實體 SIM，必須本人帶護照在機場櫃檯開通。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "韓國要給小費嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不用。飯店和高級餐廳可能已加 10% 服務費；水和多數小菜自助、續加不加價，桌邊有呼叫鈴。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "韓國便利商店可以買交通卡嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，T-money 空卡 ₩2,500–4,000，加值只收現金；店內也有微波爐、熱水和部分 Global ATM。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "韓國的緊急電話是幾號？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "警察 112、消防與救護 119，都有外語通譯；旅遊問題打 1330（24 小時中文、英文）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "仁川機場到首爾怎麼走？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "機場鐵路直達車 ₩13,000（T1 43 分直達首爾站），一般車 ₩4,750 可刷 T-money；行李多可搭機場巴士或計程車。"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body data-lang="zh">
 
@@ -333,8 +478,9 @@ html{scroll-behavior:smooth}
         <li><a href="#zh-oliveyoung"><span class="n">01</span>Olive Young &amp; 退稅</a></li>
         <li><a href="#zh-shopping"><span class="n">02</span>首爾逛街地圖</a></li>
         <li><a href="#zh-firstday"><span class="n">03</span>第一天必備</a></li>
+        <li><a href="#zh-lookup"><span class="n">04</span>快速查找 Q&amp;A</a></li>
       </ul>
-      <p class="meta-line">繁體中文 · 2026 年 12 月整理 · 讀完約 5 分鐘</p>
+      <p class="meta-line">繁體中文 · 2026 年 12 月整理 · 讀完約 5 分鐘 · 可搜尋</p>
     </div>
   </section>
 
@@ -479,6 +625,174 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- 04 -->
+  <section class="sec" id="zh-lookup">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>快速查找 &amp; 旅行實戰 Q&amp;A</h2></div>
+      <p class="sec-sub">短影片沒說完的，都在這裡。打一個關鍵字，或點下面的標籤，馬上找到那一題。</p>
+
+      <div class="lookup" data-lookup>
+        <div class="searchbox">
+          <span class="ic" aria-hidden="true">🔎</span>
+          <input type="search" data-qa-input placeholder="輸入關鍵字：地鐵、換錢、計程車…" aria-label="搜尋韓國旅行問題" autocomplete="off">
+          <button type="button" class="clear" data-qa-clear aria-label="清除關鍵字">✕</button>
+        </div>
+        <ul class="tags" data-qa-tags aria-label="熱門關鍵字">
+          <li><button type="button" data-key="地鐵">🚇 地鐵</button></li>
+          <li><button type="button" data-key="公車">🚌 公車</button></li>
+          <li><button type="button" data-key="計程車">🚕 計程車</button></li>
+          <li><button type="button" data-key="換錢">💳 換錢</button></li>
+          <li><button type="button" data-key="網卡">📶 網卡</button></li>
+          <li><button type="button" data-key="小費">🍽️ 小費</button></li>
+          <li><button type="button" data-key="便利商店">🏪 便利商店</button></li>
+          <li><button type="button" data-key="緊急電話">☎️ 緊急電話</button></li>
+          <li><button type="button" data-key="機場">✈️ 機場</button></li>
+        </ul>
+        <p class="searchmeta">
+          <span data-qa-status aria-live="polite" data-none="9 個主題" data-count="{n} / {t} 個主題">9 個主題</span>
+          <span>點標題展開</span>
+        </p>
+      </div>
+
+      <div data-qa-list>
+
+        <details class="qa" open data-keys="地鐵 地铁 捷運 地下鐵 交通卡 轉乘 换乘 轉車 末班車 末班车 出口 票價 subway metro mrt transit card transfer exit last train fare t-money tmoney climate card 지하철 환승 막차 교통카드">
+          <summary><span class="ic" aria-hidden="true">🚇</span><span class="t">地鐵怎麼搭、怎麼轉乘</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>票價</b>：感應交通卡 <span class="num">₩1,550</span>（10 公里內），現金單程票 <span class="num">₩1,650</span>。超過 10 公里，每 5 公里加 <span class="num">₩100</span>。</li>
+              <li><b>進站、出站都要感應。</b>2026 年 3 月 7 日起，出站沒感應，下次搭車會被加收基本運費 <span class="num">₩1,550</span>（成人）。</li>
+              <li><b>轉乘</b>：出站後 30 分鐘內再搭下一段（21:00～次日 07:00 是 60 分鐘），最多 4 次（共 5 段），只收一次基本運費＋距離加價。</li>
+              <li><b>路線顏色</b>：1 號線深藍、2 號線綠、3 號線橘、4 號線淺藍、5 號線紫、6 號線褐、7 號線橄欖綠、8 號線粉紅、9 號線金黃；機場鐵路是藍色。</li>
+              <li><b>出口看號碼</b>：Naver Map 會標「3 號出口」，先記號碼再上樓，比看地圖快很多。</li>
+              <li><b>末班車</b>：市區多在 00:10～00:30，終點站最晚到 01:00 左右，週末與假日更早。出發前用 Naver Map 查「這一站、這個方向」的末班時間。</li>
+              <li><b>小提醒</b>：2 號線分內環／外環，上車前先看月台方向；急行列車（급행）會跳過小站。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="公車 巴士 公交车 巴士站 下車 下车 感應 现金 現金 停車鈴 幹線 支線 bus tap cash stop button 지선 간선 버스 하차">
+          <summary><span class="ic" aria-hidden="true">🚌</span><span class="t">公車：下車一定要再感應一次</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>前門上車感應、後門下車也要感應。</b>沒感應就沒有轉乘優惠，下一次搭車會補收基本運費（首爾市內 <span class="num">₩1,500</span>）。</li>
+              <li><b>轉乘時間同地鐵</b>：30 分鐘內（21:00～07:00 為 60 分鐘），最多 4 次。</li>
+              <li><b>現金可能上不了車。</b>首爾 394 條路線中，180 條已不收現金（2026 年 4 月）。先買好交通卡再上車。</li>
+              <li><b>車身顏色</b>：藍色幹線、綠色支線、紅色廣域、黃色循環。觀光客最常用藍、綠兩色。</li>
+              <li><b>下車前按紅色停車鈴。</b>車上廣播常只有韓文，開著 Naver Map 看定位最安心。</li>
+              <li>尖峰時段（07–09 時、17–19 時）很擠，帶行李盡量避開。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="計程車 出租车 的士 叫車 起跳 基本費 夜間 深夜 模範 黑色 taxi cab kakao t kakao uber k.ride deluxe surcharge fare taxi app 카카오T 택시 우버">
+          <summary><span class="ic" aria-hidden="true">🚕</span><span class="t">計程車：App、起跳價、夜間加成</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>一般計程車</b>起跳 <span class="num">₩4,800</span>（1.6 公里，白天）。夜間加成：22–23 時與 02–04 時 +20%（起跳 ₩5,800），<b>23–02 時 +40%</b>（起跳 ₩6,700）。</li>
+              <li><b>模範計程車</b>（黑色，Deluxe）起跳 <span class="num">₩7,000</span>（3 公里），車大、司機資深，也比較貴。App 裡選「Deluxe」就是這種。</li>
+              <li><b>Kakao T</b>：韓國人最常用，有英文介面，需要 Kakao 帳號。<b>k.ride</b>：Kakao 為外國旅客做的版本，繁中／英文，要綁卡自動付款。<b>Uber</b>：用原本帳號就能叫，來的是韓國計程車。</li>
+              <li>海外卡片在 Kakao T 常綁不起來。這時選 <b>「Pay to the driver」</b>（車上付款），車上可刷卡，也能用 T-money。</li>
+              <li>路邊招手也可以，不用 App。上車前確認車頂燈亮、車號和 App 一致。</li>
+              <li><b>23:00–02:00 最難叫也最貴。</b>行程盡量在地鐵末班前結束，或提早叫車。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="換錢 换钱 兌換 兑换 匯率 換匯 信用卡 刷卡 提款 現金 預付卡 儲值 exchange money changer currency card atm cash prepaid wowpass toss 환전 카드 현금">
+          <summary><span class="ic" aria-hidden="true">💳</span><span class="t">換錢、刷卡、預付卡</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>機場只換交通卡要用的少量</b>（約 ₩3～5 萬），大額留到市區換。</li>
+              <li><b>市區換錢所</b>集中在明洞、弘大、東大門。匯率通常比機場好，但每家不同，換之前先比門口看板。</li>
+              <li><b>WOWPASS</b>：外國人專用預付卡。用護照在無人機台發卡（地鐵站、觀光區，全國約 470 台，2026 年 10 月），外幣現鈔存入免換匯手續費；卡片可當 T-money，但交通餘額要另外用韓元現金加值。提領現金每次手續費 <span class="num">₩1,000</span>、每次上限 ₩10 萬；發卡費約 ₩5,000～6,000（不退）。</li>
+              <li><b>Toss 旅客預付卡</b>：用護照在 Toss App 申請，寄到飯店或指定 CU 領取；用海外卡（Mastercard／JCB／UnionPay）或便利商店現金儲值，同樣有 T-money 功能（餘額分開）。</li>
+              <li><b>信用卡</b>：餐廳、咖啡廳、便利商店、百貨幾乎都能刷。傳統市場攤位、地下街小攤、部分小店只收現金。</li>
+              <li><b>ATM</b>：認「Global ATM」或 Visa／Mastercard 標誌。不是每台都吃外國卡，領不到就換隔壁一台或去銀行。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="網卡 上网 网络 網路 流量 漫遊 漫游 免費wifi sim esim wifi wi-fi data roaming pocket 유심 와이파이 인천공항">
+          <summary><span class="ic" aria-hidden="true">📶</span><span class="t">網卡、eSIM、免費 WiFi</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>最省事：出發前買 eSIM</b>，落地掃 QR 就能用。沒有韓國門號，但 Kakao T、Uber、地圖、翻譯現在都不需要韓國號碼。</li>
+              <li><b>需要韓國 010 號碼</b>（訂位、電話認證）才買實體 SIM。韓國實名制，必須本人帶護照在櫃檯開通，不能代辦。</li>
+              <li><b>仁川機場 T1</b> 一樓入境大廳：F 附近電信櫃檯 24 小時、A 附近 06:00–22:00。<b>T2</b> 在 4 號、7 號出口附近有 24 小時櫃檯。深夜抵達就走 24 小時那一側。</li>
+              <li><b>免費 WiFi</b>：機場、咖啡廳、便利商店、地鐵站。車廂和地下路段常斷線。</li>
+              <li>進地下街或搭車前，先把路線截圖或存成離線。</li>
+              <li>分享器（Pocket WiFi）適合三人以上同行，但要多帶一台機器、每天充電、回國前歸還。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="小費 小费 服務費 餐厅 餐廳 吃饭 吃飯 點餐 呼叫鈴 水 小菜 tip tipping service charge restaurant order banchan 식당 팁">
+          <summary><span class="ic" aria-hidden="true">🍽️</span><span class="t">小費、點餐、餐廳規矩</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>不用給小費</b>，服務生也不會期待。飯店、高級餐廳可能在帳單加 10% 服務費，菜單上會寫。</li>
+              <li><b>水和小菜多為自助</b>，續加不加價；主餐（肉、飯、麵）續加要另外點。</li>
+              <li><b>桌邊有呼叫鈴</b>，按一下服務生就來（聲音不小）。沒有鈴就喊「여기요（Yeogiyo）」。</li>
+              <li><b>點餐方式</b>：櫃台點、門口自助點餐機（先付款）、桌上平板或 QR。吃完把帳單拿去櫃台結帳。</li>
+              <li><b>一人用餐</b>：烤肉店多半 2 人份起跳；湯飯、麵、定食店一個人很好進。</li>
+              <li>想再要小菜，指著盤子說「더 주세요（deo juseyo）」就可以。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="便利商店 便利店 便利超商 泡麵 泡面 加值 充值 宅配 包裹 微波爐 熱水 convenience store cvs cu gs25 7-eleven parcel atm instant noodles 편의점 택배">
+          <summary><span class="ic" aria-hidden="true">🏪</span><span class="t">便利商店可以做的事</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>買 T-money 空卡</b> <span class="num">₩2,500～4,000</span>（卡費不退）。加值<b>只收現金</b>，每次 ₩1,000～₩90,000。</li>
+              <li><b>ATM</b>：找「Global ATM」標誌。同一品牌不同分店的機器不一定都吃外國卡。</li>
+              <li><b>免費熱水機、微波爐</b>；泡麵、飯糰、香蕉牛奶就是省錢的一餐。</li>
+              <li><b>店對店半價宅配</b>（CU、GS25）要韓國手機號碼＋KakaoTalk 收件碼，觀光客很少用到；寄東西回國去郵局寄 EMS。</li>
+              <li>24 小時是<b>分店而定</b>，車站、大學商圈的分店半夜可能關。</li>
+              <li>買酒、菸會看護照，未滿 19 歲不能買。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="緊急 紧急 報警 报警 警察 救護車 救护车 遺失 丢失 安全 求助 emergency police ambulance fire 112 119 1330 1345 120">
+          <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">緊急電話與求助專線</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>112 警察</b>（犯罪、遺失、人身安全）：24 小時英語、中文口譯。</li>
+              <li><b>119 消防、救護</b>：有外語人員或三方通譯；講不清楚也可以改用 119 視訊或簡訊報案。</li>
+              <li><b>1330 旅遊熱線</b>（韓國觀光公社）：24 小時，中文、英文、日文等；也能在 KakaoTalk 加「1330관광안내」用文字問。</li>
+              <li><b>1345 外國人綜合安內中心</b>（法務部）：簽證、滯留問題，平日 09:00–22:00（18:00 後韓／英／中）。</li>
+              <li><b>120 首爾茶山呼叫中心</b>：首爾生活問題，外語服務平日 09:00–18:00。</li>
+              <li>東西掉在計程車上，收據留好，打 120 或 1330 問怎麼找；掉在地鐵站，直接找站務室。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="機場 机场 機場快線 機場鐵路 空港鐵道 仁川 首爾站 機場巴士 直達車 airport incheon arex seoul station limousine transfer 인천공항 공항철도">
+          <summary><span class="ic" aria-hidden="true">✈️</span><span class="t">仁川機場到首爾</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>機場鐵路直達車</b> <span class="num">₩13,000</span>：T1 43 分、T2 51 分直達首爾站，全車指定席，可免費使用首爾站都心機場客運站（部分航空公司）。</li>
+              <li><b>機場鐵路一般車</b>：T1→首爾站 <span class="num">₩4,750</span>（約 59 分）、T2 ₩5,350；可刷 T-money，在弘大入口、孔德轉地鐵。</li>
+              <li><b>注意</b>：氣候同行卡不能從機場上車，只能從首爾搭到機場下車。</li>
+              <li><b>機場巴士</b>（리무진）：直達各大飯店區，座位舒服、適合行李多的人；路線與票價看機場櫃檯或官網。</li>
+              <li><b>計程車</b>：到市區約 40–60 分，費用依目的地與時段（夜間 +20～40%）。深夜最省事，也最貴。</li>
+              <li>深夜抵達先查機場鐵路末班時間；錯過就搭計程車或夜間機場巴士。</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="empty" data-qa-empty>
+        <b>找不到「<span data-qa-term></span>」</b>
+        換個說法試試：地鐵、公車、計程車、換錢、網卡、小費、便利商店、緊急電話。<br>
+        也可以打 <a href="tel:1330">1330</a>（24 小時中文・英文）。
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <!-- ================= English ================= -->
@@ -493,8 +807,9 @@ html{scroll-behavior:smooth}
         <li><a href="#en-oliveyoung"><span class="n">01</span>Olive Young &amp; tax refund</a></li>
         <li><a href="#en-shopping"><span class="n">02</span>Where to shop</a></li>
         <li><a href="#en-firstday"><span class="n">03</span>Day-one essentials</a></li>
+        <li><a href="#en-lookup"><span class="n">04</span>Quick answers</a></li>
       </ul>
-      <p class="meta-line">English · Updated December 2026 · 5 min read</p>
+      <p class="meta-line">English · Updated December 2026 · 5 min read · Searchable</p>
     </div>
   </section>
 
@@ -639,6 +954,174 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <!-- 04 -->
+  <section class="sec" id="en-lookup">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>Quick answers &amp; practical Q&amp;A</h2></div>
+      <p class="sec-sub">The parts a short video can’t cover. Type a keyword, or tap a tag, and go straight to the answer.</p>
+
+      <div class="lookup" data-lookup>
+        <div class="searchbox">
+          <span class="ic" aria-hidden="true">🔎</span>
+          <input type="search" data-qa-input placeholder="Search: subway, money, taxi…" aria-label="Search Korea travel questions" autocomplete="off">
+          <button type="button" class="clear" data-qa-clear aria-label="Clear search">✕</button>
+        </div>
+        <ul class="tags" data-qa-tags aria-label="Popular keywords">
+          <li><button type="button" data-key="Subway">🚇 Subway</button></li>
+          <li><button type="button" data-key="Bus">🚌 Bus</button></li>
+          <li><button type="button" data-key="Taxi">🚕 Taxi</button></li>
+          <li><button type="button" data-key="Money">💳 Money</button></li>
+          <li><button type="button" data-key="SIM">📶 SIM</button></li>
+          <li><button type="button" data-key="Tipping">🍽️ Tipping</button></li>
+          <li><button type="button" data-key="Convenience store">🏪 Convenience store</button></li>
+          <li><button type="button" data-key="Emergency">☎️ Emergency</button></li>
+          <li><button type="button" data-key="Airport">✈️ Airport</button></li>
+        </ul>
+        <p class="searchmeta">
+          <span data-qa-status aria-live="polite" data-none="9 topics" data-count="{n} / {t} topics">9 topics</span>
+          <span>Tap a title to open</span>
+        </p>
+      </div>
+
+      <div data-qa-list>
+
+        <details class="qa" open data-keys="subway metro mrt transit card transfer exit last train fare t-money climate card 지하철 환승 막차">
+          <summary><span class="ic" aria-hidden="true">🚇</span><span class="t">Riding the subway and transferring</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Fare</b>: <span class="num">₩1,550</span> with a transit card (first 10 km), <span class="num">₩1,650</span> for a single-ride cash ticket. Beyond 10 km, ₩100 per 5 km.</li>
+              <li><b>Tap in and tap out.</b> Since 7 March 2026, a missing tap-out adds the base fare (<span class="num">₩1,550</span> adult) the next time you board.</li>
+              <li><b>Transfers</b>: within 30 minutes of exiting (60 minutes between 21:00 and 07:00), up to 4 transfers (5 rides) on one base fare plus distance.</li>
+              <li><b>Line colours</b>: 1 navy, 2 green, 3 orange, 4 light blue, 5 purple, 6 brown, 7 olive, 8 pink, 9 gold; the Airport Railroad is blue.</li>
+              <li><b>Use the exit number.</b> Naver Map says “Exit 3” — note it before you go upstairs; it beats reading the map at street level.</li>
+              <li><b>Last trains</b>: central Seoul around 00:10–00:30, up to about 01:00 at the end of the line, earlier at weekends and on holidays. Check your station and direction in Naver Map.</li>
+              <li><b>Small things</b>: Line 2 runs inner and outer loops — check the platform direction. Express (급행) trains skip smaller stations.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="bus tap cash stop button trunk branch 지선 간선 버스 하차">
+          <summary><span class="ic" aria-hidden="true">🚌</span><span class="t">Buses: tap off every time</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Board at the front and tap; tap again at the rear door when you get off.</b> Miss the tap-off and the transfer breaks — the next ride charges the base fare again (<span class="num">₩1,500</span> in Seoul).</li>
+              <li><b>Same transfer window as the subway</b>: 30 minutes (60 minutes 21:00–07:00), up to 4 transfers.</li>
+              <li><b>Cash may not get you on.</b> 180 of Seoul’s 394 routes no longer accept cash (April 2026). Buy a transit card first.</li>
+              <li><b>Colours</b>: blue trunk, green branch, red wide-area, yellow circular. Visitors mostly use blue and green.</li>
+              <li><b>Press the red stop button</b> before your stop. Announcements are often Korean only — keep Naver Map open and watch your dot.</li>
+              <li>Rush hours (07–09, 17–19) are crowded; avoid them with luggage.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="taxi cab kakao t uber k.ride deluxe surcharge fare night taxi app 카카오T 택시 우버">
+          <summary><span class="ic" aria-hidden="true">🚕</span><span class="t">Taxis: apps, meters, night surcharge</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Standard taxi</b> starts at <span class="num">₩4,800</span> for 1.6 km by day. Night surcharge: +20% from 22:00–23:00 and 02:00–04:00 (₩5,800 start), <b>+40% from 23:00–02:00</b> (₩6,700 start).</li>
+              <li><b>Deluxe taxi</b> (black, “Mobum”) starts at <span class="num">₩7,000</span> for 3 km: bigger car, senior driver, higher fare. Pick “Deluxe” in an app.</li>
+              <li><b>Kakao T</b> is what locals use (English UI, needs a Kakao account). <b>k.ride</b> is Kakao’s visitor app (traditional Chinese and English, card auto-payment). <b>Uber</b> works with your existing account and calls licensed Korean taxis.</li>
+              <li>Foreign cards often fail to register in Kakao T. Choose <b>“Pay to the driver”</b> and pay by card or T-money in the car.</li>
+              <li>Hailing on the street is fine, no app needed. Check the roof light and match the plate to the app.</li>
+              <li><b>23:00–02:00 is the hardest and priciest.</b> Finish before the last train, or book earlier.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="money exchange currency card atm cash prepaid wowpass toss 환전 카드 현금">
+          <summary><span class="ic" aria-hidden="true">💳</span><span class="t">Money: exchange, cards, prepaid</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>At the airport, change only a little</b> (₩30,000–50,000) for the transit card. Change the rest in the city.</li>
+              <li><b>Money changers</b> cluster in Myeongdong, Hongdae and Dongdaemun. Rates are usually better than the airport, but they differ — compare the boards before you hand over cash.</li>
+              <li><b>WOWPASS</b>: a prepaid card for visitors. Issue it with your passport at a self-service kiosk (subway stations, tourist areas; about 470 nationwide as of October 2026). Foreign cash loads at no exchange fee. It works as T-money, but the transit balance is topped up separately in cash. Cash withdrawal costs ₩1,000 each, up to ₩100,000; issuing costs about ₩5,000–6,000 and is not refundable.</li>
+              <li><b>Toss visitor prepaid card</b>: apply in the Toss app with your passport, delivered to your hotel or picked up at selected CU stores. Top up with a foreign Mastercard/JCB/UnionPay or cash at a convenience store. It also has T-money, on a separate balance.</li>
+              <li><b>Credit cards</b> work almost everywhere — restaurants, cafés, convenience stores, department stores. Traditional market stalls, underground arcade stalls and some small shops are cash only.</li>
+              <li><b>ATMs</b>: look for “Global ATM” or the Visa/Mastercard logos. Not every machine takes foreign cards — try the next one or a bank branch.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="sim esim wifi wi-fi data roaming pocket 유심 와이파이 인천공항">
+          <summary><span class="ic" aria-hidden="true">📶</span><span class="t">SIM, eSIM and free WiFi</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>Easiest: buy an eSIM before you fly</b> and scan the QR on landing. No Korean number — but Kakao T, Uber, maps and translation no longer need one.</li>
+              <li><b>Need a Korean 010 number</b> (reservations, phone verification)? Buy a physical SIM. Korean law requires in-person activation with your own passport; nobody can do it for you.</li>
+              <li><b>Incheon T1</b>, arrivals hall (1F): telecom counters near gate F are open 24 hours, near gate A 06:00–22:00. <b>T2</b>: 24-hour counters near exits 4 and 7. Arriving late, go to the 24-hour side.</li>
+              <li><b>Free WiFi</b>: airport, cafés, convenience stores, subway stations. It drops in tunnels and underground arcades.</li>
+              <li>Save your route before you go underground.</li>
+              <li>Pocket WiFi suits groups of three or more, but it is another device to carry, charge and return.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="tipping tip service charge restaurant order banchan 식당 팁">
+          <summary><span class="ic" aria-hidden="true">🍽️</span><span class="t">Tipping, ordering and restaurant rules</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>No tipping</b>, and staff do not expect it. Hotels and upscale restaurants may add a 10% service charge — it is printed on the menu.</li>
+              <li><b>Water and side dishes are usually self-service</b> and refills are free. Extra main dishes (meat, rice, noodles) are ordered and charged.</li>
+              <li><b>Press the call bell</b> on the table when you need someone (it is loud). No bell? Say “Yeogiyo” (여기요).</li>
+              <li><b>Ordering</b>: at the counter, at a kiosk by the door (pay first), or on a tablet/QR at the table. Pay at the counter on your way out.</li>
+              <li><b>Eating alone</b>: BBQ places usually start at two portions; soup, noodle and set-meal restaurants are easy solo.</li>
+              <li>For more side dishes, point at the plate and say “deo juseyo” (더 주세요).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="convenience store cvs cu gs25 7-eleven parcel atm instant noodles 편의점 택배">
+          <summary><span class="ic" aria-hidden="true">🏪</span><span class="t">What a convenience store can do for you</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>T-money blank card</b> <span class="num">₩2,500–4,000</span> (card fee not refundable). Top-ups are <b>cash only</b>, ₩1,000–₩90,000 at a time.</li>
+              <li><b>ATM</b>: look for the “Global ATM” sign. Machines differ even within the same chain.</li>
+              <li><b>Free hot water and microwaves</b>; instant noodles, rice balls and banana milk make a cheap meal.</li>
+              <li><b>Store-to-store half-price parcels</b> (CU, GS25) need a Korean mobile number and a KakaoTalk pickup code — rarely useful for visitors. Send things home by EMS at a post office.</li>
+              <li>24 hours depends on the <b>branch</b>; station and campus-area stores may close overnight.</li>
+              <li>Alcohol and cigarettes require a passport check; under 19 cannot buy.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="emergency police ambulance fire 112 119 1330 1345 120 lost">
+          <summary><span class="ic" aria-hidden="true">☎️</span><span class="t">Emergency and helpline numbers</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>112 Police</b> (crime, lost property, safety): 24-hour English and Chinese interpretation.</li>
+              <li><b>119 Fire and ambulance</b>: foreign-language staff or a three-way interpreter; you can also report by 119 video call or text.</li>
+              <li><b>1330 Korea Travel Helpline</b>: 24 hours in Chinese, English, Japanese and more. You can also chat on KakaoTalk (“1330관광안내”).</li>
+              <li><b>1345 Foreigner Information Center</b> (Ministry of Justice): visas and stay matters, weekdays 09:00–22:00 (Korean/English/Chinese after 18:00).</li>
+              <li><b>120 Seoul Dasan Call Center</b>: everyday questions in Seoul, foreign-language service weekdays 09:00–18:00.</li>
+              <li>Left something in a taxi? Keep the receipt and ask 120 or 1330 for help. Left it in a station? Go to the station office.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa" data-keys="airport incheon arex seoul station limousine transfer 인천공항 공항철도">
+          <summary><span class="ic" aria-hidden="true">✈️</span><span class="t">Incheon Airport to Seoul</span><span class="ch" aria-hidden="true">▾</span></summary>
+          <div class="bd">
+            <ul>
+              <li><b>AREX express</b> <span class="num">₩13,000</span>: non-stop to Seoul Station in 43 min from T1 (51 min from T2), assigned seats, free use of the Seoul Station city air terminal for participating airlines.</li>
+              <li><b>AREX all-stop</b>: <span class="num">₩4,750</span> from T1 to Seoul Station (about 59 min), ₩5,350 from T2. T-money works; change to the subway at Hongik Univ. or Gongdeok.</li>
+              <li><b>Note</b>: the Climate Card cannot be used to board at the airport — only from Seoul towards the airport.</li>
+              <li><b>Airport limousine buses</b> run to major hotel areas; comfortable with luggage. Routes and fares at the airport counter or website.</li>
+              <li><b>Taxi</b>: 40–60 minutes to central Seoul; the fare depends on destination and time (+20–40% at night). Easiest, and priciest, late at night.</li>
+              <li>Arriving late? Check the AREX last train first; after that, take a taxi or a late airport bus.</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="empty" data-qa-empty>
+        <b>Nothing found for “<span data-qa-term></span>”</b>
+        Try another word: subway, bus, taxi, money, SIM, tipping, convenience store, emergency.<br>
+        Or call <a href="tel:1330">1330</a> (24 hours, Chinese and English).
+      </div>
+    </div>
+  </section>
+
 </div>
 
 </main>
@@ -679,8 +1162,8 @@ html{scroll-behavior:smooth}
   var zhBlocks = document.querySelectorAll('[data-lang-block="zh"]');
   var enBlocks = document.querySelectorAll('[data-lang-block="en"]');
   var btns = document.querySelectorAll('[data-set-lang]');
-  var zhTitle = '韓國自由行 3 件事 — Olive Young 退稅・首爾逛街・第一天必備 | K-Vibe Seoul';
-  var enTitle = 'First Trip to Korea: Olive Young Tax Refund, Where to Shop, Day-One Essentials | K-Vibe Seoul';
+  var zhTitle = '韓國自由行 3 件事＋實戰 Q&A — 退稅・逛街・地鐵換錢 | K-Vibe Seoul';
+  var enTitle = 'First Trip to Korea: 3 Things + Practical Q&A — Tax Refund, Shopping, Subway, Money | K-Vibe Seoul';
 
   function setLang(lang, remember){
     var isEn = lang === 'en';
@@ -715,6 +1198,143 @@ html{scroll-behavior:smooth}
     if(/[?&]lang=en/i.test(window.location.search)){ initial = 'en'; }
   }
   setLang(initial, false);
+})();
+
+/* ---------- quick lookup: pure client-side filter (no server) ---------- */
+(function(){
+  var inputs = document.querySelectorAll('[data-qa-input]');
+  if(!inputs.length) return;
+
+  var currentQuery = '';
+  var trackTimer = null;
+  var tracked = {};
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function track(term, shown, method){
+    try{
+      if(!window.gtag || !term) return;
+      var key = norm(term) + '|' + shown + '|' + (method || 'type');
+      if(tracked[key]) return;
+      tracked[key] = 1;
+      gtag('event', 'guide_search', { search_term: term.slice(0, 60), results: shown, method: method || 'type' });
+    }catch(e){}
+  }
+
+  function apply(input, method){
+    var block = input.closest('[data-lang-block]');
+    if(!block) return 0;
+
+    var q = norm(input.value);
+    currentQuery = input.value;
+    var tokens = q ? q.split(' ') : [];
+    var cards = block.querySelectorAll('.qa');
+    var shown = 0;
+
+    for(var i = 0; i < cards.length; i++){
+      var card = cards[i];
+      var hay = norm((card.getAttribute('data-keys') || '') + ' ' + card.textContent);
+      var hit = tokens.length === 0;
+      for(var j = 0; j < tokens.length; j++){
+        if(hay.indexOf(tokens[j]) > -1){ hit = true; }
+      }
+      if(hit){
+        shown++;
+        card.hidden = false;
+        card.open = !!q;
+      }else{
+        card.hidden = true;
+        card.open = false;
+      }
+    }
+
+    if(cards.length && !q){ cards[0].open = true; }
+
+    var box = input.closest('.searchbox');
+    if(box) box.classList.toggle('has-q', !!q);
+
+    var status_ = block.querySelector('[data-qa-status]');
+    if(status_){
+      var none = status_.getAttribute('data-none') || '';
+      var count = status_.getAttribute('data-count') || '{n} / {t}';
+      status_.textContent = q
+        ? count.replace('{n}', shown).replace('{t}', cards.length)
+        : none;
+    }
+
+    var empty = block.querySelector('[data-qa-empty]');
+    if(empty){
+      empty.classList.toggle('show', !!q && shown === 0);
+      var terms = block.querySelectorAll('[data-qa-term]');
+      for(var k = 0; k < terms.length; k++){ terms[k].textContent = input.value.trim(); }
+    }
+
+    var chips = block.querySelectorAll('[data-qa-tags] button');
+    for(var m = 0; m < chips.length; m++){
+      chips[m].setAttribute('aria-pressed', (q && norm(chips[m].getAttribute('data-key')) === q) ? 'true' : 'false');
+    }
+
+    return shown;
+  }
+
+  function clearInput(input){
+    input.value = '';
+    apply(input);
+    try{ input.focus(); }catch(e){}
+  }
+
+  for(var i = 0; i < inputs.length; i++){
+    (function(input){
+      input.addEventListener('input', function(){
+        apply(input);
+        clearTimeout(trackTimer);
+        var v = input.value.trim();
+        if(v.length >= 2){
+          trackTimer = setTimeout(function(){ track(v, apply(input), 'type'); }, 1200);
+        }
+      });
+      input.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){ clearInput(input); }
+        if(e.key === 'Enter'){ e.preventDefault(); track(input.value.trim(), apply(input), 'type'); }
+      });
+      input.addEventListener('search', function(){ apply(input); });
+    })(inputs[i]);
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    if(!el || !el.closest) return;
+
+    var clearBtn = el.closest('[data-qa-clear]');
+    if(clearBtn){
+      var inp0 = clearBtn.closest('[data-lookup]').querySelector('[data-qa-input]');
+      if(inp0) clearInput(inp0);
+      return;
+    }
+
+    var chip = el.closest('[data-qa-tags] button');
+    if(chip){
+      var lookup = chip.closest('[data-lookup]');
+      var inp = lookup && lookup.querySelector('[data-qa-input]');
+      if(!inp) return;
+      var key = chip.getAttribute('data-key') || '';
+      if(norm(inp.value) === norm(key)){
+        clearInput(inp);
+      }else{
+        inp.value = key;
+        track(key, apply(inp), 'chip');
+      }
+      return;
+    }
+
+    var lb = el.closest('[data-set-lang]');
+    if(lb && currentQuery){
+      var target = document.querySelector('[data-lang-block="' + lb.getAttribute('data-set-lang') + '"] [data-qa-input]');
+      if(target){ target.value = currentQuery; apply(target); }
+    }
+  });
 })();
 </script>
 

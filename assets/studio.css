@@ -144,7 +144,7 @@ header .hcta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 }
 .hero .eyebrow{color:var(--gold-2)}
 .hero h1{
-  font-size:clamp(2.35rem,4.65vw,4.35rem);line-height:1.19;margin:26px 0 0;
+  font-size:clamp(2.35rem,4.15vw,3.9rem);line-height:1.19;margin:26px 0 0;
   letter-spacing:-.045em;
 }
 .hero h1 .l2{display:block;color:var(--gold-2)}

@@ -19,6 +19,7 @@ gtag('config', 'G-LP3CJVE85C');
       var a = el.closest('a[href]');
       if(a){
         var href = (a.getAttribute('href') || '').toLowerCase();
+        if(a.hasAttribute('data-aff')){ gtag('event', 'affiliate_click', {partner: a.getAttribute('data-aff'), item: a.getAttribute('data-aff-item') || '', link_url: a.getAttribute('href')}); return; }
         if(href.indexOf('youtube') > -1){ gtag('event', 'youtube_click', {link_url: href}); return; }
         if(a.hasAttribute('data-app')){ gtag('event', 'app_click', {app: a.getAttribute('data-app')}); return; }
       }
@@ -408,6 +409,18 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{background:#fff;border-color:var(--gold)}
 .btn svg{width:13px;height:13px;flex:none}
+
+/* ---------- affiliate (Klook) ---------- */
+.aff-list{margin:16px 0 0;padding:0;list-style:none}
+.aff-list li{padding:13px 0;border-top:1px dashed var(--line)}
+.aff-list li:first-child{border-top:0;padding-top:0}
+.aff-list a{display:block;text-decoration:none}
+.aff-list a:hover{text-decoration:none}
+.aff-list .t{display:block;color:var(--gold-2);font-weight:500;font-size:16.5px;line-height:1.45}
+.aff-list .t::after{content:" \2197";font-size:12px;color:var(--gold);vertical-align:2px}
+.aff-list a:hover .t{color:var(--gold)}
+.aff-list .d{display:block;margin-top:3px;color:var(--ink-2);font-weight:300;font-size:15px;line-height:1.6}
+.card p.aff-note{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink-2);font-weight:300;font-size:13px;line-height:1.65}
 
 /* ---------- quick lookup ---------- */
 .searchbox{
@@ -889,6 +902,16 @@ html{scroll-behavior:smooth}
           <li><span class="box" aria-hidden="true"></span><span><b>裝好 Naver Map・Papago</b>，順手把飯店位置存起來</span></li>
           <li><span class="box" aria-hidden="true"></span><span><b>護照放好拿的地方</b>——買東西退稅要用</span></li>
         </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🎟️</span>出發前先訂好，落地少排隊</h3>
+        <p>這三樣是外國旅客最常先買的。先訂好，到機場就不用排隊買票。</p>
+        <ul class="aff-list">
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F" data-aff="klook" data-aff-item="arex" target="_blank" rel="sponsored noopener"><span class="t">AREX 仁川機場快線車票</span><span class="d">機場到首爾站 43 分鐘直達。★4.8・81.9K 則評價・2M+ 人預訂</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher%2F" data-aff="klook" data-aff-item="esim" target="_blank" rel="sponsored noopener"><span class="t">韓國 5G eSIM 卡（SKT）</span><span class="d">出發前在 App 一鍵開通，不用換卡；啟用前可取消。★4.6・34K 則評價・1M+ 人用過</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F3819-discover-seoul-pass-seoul%2F" data-aff="klook" data-aff-item="pass" target="_blank" rel="sponsored noopener"><span class="t">首爾轉轉卡（Discover Seoul Pass）</span><span class="d">70 多個景點免費入場，也有含氣候卡（交通卡）的方案。★4.7・10.3K 則評價（韓國護照不適用）</span></a></li>
+        </ul>
+        <p class="aff-note">本卡片內的連結為 Klook 聯盟連結；透過連結預訂，我們可能會收到一小筆手續費。</p>
       </div>
     </div>
   </section>
@@ -1594,6 +1617,16 @@ html{scroll-behavior:smooth}
           <li><span class="box" aria-hidden="true"></span><span><b>Keep your passport somewhere easy</b> — you need it for tax refunds</span></li>
         </ul>
       </div>
+      <div class="card">
+        <h3><span class="ic">🎟️</span>Book these before you land</h3>
+        <p>These are the three things travelers buy most before arrival. Booking ahead saves you the airport queue.</p>
+        <ul class="aff-list">
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F" data-aff="klook" data-aff-item="arex" target="_blank" rel="sponsored noopener"><span class="t">AREX Incheon Airport Express train</span><span class="d">43 min non-stop to Seoul Station. ★4.8 · 81.9K reviews · 2M+ booked</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher%2F" data-aff="klook" data-aff-item="esim" target="_blank" rel="sponsored noopener"><span class="t">Korea 5G eSIM (SKT)</span><span class="d">Activate it in the Klook app before you fly — no SIM swap, cancellable before activation. ★4.6 · 34K reviews · 1M+ booked</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F3819-discover-seoul-pass-seoul%2F" data-aff="klook" data-aff-item="pass" target="_blank" rel="sponsored noopener"><span class="t">Discover Seoul Pass</span><span class="d">Free entry to 70+ attractions, with options that include a Climate Card for transit. ★4.7 · 10.3K reviews</span></a></li>
+        </ul>
+        <p class="aff-note">Links in this card are Klook affiliate links. If you book through them, we may earn a small commission.</p>
+      </div>
     </div>
   </section>
 
@@ -2297,6 +2330,16 @@ html{scroll-behavior:smooth}
           <li><span class="box" aria-hidden="true"></span><span><b>Naver Map・Papago を入れる</b>。ホテルの場所も保存しておく</span></li>
           <li><span class="box" aria-hidden="true"></span><span><b>パスポートは取り出しやすい場所に</b>——免税で必要です</span></li>
         </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🎟️</span>着く前に予約しておく3つ</h3>
+        <p>外国人旅行者がいちばん先に買う3つです。先に予約しておくと、空港の列に並ばずに済みます。</p>
+        <ul class="aff-list">
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F" data-aff="klook" data-aff-item="arex" target="_blank" rel="sponsored noopener"><span class="t">仁川国際空港鉄道 AREX 直通列車</span><span class="d">空港からソウル駅まで43分。★4.8・クチコミ81.9K件・2M+件の予約</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher%2F" data-aff="klook" data-aff-item="esim" target="_blank" rel="sponsored noopener"><span class="t">韓国 5G eSIM（SKT）</span><span class="d">出発前にアプリで有効化。SIMの入れ替え不要、利用前ならキャンセル可。★4.6・クチコミ34K件</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F3819-discover-seoul-pass-seoul%2F" data-aff="klook" data-aff-item="pass" target="_blank" rel="sponsored noopener"><span class="t">ディスカバーソウルパス</span><span class="d">70以上の観光施設に入場無料。気候カード（交通系）付きのプランも。★4.7・クチコミ10.3K件</span></a></li>
+        </ul>
+        <p class="aff-note">このカード内のリンクは Klook のアフィリエイトリンクです。リンクから予約すると、運営者が少額の手数料を受け取ることがあります。</p>
       </div>
     </div>
   </section>
@@ -3003,6 +3046,16 @@ html{scroll-behavior:smooth}
           <li><span class="box" aria-hidden="true"></span><span><b>여권은 꺼내기 쉬운 곳에</b> — 쇼핑할 때 면세에 필요합니다</span></li>
         </ul>
       </div>
+      <div class="card">
+        <h3><span class="ic">🎟️</span>도착 전에 미리 예약해 두면 좋은 것</h3>
+        <p>외국인 여행자가 가장 먼저 사는 세 가지입니다. 미리 예약하면 공항에서 줄을 서지 않아도 됩니다. (한국어 사이트에서 열리지 않는 상품이라 영어 페이지로 연결됩니다.)</p>
+        <ul class="aff-list">
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F" data-aff="klook" data-aff-item="arex" target="_blank" rel="sponsored noopener"><span class="t">AREX 인천공항 직통열차</span><span class="d">공항에서 서울역까지 43분 직통. ★4.8・리뷰 81.9K・2M+ 예약</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher%2F" data-aff="klook" data-aff-item="esim" target="_blank" rel="sponsored noopener"><span class="t">한국 5G eSIM (SKT)</span><span class="d">출발 전 앱에서 바로 개통, 유심 교체 없음. 개통 전에는 취소할 수 있습니다. ★4.6・리뷰 34K</span></a></li>
+          <li><a href="https://affiliate.klook.com/redirect?aid=146221&aff_adid=1613809&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F3819-discover-seoul-pass-seoul%2F" data-aff="klook" data-aff-item="pass" target="_blank" rel="sponsored noopener"><span class="t">디스커버 서울 패스</span><span class="d">70곳 넘는 명소 무료 입장. 기후동행카드가 포함된 상품도 있습니다. ★4.7・리뷰 10.3K</span></a></li>
+        </ul>
+        <p class="aff-note">이 카드의 링크는 클룩(Klook) 제휴 링크입니다. 링크를 통해 예약하시면 저희가 일정액의 수수료를 받을 수 있습니다.</p>
+      </div>
     </div>
   </section>
 
@@ -3549,9 +3602,13 @@ html{scroll-behavior:smooth}
       </div>
     </div>
     <p class="disc only-zh">價格與制度以 2026 年 12 月為準，店家、路線與規定可能變動。出發前請以官方公告與現場標示為準。</p>
+    <p class="disc only-zh">部分連結為 Klook 聯盟連結（affiliate）：透過這些連結預訂，我們可能會收到一小筆手續費。</p>
     <p class="disc only-en">Prices and rules are as of December 2026 and can change. Check official notices and in-store signs before you travel.</p>
+    <p class="disc only-en">Some links on this page are Klook affiliate links. If you book through them, we may receive a small commission.</p>
     <p class="disc only-ja">価格や制度は 2026年12月時点のものです。店舗・路線・規定は変わる可能性があるため、出発前に公式の発表と現地の表示をご確認ください。</p>
+    <p class="disc only-ja">一部のリンクは Klook のアフィリエイトリンクです。リンクから予約すると、運営者が少額の手数料を受け取ることがあります。</p>
     <p class="disc only-ko">가격과 제도는 2026년 12월 기준이고, 매장·노선·규정은 달라질 수 있습니다. 출발 전에 공식 안내와 현장 표시를 확인하세요.</p>
+    <p class="disc only-ko">이 페이지의 일부 링크는 클룩(Klook) 제휴 링크이며, 이 링크를 통해 예약하시면 저희가 일정액의 수수료를 받을 수 있습니다.</p>
     <p class="copy">© 2026 결 GYEOL · studiogyeol.kr/korea/</p>
   </div>
 </footer>

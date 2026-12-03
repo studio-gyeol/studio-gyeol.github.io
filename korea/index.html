@@ -172,7 +172,7 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
 /* 큰 초상 카드 — 모바일에서도 최소 250px 높이 */
 .guide .gstage{
   position:relative;display:block;width:100%;max-width:100%;overflow:hidden;
-  aspect-ratio:1/1;min-height:280px;max-height:none;
+  aspect-ratio:1/1;min-height:280px;max-height:290px;
   border-radius:16px;background:var(--paper-2);
   box-shadow:inset 0 0 0 1px rgba(176,138,79,.16);
   isolation:isolate;
@@ -296,8 +296,9 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
   .guide .tag{font-size:11px}
 }
 @media (max-width:430px){
+  .hero{padding:26px 0 12px}
   .guide{gap:11px;padding:11px;border-radius:20px}
-  .guide .gstage{min-height:270px;border-radius:14px}
+  .guide .gstage{min-height:270px;max-height:288px;border-radius:14px}
   .guide .say{font-size:13.2px;padding:11px 12px}
   .gplay{padding:12px 13px}
   .gplay .gtxt b{font-size:15px}

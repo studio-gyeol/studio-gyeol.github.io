@@ -160,59 +160,126 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
 .chips .n{font-family:"Cormorant Garamond",serif;font-size:14.5px;color:var(--gold);letter-spacing:.06em}
 .meta-line{margin:18px 0 0;font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
 
-/* ---------- AI guide ---------- */
+/* ---------- AI guide · 히어로 비서 카드 (2026-12-04 개편) ---------- */
+.hero .guide{margin:18px 0 0}
 .guide{
-  display:flex;gap:13px;align-items:flex-start;max-width:38em;
-  margin:22px 0 0;padding:13px 15px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:13px;
+  width:100%;max-width:100%;margin:22px 0 0;padding:12px;
   background:linear-gradient(180deg,#FFFDF8 0%,#FBF3E4 100%);
-  border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 10px 26px rgba(94,72,38,.07);
+  border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 16px 34px rgba(94,72,38,.10);
 }
-.guide .av{
-  position:relative;flex:none;width:62px;height:62px;border-radius:50%;
-  background:var(--paper-2);border:2px solid #fff;box-shadow:0 4px 12px rgba(94,72,38,.16);
+/* 큰 초상 카드 — 모바일에서도 최소 250px 높이 */
+.guide .gstage{
+  position:relative;display:block;width:100%;max-width:100%;overflow:hidden;
+  aspect-ratio:5/4;min-height:252px;max-height:380px;
+  border-radius:16px;background:var(--paper-2);
+  box-shadow:inset 0 0 0 1px rgba(176,138,79,.16);
+  isolation:isolate;
 }
-.guide .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 16%}
-.guide .av .ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none}
-.guide.playing .av .ring{animation:gping 1.6s ease-out infinite}
-@keyframes gping{0%{opacity:.55;transform:scale(.94)}70%{opacity:0;transform:scale(1.3)}100%{opacity:0;transform:scale(1.3)}}
-.guide .bd{flex:1;min-width:0}
+.guide .gstage img{
+  position:absolute;inset:0;display:block;
+  width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 16%;
+}
+.guide .gring{
+  position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  border:3px solid rgba(176,138,79,.92);opacity:0;
+}
+.guide.playing .gring{animation:gframe 1.6s ease-out infinite}
+@keyframes gframe{
+  0%{opacity:.85;box-shadow:inset 0 0 0 0 rgba(176,138,79,.55)}
+  70%{opacity:0;box-shadow:inset 0 0 0 18px rgba(176,138,79,0)}
+  100%{opacity:0;box-shadow:inset 0 0 0 18px rgba(176,138,79,0)}
+}
+.guide .gname{
+  position:absolute;left:10px;top:10px;z-index:2;margin:0;
+  display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);
+  padding:5px 11px;border-radius:999px;
+  background:rgba(255,253,248,.93);color:var(--ink);
+  font-size:11.5px;font-weight:500;letter-spacing:.02em;line-height:1.4;
+  box-shadow:0 3px 10px rgba(94,72,38,.14);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.guide .gname i{width:6px;height:6px;border-radius:50%;background:#8FA37B;flex:none}
+/* 음성 파형 — 재생할 때만 움직인다 */
+.guide .gwave{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;align-items:flex-end;justify-content:center;gap:3px;
+  height:54px;padding:0 14px 10px;
+  background:linear-gradient(180deg,rgba(38,34,30,0) 0%,rgba(38,34,30,.36) 100%);
+}
+.guide .gwave i{display:block;width:3px;height:6px;border-radius:2px;background:#fff;opacity:.9}
+.guide .gwave i:nth-child(1){height:8px}
+.guide .gwave i:nth-child(2){height:16px}
+.guide .gwave i:nth-child(3){height:10px}
+.guide .gwave i:nth-child(4){height:22px}
+.guide .gwave i:nth-child(5){height:14px}
+.guide .gwave i:nth-child(6){height:26px}
+.guide .gwave i:nth-child(7){height:12px}
+.guide .gwave i:nth-child(8){height:18px}
+.guide .gwave i:nth-child(9){height:7px}
+.guide.playing .gwave i{animation:gbar .95s ease-in-out infinite}
+.guide .gwave i:nth-child(2){animation-delay:-.15s}
+.guide .gwave i:nth-child(3){animation-delay:-.4s}
+.guide .gwave i:nth-child(4){animation-delay:-.6s}
+.guide .gwave i:nth-child(5){animation-delay:-.25s}
+.guide .gwave i:nth-child(6){animation-delay:-.7s}
+.guide .gwave i:nth-child(7){animation-delay:-.35s}
+.guide .gwave i:nth-child(8){animation-delay:-.5s}
+.guide .gwave i:nth-child(9){animation-delay:-.1s}
+@keyframes gbar{0%,100%{height:5px}50%{height:26px}}
+.guide .gbody{min-width:0;max-width:100%}
 .guide .tag{
-  display:flex;align-items:center;gap:6px;margin:0 0 7px;
+  display:flex;align-items:center;gap:6px;margin:2px 0 8px;
   font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
 }
 .guide .tag i{width:5px;height:5px;border-radius:50%;background:#8FA37B;flex:none}
 .guide .say{
-  margin:0 0 10px;padding:10px 12px;background-color:#FFFAF0;
-  border:1px solid var(--line);border-radius:3px 14px 14px 14px;
-  color:var(--ink-2);font-size:13.5px;line-height:1.72;font-weight:300;
+  margin:0 0 12px;padding:13px 15px;background-color:#FFFAF0;
+  border:1px solid var(--line);border-radius:4px 16px 16px 16px;
+  color:var(--ink-2);font-size:13.8px;line-height:1.78;font-weight:400;
+  word-break:keep-all;overflow-wrap:anywhere;
   transition:background-color .35s ease,border-color .35s ease,color .35s ease;
+  animation:sayIn .55s ease-out both;
 }
+@keyframes sayIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.guide .say b{color:var(--gold-2);font-weight:600}
 .guide.playing .say{background-color:var(--gold-soft);border-color:#E2C795;color:var(--ink)}
-.guide .foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guide .foot{display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .gplay{
-  display:inline-flex;align-items:center;gap:7px;appearance:none;font:inherit;
-  font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;
-  color:var(--gold-2);background:#fff;border:1px solid var(--gold);border-radius:999px;padding:7px 14px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;appearance:none;font:inherit;cursor:pointer;text-align:left;
+  color:#fff;border:0;border-radius:14px;padding:13px 16px;
+  background:linear-gradient(135deg,#C49C5E 0%,#B08A4F 52%,#95713A 100%);
+  box-shadow:0 10px 22px rgba(176,138,79,.30),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease;
+  animation:vpulse 2.8s ease-in-out infinite;
 }
-.gplay:hover{background:var(--gold);color:#fff}
-.gplay .eq{display:none;align-items:flex-end;gap:2px;height:13px}
+.gplay:active{transform:scale(.99)}
+@keyframes vpulse{
+  0%,100%{box-shadow:0 10px 22px rgba(176,138,79,.30),0 0 0 0 rgba(176,138,79,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+  50%{box-shadow:0 12px 26px rgba(176,138,79,.40),0 0 0 10px rgba(176,138,79,0),inset 0 1px 0 rgba(255,255,255,.35)}
+}
+.gplay .gico{font-size:20px;line-height:1;flex:none}
+.gplay .gtxt{display:flex;flex-direction:column;min-width:0}
+.gplay .gtxt b{font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:.01em}
+.gplay .gtxt small{font-size:11px;font-weight:400;opacity:.9;line-height:1.45}
+.gplay .eq{display:none;align-items:flex-end;gap:2px;height:14px;flex:none}
 .gplay .eq i{width:3px;height:4px;border-radius:2px;background:currentColor;animation:geq .9s ease-in-out infinite}
 .gplay .eq i:nth-child(2){animation-delay:.15s}
 .gplay .eq i:nth-child(3){animation-delay:.3s}
-@keyframes geq{0%,100%{height:4px}50%{height:13px}}
-.guide.playing .gplay{background:var(--gold);color:#fff;border-color:var(--gold)}
+@keyframes geq{0%,100%{height:4px}50%{height:14px}}
+.guide.playing .gplay{animation:none;background:linear-gradient(135deg,#8C6B34 0%,#7A5C2B 100%);box-shadow:0 8px 18px rgba(140,107,52,.34)}
 .guide.playing .gplay .eq{display:inline-flex}
-.guide .hint{margin:0;font-size:11px;line-height:1.55;color:var(--ink-3);font-weight:300}
-.gplay{position:relative;white-space:nowrap}
 .gyoutube{
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.01em;
-  color:#fff;background:#D0342C;border:1px solid #D0342C;border-radius:999px;
-  padding:7px 14px;box-shadow:0 4px 12px rgba(208,52,44,.20);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;white-space:normal;text-align:center;
+  font-size:13.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;
+  color:#fff;background:#D0342C;border:1px solid #D0342C;border-radius:12px;
+  padding:11px 14px;box-shadow:0 6px 14px rgba(208,52,44,.18);
 }
 .gyoutube:hover{background:#B32A23;border-color:#B32A23;color:#fff;text-decoration:none}
-.gyoutube svg{width:15px;height:11px;flex:none;fill:currentColor}
+.gyoutube svg{width:16px;height:12px;flex:none;fill:currentColor}
 .guide .foot .tap{
   display:inline-block;font-size:15px;line-height:1;transform-origin:50% 80%;
   animation:tapbob 1.8s ease-in-out infinite;
@@ -220,12 +287,29 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
 .guide .foot .gyoutube .tap{animation-delay:.5s}
 @keyframes tapbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(5deg)}}
 .guide.playing .gplay .tap{display:none}
-.guide .foot .hint{flex-basis:100%;margin-top:1px}
+.guide .hint{margin:2px 0 0;text-align:center;font-size:11px;line-height:1.55;color:var(--ink-3);font-weight:300}
+/* 데스크톱: 비서 초상 왼쪽 · 말풍선/버튼 오른쪽 */
+@media (min-width:821px){
+  .guide{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;padding:14px;max-width:52em}
+  .guide .gstage{aspect-ratio:auto;height:100%;min-height:360px;max-height:none}
+  .guide .say{font-size:14px}
+  .guide .tag{font-size:11px}
+}
 @media (max-width:430px){
-  .guide{gap:11px;padding:12px 13px;margin-top:16px}
-  .guide .av{width:54px;height:54px}
-  .guide .say{font-size:13px;padding:9px 11px}
+  .guide{gap:11px;padding:11px;border-radius:20px}
+  .guide .gstage{min-height:240px;border-radius:14px}
+  .guide .say{font-size:13.2px;padding:11px 12px}
+  .gplay{padding:12px 13px}
+  .gplay .gtxt b{font-size:15px}
+  .gplay .gtxt small{font-size:10.5px}
   .guide .hint{font-size:10.5px}
+}
+@media (max-width:360px){
+  .guide .gstage{min-height:230px}
+  .guide .gname{font-size:10.5px;padding:4px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .guide .gring,.guide .gwave i,.gplay,.guide .foot .tap,.guide .say{animation:none!important}
 }
 /* Japanese typography */
 [data-lang-block="ja"]{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans JP","Noto Sans TC",system-ui,sans-serif}
@@ -731,18 +815,22 @@ html{scroll-behavior:smooth}
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-zh-tw.mp3" data-lang-name="zh">
-        <div class="av">
-          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
-          <span class="ring" aria-hidden="true"></span>
+        <div class="gstage">
+          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+               sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
+               loading="eager" fetchpriority="high" decoding="async">
+          <p class="gname"><i aria-hidden="true"></i>AI 語音導覽 · K-Vibe Seoul</p>
+          <span class="gring" aria-hidden="true"></span>
+          <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="bd">
+        <div class="gbody">
           <p class="tag"><i aria-hidden="true"></i>AI 語音導覽 · 虛擬角色，非真人</p>
-          <p class="say">你好，歡迎來到韓國旅行指南！<b>1 號</b> Olive Young 購物・現場退稅，<b>2 號</b>聖水洞・弘大等首爾逛街地圖，<b>3 號</b>第一天必備的交通卡和地圖 App，<b>4 號</b>地鐵・公車・換錢・緊急電話快速搜尋，<b>5 號</b>在韓國居住・多文化家庭的生活資訊 — 點下面的號碼或搜尋框就能馬上找到。也歡迎訂閱 YouTube、按個讚（免費）！</p>
+          <p class="say">你好，歡迎來到韓國旅行指南！<b>1 號</b> Olive Young 購物・現場退稅，<b>2 號</b> 聖水洞・弘大・高速巴士客運站地下街的首爾逛街地圖，<b>3 號</b> 第一天就能用的氣候同行卡與地圖・翻譯 App，<b>4 號</b> 地鐵・公車・計程車・換錢・緊急電話快速查詢，<b>5 號</b> 外國人登錄證・健康保險・垃圾分類的在地生活，<b>6 號</b> 首爾・釜山・濟州・慶州・全州・江陵・天安的省錢住宿與 Airbnb 28 晚長租折扣，還有機場鐵路・eSIM・KORAIL PASS — 點下面的號碼或搜尋框就能馬上找到。也歡迎訂閱 YouTube、按個讚（免費）！</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 聽語音導覽（38 秒）" data-stop="⏹ 停止播放">
-              <span class="tap" aria-hidden="true">👉</span>
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 聽語音導覽" data-stop="⏹ 停止播放">
+              <span class="gico" aria-hidden="true">🔊</span>
+              <span class="gtxt"><b data-guide-label>🔊 聽語音導覽</b><small>50 秒 · 按一次就播放，播放中再按可停止</small></span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 聽語音導覽（38 秒）</span>
             </button>
             <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
               <span class="tap" aria-hidden="true">👉</span>
@@ -1582,18 +1670,22 @@ html{scroll-behavior:smooth}
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-en.mp3" data-lang-name="en">
-        <div class="av">
-          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
-          <span class="ring" aria-hidden="true"></span>
+        <div class="gstage">
+          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+               sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
+               loading="eager" fetchpriority="high" decoding="async">
+          <p class="gname"><i aria-hidden="true"></i>AI voice guide · K-Vibe Seoul</p>
+          <span class="gring" aria-hidden="true"></span>
+          <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="bd">
+        <div class="gbody">
           <p class="tag"><i aria-hidden="true"></i>AI voice guide · virtual character</p>
-          <p class="say">Hi, welcome to the Korea guide! <b>1</b> Olive Young shopping and instant tax refund, <b>2</b> a Seoul shopping map, <b>3</b> the transit card and map apps for day one, <b>4</b> quick search for subway, bus and money exchange, <b>5</b> daily life for residents and multicultural families — tap a number or the search box. And subscribe and like on YouTube (free)!</p>
+          <p class="say">Hi, welcome to the Korea guide! <b>1</b> Olive Young shopping and instant tax refund, <b>2</b> a Seoul shopping map — Seongsu, Hongdae, Goto Mall, <b>3</b> the Climate Card and map &amp; translation apps for day one, <b>4</b> quick answers on subway, bus, taxi, money exchange and emergency numbers, <b>5</b> living in Korea — ARC, health insurance, rubbish rules, <b>6</b> budget and long stays in Seoul, Busan, Jeju, Gyeongju, Jeonju, Gangneung and Cheonan, with the 28-night Airbnb discount, plus AREX, eSIM and the KORAIL Pass — tap a number below or the search box. And subscribe and like on YouTube (free)!</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 Listen to Voice Guide (39 sec)" data-stop="⏹ Stop">
-              <span class="tap" aria-hidden="true">👉</span>
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 Listen to the guide" data-stop="⏹ Stop">
+              <span class="gico" aria-hidden="true">🔊</span>
+              <span class="gtxt"><b data-guide-label>🔊 Listen to the guide</b><small>45 sec · one tap plays it, tap again to stop</small></span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 Listen to Voice Guide (39 sec)</span>
             </button>
             <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
               <span class="tap" aria-hidden="true">👉</span>
@@ -2433,25 +2525,29 @@ html{scroll-behavior:smooth}
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-ja.mp3" data-lang-name="ja">
-        <div class="av">
-          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
-          <span class="ring" aria-hidden="true"></span>
+        <div class="gstage">
+          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+               sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
+               loading="eager" fetchpriority="high" decoding="async">
+          <p class="gname"><i aria-hidden="true"></i>AI 音声ガイド · K-Vibe Seoul</p>
+          <span class="gring" aria-hidden="true"></span>
+          <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="bd">
-          <p class="tag"><i aria-hidden="true"></i>AI音声ガイド・バーチャルキャラクター</p>
-          <p class="say">こんにちは、韓国旅行ガイドへようこそ！<b>1番</b> Olive Young の買い物・即時免税、<b>2番</b> 聖水洞・弘大などのソウルの買い物マップ、<b>3番</b> 初日の交通カードと地図アプリ、<b>4番</b> 地下鉄・バス・両替・緊急電話の検索、<b>5番</b> 韓国での暮らし・多文化家族の生活情報 — 下の番号か検索ボックスですぐ見つかります。YouTube の登録といいね（無料）もお願いします！</p>
+        <div class="gbody">
+          <p class="tag"><i aria-hidden="true"></i>AI 音声ガイド · 仮想キャラクター（実在の人物ではありません）</p>
+          <p class="say">こんにちは、韓国旅行ガイドへようこそ！<b>1番</b> Olive Young の買い物と即時免税、<b>2番</b> 聖水洞・弘大・高速ターミナル地下街のソウル買い物マップ、<b>3番</b> 初日から使える気候同行カードと地図・翻訳アプリ、<b>4番</b> 地下鉄・バス・タクシー・両替・緊急電話の検索、<b>5番</b> 外国人登録証・健康保険・ごみ出しなど韓国での暮らし、<b>6番</b> ソウル・釜山・済州・慶州・全州・江陵・天安の格安＆長期滞在と Airbnb 28泊の月割引、空港鉄道・eSIM・KORAIL パスまで — 下の番号か検索ボックスからどうぞ。YouTube のチャンネル登録といいねも、無料です！</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 音声ガイドを聞く（44秒）" data-stop="⏹ 停止する">
-              <span class="tap" aria-hidden="true">👉</span>
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 音声ガイドを聞く" data-stop="⏹ 停止する">
+              <span class="gico" aria-hidden="true">🔊</span>
+              <span class="gtxt"><b data-guide-label>🔊 音声ガイドを聞く</b><small>50秒 · 1回押すと再生、もう一度押すと停止</small></span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 音声ガイドを聞く（44秒）</span>
             </button>
             <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
               <span class="tap" aria-hidden="true">👉</span>
               <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path d="M27.4 3.1A3.5 3.5 0 0 0 25 .6C22.8 0 14 0 14 0S5.2 0 3 .6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9A3.5 3.5 0 0 0 3 19.4C5.2 20 14 20 14 20s8.8 0 11-.6a3.5 3.5 0 0 0 2.4-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9zM11.2 14.3V5.7L18.5 10l-7.3 4.3z"/></svg>
-              <span>登録＆いいね（無料）</span>
+              <span>チャンネル登録・いいね（無料）</span>
             </a>
-            <p class="hint">AI の読み上げ音声です · もう一度押すと停止</p>
+            <p class="hint">AI が読み上げます · 再生中にもう一度押すと停止</p>
           </div>
         </div>
       </div>
@@ -3285,18 +3381,22 @@ html{scroll-behavior:smooth}
     <div class="wrap">
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-ko.mp3" data-lang-name="ko">
-        <div class="av">
-          <img src="guide-avatar-320.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w" sizes="62px" alt="" width="62" height="62" loading="lazy">
-          <span class="ring" aria-hidden="true"></span>
+        <div class="gstage">
+          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+               sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
+               loading="eager" fetchpriority="high" decoding="async">
+          <p class="gname"><i aria-hidden="true"></i>AI 음성 안내 · K-Vibe Seoul</p>
+          <span class="gring" aria-hidden="true"></span>
+          <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="bd">
-          <p class="tag"><i aria-hidden="true"></i>AI 음성 안내 · 가상 캐릭터</p>
-          <p class="say">안녕하세요, 한국 여행 안내 도우미입니다! <b>1번</b> 올리브영 쇼핑·즉시 면세, <b>2번</b> 성수·홍대 등 서울 쇼핑 지도, <b>3번</b> 첫날 필수 교통카드·지도 앱, <b>4번</b> 지하철·버스·환전·긴급전화 빠른 검색, <b>5번</b> 한국 거주·다문화 가정 생활 정보 — 아래 번호나 검색창을 누르면 바로 찾을 수 있습니다. 유튜브 구독과 좋아요(무료)도 부탁드려요!</p>
+        <div class="gbody">
+          <p class="tag"><i aria-hidden="true"></i>AI 음성 안내 · 가상 캐릭터(실제 인물 아님)</p>
+          <p class="say">안녕하세요, 한국 여행 안내 도우미입니다! <b>1번</b> 올리브영 쇼핑·즉시 면세, <b>2번</b> 성수·홍대·고속터미널 서울 쇼핑 지도, <b>3번</b> 첫날 바로 쓰는 기후동행카드와 지도·번역 앱, <b>4번</b> 지하철·버스·택시·환전·긴급전화 빠른 검색, <b>5번</b> 외국인등록증·건강보험·쓰레기 배출 같은 한국 생활 정보, <b>6번</b> 서울·부산·제주·경주·전주·강릉·천안 지역별 가성비 숙소와 에어비앤비 28박 장기 할인, 공항철도·eSIM·코레일패스 — 아래 번호나 검색창을 누르면 바로 찾을 수 있습니다. 유튜브 구독과 좋아요(무료)도 부탁드려요!</p>
           <div class="foot">
-            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 음성 안내 듣기 (36초)" data-stop="⏹ 멈추기">
-              <span class="tap" aria-hidden="true">👉</span>
+            <button type="button" class="gplay" data-guide-play aria-pressed="false" data-start="🔊 음성 안내 듣기" data-stop="⏹ 멈추기">
+              <span class="gico" aria-hidden="true">🔊</span>
+              <span class="gtxt"><b data-guide-label>🔊 음성 안내 듣기</b><small>46초 · 한 번 누르면 바로 재생, 재생 중 다시 누르면 멈춤</small></span>
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span data-guide-label>🔊 음성 안내 듣기 (36초)</span>
             </button>
             <a class="gyoutube" href="https://www.youtube.com/@kvibeseoul" target="_blank" rel="noopener">
               <span class="tap" aria-hidden="true">👉</span>

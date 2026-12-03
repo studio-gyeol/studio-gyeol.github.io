@@ -78,7 +78,7 @@
       mouthLast = k;
       mouthFrame(k);
       mouthNext();
-    }, fast ? 120 + Math.random() * 150 : 210 + Math.random() * 210);
+    }, fast ? 150 + Math.random() * 130 : 220 + Math.random() * 200);
   }
 
   function startMouth(mode) {

@@ -1055,10 +1055,9 @@ h3{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
   object-fit:cover;object-position:50% 50%;
 }
 /* 말하는 입 프레임 — 음성 재생 중 교차 페이드 */
-.vc-frame{opacity:0;transition:opacity .13s linear}
+.vc-frame{opacity:0;transition:opacity .085s linear}
 .vc-frame--base{opacity:1}
-.voice-card__stage.is-open-a .vc-frame--base,
-.voice-card__stage.is-open-b .vc-frame--base{opacity:0}
+/* 말하는 프레임을 기본 프레임 위에 겹쳐 올린다 — 교차 중에 배경이 비치지 않는다 */
 .voice-card__stage.is-open-a .vc-frame--a{opacity:1}
 .voice-card__stage.is-open-b .vc-frame--b{opacity:1}
 .voice-card.is-playing .voice-card__stage{animation:vcBob 1.7s ease-in-out infinite}

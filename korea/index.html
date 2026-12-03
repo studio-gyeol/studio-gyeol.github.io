@@ -4623,7 +4623,13 @@ html{scroll-behavior:smooth}
 
   window.__mouthSync = function(g, on){ if(on) start(g); else stop(g); };
   window.__mouthStopAll = function(){ for(var i = 0; i < states.length; i++){ stop(states[i].g); } };
-  document.addEventListener('visibilitychange', function(){ if(document.hidden) window.__mouthStopAll(); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ window.__mouthStopAll(); return; }
+    // 화면으로 돌아왔을 때 아직 말하는 중이면 입 모양을 다시 움직인다
+    for(var i = 0; i < states.length; i++){
+      if(states[i].g.classList.contains('playing')) start(states[i].g);
+    }
+  });
 })();
 
 /* ---------- quick lookup: pure client-side filter (no server) ---------- */

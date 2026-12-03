@@ -379,8 +379,12 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
 @media (max-width:430px){
   .rates{grid-template-columns:repeat(3,1fr)}
 }
-@media (max-width:370px){
+@media (max-width:600px){
+  /* narrow screens: let the badge sit above the title instead of over it */
+  .place{padding-top:0}
   .place .tag{position:static;display:inline-block;margin:0 0 8px}
+}
+@media (max-width:370px){
   .sec-head .no{font-size:28px}
 }
 

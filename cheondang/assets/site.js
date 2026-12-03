@@ -56,6 +56,65 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---------- 윤주 입 모양 — 음성 재생 중 교차 페이드 립싱크 ---------- */
+  var vcStage = document.getElementById('voiceStage');
+  var vcCard = document.getElementById('voiceCard');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOUTH_SEQ = ['a', 'b', '', 'a', 'b', 'a', '', 'b'];
+  var mouthMode = null, mouthTimer = null, mouthLast = '';
+
+  function mouthFrame(k) {
+    if (!vcStage) return;
+    vcStage.classList.toggle('is-open-a', k === 'a');
+    vcStage.classList.toggle('is-open-b', k === 'b');
+  }
+
+  function mouthNext() {
+    var fast = mouthMode === 'play';
+    mouthTimer = setTimeout(function () {
+      if (!mouthMode) return;
+      var k = MOUTH_SEQ[Math.floor(Math.random() * MOUTH_SEQ.length)];
+      if (k === mouthLast) k = '';
+      mouthLast = k;
+      mouthFrame(k);
+      mouthNext();
+    }, fast ? 120 + Math.random() * 150 : 210 + Math.random() * 210);
+  }
+
+  function startMouth(mode) {
+    if (reduceMotion || !vcStage) return;
+    if (mouthMode === 'play') return;      /* 재생 중에는 미리보기가 덮지 않는다 */
+    mouthMode = mode;
+    mouthLast = '';
+    mouthFrame('a');
+    mouthNext();
+  }
+
+  function stopMouth(mode) {
+    if (mode && mouthMode !== mode) return;
+    mouthMode = null;
+    if (mouthTimer) { clearTimeout(mouthTimer); mouthTimer = null; }
+    mouthFrame('');
+  }
+
+  /* 화면에 처음 들어올 때 한 번, 조용히 입을 움직여 '말하는 안내'임을 보여 준다 */
+  if (vcCard && !reduceMotion && 'IntersectionObserver' in window) {
+    var cardSeen = false;
+    var vcIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting || cardSeen) return;
+        cardSeen = true;
+        vcIO.disconnect();
+        setTimeout(function () {
+          if (mouthMode) return;
+          startMouth('preview');
+          setTimeout(function () { stopMouth('preview'); }, 2600);
+        }, 600);
+      });
+    }, { threshold: 0.45 });
+    vcIO.observe(vcCard);
+  }
+
   /* ---------- audio player ---------- */
   var audio = new Audio();
   audio.preload = 'none';
@@ -91,6 +150,7 @@
       var vbtn = $('[data-audio]', vcard);
       var von = playing && !!vbtn && vbtn.getAttribute('data-audio') === current;
       vcard.classList.toggle('is-playing', von);
+      if (von) startMouth('play'); else stopMouth('play');
     }
     if (dockPp) {
       dockPp.innerHTML = '<svg aria-hidden="true"><use href="#' + (playing ? 'pa' : 'pl') + '"/></svg>';

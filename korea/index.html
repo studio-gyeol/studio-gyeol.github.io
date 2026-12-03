@@ -688,6 +688,155 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 html{scroll-behavior:smooth}
+
+/* ══════════════════════════════════════════════════════════
+   COLOR UPGRADE (2026-12-04) — 결(GYEOL) 프리미엄 팔레트
+   먹색·딥네이비 + 샴페인골드 / 청자옥·쪽빛·단청 포인트
+   ══════════════════════════════════════════════════════════ */
+:root{
+  /* 청자 옥빛 */
+  --emerald:#0F766E; --emerald-d:#115E59; --emerald-s:#E4F3F0;
+  /* 쪽빛 */
+  --cobalt:#1D4ED8;  --cobalt-d:#1E3A8A;  --cobalt-s:#E8EFFC;
+  /* 단청 주홍 */
+  --coral:#C2410C;   --coral-d:#9A3412;   --coral-s:#FCEBDF;
+  /* 샴페인 골드 */
+  --amber:#A67C1A;   --amber-d:#7C5E10;   --amber-s:#F8EFD6;
+  /* 청자 남색 */
+  --teal:#155E75;    --teal-d:#0E4B5C;    --teal-s:#E3F1F6;
+  /* 단청 자주 */
+  --berry:#9D174D;   --berry-d:#831843;   --berry-s:#FBE7EE;
+  /* 먹색·딥네이비 */
+  --navy:#1B2436;    --navy-d:#0F172A;
+  --gold-b:#E8C76B;  --gold-champ:#D4AF37;
+}
+@media (min-width:821px){
+  body{
+    background:
+      radial-gradient(880px 520px at 90% -8%, #F7E6C4 0%, rgba(247,230,196,0) 62%),
+      radial-gradient(720px 470px at -12% 10%, #DDEFEC 0%, rgba(221,239,236,0) 58%),
+      radial-gradient(700px 460px at 108% 44%, #E4E9F6 0%, rgba(228,233,246,0) 60%),
+      radial-gradient(600px 420px at -10% 78%, #F7E2D8 0%, rgba(247,226,216,0) 60%),
+      var(--paper);
+  }
+}
+
+/* ── 히어로 AI 비서: 먹색 다크 카드 ─────────────────────── */
+.guide{
+  background:
+    radial-gradient(120% 100% at 8% 0%, rgba(232,199,107,.17) 0%, rgba(232,199,107,0) 58%),
+    radial-gradient(90% 82% at 100% 100%, rgba(194,65,12,.16) 0%, rgba(194,65,12,0) 62%),
+    linear-gradient(158deg,#1B2436 0%,#141C2B 56%,#0F172A 100%);
+  border:1px solid rgba(212,175,55,.62);
+  box-shadow:0 22px 46px rgba(11,17,28,.34),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.guide .gstage{
+  box-shadow:inset 0 0 0 2px rgba(232,199,107,.62),0 12px 26px rgba(0,0,0,.40);
+  background:#0F172A;
+}
+.guide .gname{
+  background:rgba(15,23,42,.82);color:#F6EEDC;border:1px solid rgba(212,175,55,.55);
+  box-shadow:0 4px 14px rgba(0,0,0,.30);
+}
+.guide .gname i{background:var(--gold-champ);box-shadow:0 0 0 3px rgba(212,175,55,.20)}
+.guide .tag{color:var(--gold-b)}
+.guide .tag i{background:#C2410C;box-shadow:0 0 0 3px rgba(194,65,12,.28)}
+.guide .say{
+  background-color:#FBF6EA;border:1px solid rgba(212,175,55,.72);color:#2A2318;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.guide .say b{color:#8A5A12}
+.guide.playing .say{background-color:#F7EDD6;border-color:var(--gold-champ);color:#241D12}
+.guide .hint{color:rgba(246,238,220,.64)}
+.gplay{
+  background:linear-gradient(135deg,#F3D98C 0%,#E0B85E 42%,#C79A3A 100%);
+  color:#20180A;
+  box-shadow:0 12px 26px rgba(160,120,40,.40),inset 0 1px 0 rgba(255,255,255,.60);
+}
+.gplay .gtxt small{opacity:.82}
+.gplay .gico{filter:drop-shadow(0 1px 2px rgba(0,0,0,.16))}
+.guide.playing .gplay{
+  background:linear-gradient(135deg,#D9BC72 0%,#B08A3E 100%);color:#1B1408;
+  box-shadow:0 8px 18px rgba(150,112,40,.38),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.gyoutube{
+  background:linear-gradient(135deg,#C7202F 0%,#9B1B2A 100%);
+  border-color:#9B1B2A;
+  box-shadow:0 8px 18px rgba(155,27,42,.30);
+}
+.gyoutube:hover{background:linear-gradient(135deg,#AE1B29 0%,#851624 100%);border-color:#851624}
+
+/* ── 섹션 포인트 컬러 ─────────────────────────────────── */
+.sec{--acc:var(--amber);--acc-d:var(--amber-d);--acc-s:var(--amber-s)}
+.sec.acc-1{--acc:var(--emerald);--acc-d:var(--emerald-d);--acc-s:var(--emerald-s)}
+.sec.acc-2{--acc:var(--cobalt);--acc-d:var(--cobalt-d);--acc-s:var(--cobalt-s)}
+.sec.acc-3{--acc:var(--coral);--acc-d:var(--coral-d);--acc-s:var(--coral-s)}
+.sec.acc-4{--acc:var(--amber);--acc-d:var(--amber-d);--acc-s:var(--amber-s)}
+.sec.acc-5{--acc:var(--teal);--acc-d:var(--teal-d);--acc-s:var(--teal-s)}
+.sec.acc-6{--acc:var(--berry);--acc-d:var(--berry-d);--acc-s:var(--berry-s)}
+.card.ca-1{--acc:var(--emerald);--acc-d:var(--emerald-d);--acc-s:var(--emerald-s)}
+.card.ca-2{--acc:var(--cobalt);--acc-d:var(--cobalt-d);--acc-s:var(--cobalt-s)}
+.card.ca-3{--acc:var(--coral);--acc-d:var(--coral-d);--acc-s:var(--coral-s)}
+.card.ca-4{--acc:var(--amber);--acc-d:var(--amber-d);--acc-s:var(--amber-s)}
+.card.ca-5{--acc:var(--teal);--acc-d:var(--teal-d);--acc-s:var(--teal-s)}
+.card.ca-6{--acc:var(--berry);--acc-d:var(--berry-d);--acc-s:var(--berry-s)}
+
+.sec-head{align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--acc-s)}
+.sec-head .no{
+  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(155deg,var(--acc) 0%,var(--acc-d) 100%);
+  color:#fff;font-size:21px;font-weight:600;letter-spacing:.02em;line-height:1;
+  box-shadow:0 10px 20px rgba(20,16,10,.16),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.sec-head h2{color:var(--ink)}
+
+/* 카드 안 포인트 */
+.card{border-color:#E8DDC8}
+.place{border-top:3px solid var(--acc);box-shadow:0 14px 30px rgba(94,72,38,.08)}
+.place .tag{
+  background:var(--acc-d);color:#fff;font-weight:600;
+  box-shadow:0 6px 14px rgba(20,16,10,.16);
+}
+.place .kr .line::before{background:var(--acc)}
+.place dt{color:var(--acc-d);font-weight:600;letter-spacing:.05em}
+.place dd{color:var(--ink-2)}
+.items .k{background:var(--acc-s);color:var(--acc-d);font-weight:600}
+.items li{border-top-color:#EDE2D0}
+.price{background:var(--acc-s);color:var(--acc-d);font-weight:600;padding:1px 6px;border-radius:6px}
+.stay .go{
+  display:inline-flex;align-items:center;gap:3px;
+  background:var(--acc-s);color:var(--acc-d);font-weight:600;
+  border:0;border-radius:999px;padding:7px 13px;margin:12px 8px 0 0;font-size:13.5px;
+}
+.stay .go:hover{background:var(--acc);color:#fff;text-decoration:none;border:0}
+.note{background:var(--acc-s);border-color:var(--acc-s)}
+.note h4{color:var(--acc-d)}
+.card h3 .ic{filter:saturate(1.1)}
+
+/* 클룩 제휴 카드 */
+.aff-list li{
+  background:#fff;border:1px solid #EADFCC;border-left:4px solid var(--acc);
+  border-radius:14px;padding:13px 14px;margin:10px 0;
+}
+.aff-list li:first-child{border-top:1px solid #EADFCC;padding-top:13px}
+.aff-list .t{color:var(--acc-d);font-weight:600}
+.aff-list .t::after{color:var(--acc)}
+.aff-list a:hover .t{color:var(--acc)}
+
+/* 상단 이동 칩 */
+.chips li:nth-child(1){--c:var(--emerald);--cs:var(--emerald-s)}
+.chips li:nth-child(2){--c:var(--cobalt);--cs:var(--cobalt-s)}
+.chips li:nth-child(3){--c:var(--coral);--cs:var(--coral-s)}
+.chips li:nth-child(4){--c:var(--amber);--cs:var(--amber-s)}
+.chips li:nth-child(5){--c:var(--teal);--cs:var(--teal-s)}
+.chips li:nth-child(6){--c:var(--berry);--cs:var(--berry-s)}
+.chips a{background:var(--cs,#fff);border-color:transparent;box-shadow:0 3px 10px rgba(94,72,38,.06)}
+.chips a:hover{background:#fff;border-color:var(--c,var(--gold))}
+.chips .n{color:var(--c,var(--gold));font-weight:600}
+
+/* 검색 태그 */
+.tags button[aria-pressed="true"]{background:var(--acc-d);border-color:var(--acc-d)}
+.tags button:hover{border-color:var(--acc);color:var(--acc-d)}
 </style>
 <script type="application/ld+json">
 {
@@ -867,7 +1016,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 01 -->
-  <section class="sec" id="zh-oliveyoung">
+  <section class="sec acc-1" id="zh-oliveyoung">
     <div class="wrap">
       <div class="sec-head"><span class="no">01</span><h2>Olive Young 購物 &amp; 現場退稅</h2></div>
       <p class="sec-sub">韓國女生進去不是拿廣告商品，而是這三類。</p>
@@ -912,7 +1061,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 02 -->
-  <section class="sec" id="zh-shopping">
+  <section class="sec acc-2" id="zh-shopping">
     <div class="wrap">
       <div class="sec-head"><span class="no">02</span><h2>首爾逛街地圖</h2></div>
       <p class="sec-sub">買衣服只逛明洞有點可惜。韓國人現在去的三個地方，性質完全不同——先看你想買什麼。</p>
@@ -961,7 +1110,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 03 -->
-  <section class="sec" id="zh-firstday">
+  <section class="sec acc-3" id="zh-firstday">
     <div class="wrap">
       <div class="sec-head"><span class="no">03</span><h2>韓國自由行第一天必備</h2></div>
       <p class="sec-sub">飛機落地、拿到行李之後，先花 30 分鐘把這兩件事辦好，整趟旅程會輕鬆很多。</p>
@@ -1018,7 +1167,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 04 -->
-  <section class="sec" id="zh-lookup">
+  <section class="sec acc-4" id="zh-lookup">
     <div class="wrap">
       <div class="sec-head"><span class="no">04</span><h2>快速查找 &amp; 實戰 Q&amp;A</h2></div>
       <p class="sec-sub">短影片沒說完的，都在這裡。打一個關鍵字，或點下面的標籤，馬上找到那一題。</p>
@@ -1381,7 +1530,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 05 -->
-  <section class="sec" id="zh-living">
+  <section class="sec acc-5" id="zh-living">
     <div class="wrap">
       <div class="sec-head"><span class="no">05</span><h2>在韓國生活：外國人・多文化家庭必備</h2></div>
       <p class="sec-sub">短期觀光用不到，但住下來一定會碰到——電話、健保、垃圾、外國人登錄證、買菜。每一項都以官方公告為準（2026 年 12 月整理）。</p>
@@ -1488,12 +1637,12 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 06 -->
-  <section class="sec" id="zh-stay">
+  <section class="sec acc-6" id="zh-stay">
     <div class="wrap">
       <div class="sec-head"><span class="no">06</span><h2>各地區高CP值＆長期住宿</h2></div>
       <p class="sec-sub">只看飯店，住宿費就是別人的兩倍。離開首爾，單晚房價幾乎砍半；住滿 28 晚，Airbnb 還有月租折扣。以下價格是 2027 年 1 月 5 日至 2 月 2 日（28 晚）、1 人入住，直接在 Airbnb 查到的顯示價，含稅與清潔費。範圍取搜尋結果前 40 間的中間一半。</p>
 
-      <div class="card place stay">
+      <div class="card place stay ca-1">
         <span class="tag">每晚 ₩66,000 起</span>
         <h3>首爾 — 弘大・新村・延南 / 鍾路・西村 / 東大門</h3>
         <p class="kr"><span class="line">弘大入口・新村・延南</span><span class="line">鍾路・西村</span><span class="line">東大門・新設洞</span></p>
@@ -1508,7 +1657,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Dongdaemun--Seoul/homes" target="_blank" rel="noopener">東大門長期住宿 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-2">
         <span class="tag">每晚 ₩74,000 起</span>
         <h3>釜山 — 西面・南浦洞 / 廣安里・松亭</h3>
         <p class="kr"><span class="line">西面・南浦洞</span><span class="line">廣安里・松亭</span><span class="line">海雲台</span></p>
@@ -1522,7 +1671,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Busan--South-Korea/homes" target="_blank" rel="noopener">釜山全區 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-3">
         <span class="tag">每晚 ₩110,000 起</span>
         <h3>濟州 — 涯月・咸德 / 西歸浦</h3>
         <p class="kr"><span class="line">涯月</span><span class="line">咸德</span><span class="line">西歸浦</span></p>
@@ -1537,7 +1686,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Seogwipo--South-Korea/homes" target="_blank" rel="noopener">西歸浦 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-4">
         <span class="tag">每晚 ₩61,000 起</span>
         <h3>慶州・全州 — 韓屋村</h3>
         <p class="kr"><span class="line">慶州皇理團路</span><span class="line">全州韓屋村</span></p>
@@ -1551,7 +1700,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Jeonju--South-Korea/homes" target="_blank" rel="noopener">全州韓屋村 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-5">
         <span class="tag">每晚 ₩60,000 起</span>
         <h3>江陵・束草 — 東海岸工作度假</h3>
         <p class="kr"><span class="line">江陵安木・鏡浦</span><span class="line">束草青湖・靈朗</span></p>
@@ -1565,7 +1714,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Sokcho--South-Korea/homes" target="_blank" rel="noopener">束草 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-6">
         <span class="tag">每晚 ₩55,000 起</span>
         <h3>天安・大田 — 跑全韓國的基地</h3>
         <p class="kr"><span class="line">天安牙山站・天安站</span><span class="line">大田站・屯山</span></p>
@@ -1722,7 +1871,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 01 -->
-  <section class="sec" id="en-oliveyoung">
+  <section class="sec acc-1" id="en-oliveyoung">
     <div class="wrap">
       <div class="sec-head"><span class="no">01</span><h2>Olive Young &amp; the instant tax refund</h2></div>
       <p class="sec-sub">Korean shoppers walk past the advertised items. They pick up these three.</p>
@@ -1767,7 +1916,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 02 -->
-  <section class="sec" id="en-shopping">
+  <section class="sec acc-2" id="en-shopping">
     <div class="wrap">
       <div class="sec-head"><span class="no">02</span><h2>Where to shop in Seoul</h2></div>
       <p class="sec-sub">Myeongdong alone is a shame. These three areas are where locals go now — and they’re nothing alike.</p>
@@ -1816,7 +1965,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 03 -->
-  <section class="sec" id="en-firstday">
+  <section class="sec acc-3" id="en-firstday">
     <div class="wrap">
       <div class="sec-head"><span class="no">03</span><h2>Day-one essentials</h2></div>
       <p class="sec-sub">Thirty minutes after you land, sort out these two things and the rest of the trip gets easy.</p>
@@ -1873,7 +2022,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 04 -->
-  <section class="sec" id="en-lookup">
+  <section class="sec acc-4" id="en-lookup">
     <div class="wrap">
       <div class="sec-head"><span class="no">04</span><h2>Quick answers &amp; practical Q&amp;A</h2></div>
       <p class="sec-sub">The parts a short video can’t cover. Type a keyword, or tap a tag, and go straight to the answer.</p>
@@ -2236,7 +2385,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 05 -->
-  <section class="sec" id="en-living">
+  <section class="sec acc-5" id="en-living">
     <div class="wrap">
       <div class="sec-head"><span class="no">05</span><h2>Living in Korea: what residents actually need</h2></div>
       <p class="sec-sub">Tourists never touch this. But once you stay, these five things come up — helplines, health insurance, rubbish, the ARC, and groceries. Every item is from official sources (as of December 2026).</p>
@@ -2343,12 +2492,12 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 06 -->
-  <section class="sec" id="en-stay">
+  <section class="sec acc-6" id="en-stay">
     <div class="wrap">
       <div class="sec-head"><span class="no">06</span><h2>Cheap stays &amp; long stays, region by region</h2></div>
       <p class="sec-sub">Look only at hotels and you pay double. Outside Seoul the nightly price is roughly halved, and from 28 nights Airbnb hosts add a monthly discount. The prices below are what Airbnb actually showed for 5 January – 2 February 2027 (28 nights), one guest, taxes and cleaning included. Ranges are the middle half of the first 40 listings.</p>
 
-      <div class="card place stay">
+      <div class="card place stay ca-1">
         <span class="tag">from ₩66,000/night</span>
         <h3>Seoul — Hongdae·Sinchon·Yeonnam / Jongno·Seochon / Dongdaemun</h3>
         <p class="kr"><span class="line">Hongdae·Sinchon·Yeonnam</span><span class="line">Jongno·Seochon</span><span class="line">Dongdaemun</span></p>
@@ -2363,7 +2512,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Dongdaemun--Seoul/homes" target="_blank" rel="noopener">Dongdaemun long stays ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-2">
         <span class="tag">from ₩74,000/night</span>
         <h3>Busan — Seomyeon·Nampo / Gwangalli·Songjeong</h3>
         <p class="kr"><span class="line">Seomyeon·Nampo</span><span class="line">Gwangalli·Songjeong</span><span class="line">Haeundae</span></p>
@@ -2377,7 +2526,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Busan--South-Korea/homes" target="_blank" rel="noopener">All of Busan ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-3">
         <span class="tag">from ₩110,000/night</span>
         <h3>Jeju — Aewol·Hamdeok / Seogwipo</h3>
         <p class="kr"><span class="line">Aewol</span><span class="line">Hamdeok</span><span class="line">Seogwipo</span></p>
@@ -2392,7 +2541,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Seogwipo--South-Korea/homes" target="_blank" rel="noopener">Seogwipo ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-4">
         <span class="tag">from ₩61,000/night</span>
         <h3>Gyeongju · Jeonju — hanok villages</h3>
         <p class="kr"><span class="line">Gyeongju Hwangridan-gil</span><span class="line">Jeonju Hanok Village</span></p>
@@ -2406,7 +2555,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Jeonju--South-Korea/homes" target="_blank" rel="noopener">Jeonju Hanok Village ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-5">
         <span class="tag">from ₩60,000/night</span>
         <h3>Gangneung · Sokcho — east coast workation</h3>
         <p class="kr"><span class="line">Gangneung Anmok·Gyeongpo</span><span class="line">Sokcho Cheongho·Yeongnang</span></p>
@@ -2420,7 +2569,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Sokcho--South-Korea/homes" target="_blank" rel="noopener">Sokcho on Airbnb ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-6">
         <span class="tag">from ₩55,000/night</span>
         <h3>Cheonan · Daejeon — a base for the whole country</h3>
         <p class="kr"><span class="line">Cheonan-Asan Stn · Cheonan Stn</span><span class="line">Daejeon Stn · Dunsan</span></p>
@@ -2577,7 +2726,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 01 -->
-  <section class="sec" id="ja-oliveyoung">
+  <section class="sec acc-1" id="ja-oliveyoung">
     <div class="wrap">
       <div class="sec-head"><span class="no">01</span><h2>Olive Young の買い物と即時免税</h2></div>
       <p class="sec-sub">韓国の女性が入ってまず手に取るのは、広告の商品ではなくこの3種類です。</p>
@@ -2622,7 +2771,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 02 -->
-  <section class="sec" id="ja-shopping">
+  <section class="sec acc-2" id="ja-shopping">
     <div class="wrap">
       <div class="sec-head"><span class="no">02</span><h2>ソウルの買い物マップ</h2></div>
       <p class="sec-sub">明洞だけで服を買うのはもったいない。今ソウルの人が行く3か所は、性格がまったく違います。まず何を買いたいかで選んでください。</p>
@@ -2671,7 +2820,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 03 -->
-  <section class="sec" id="ja-firstday">
+  <section class="sec acc-3" id="ja-firstday">
     <div class="wrap">
       <div class="sec-head"><span class="no">03</span><h2>韓国旅行の初日にそろえるもの</h2></div>
       <p class="sec-sub">飛行機を降りて荷物を受け取ったら、まず30分でこの2つを済ませてください。旅全体がぐっと楽になります。</p>
@@ -2728,7 +2877,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 04 -->
-  <section class="sec" id="ja-lookup">
+  <section class="sec acc-4" id="ja-lookup">
     <div class="wrap">
       <div class="sec-head"><span class="no">04</span><h2>すぐ探せる旅行 Q&amp;A</h2></div>
       <p class="sec-sub">ショート動画で言い切れなかったことは全部ここに。キーワードを1つ打つか、下のタグを押せば、その質問にすぐ届きます。</p>
@@ -3091,7 +3240,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 05 -->
-  <section class="sec" id="ja-living">
+  <section class="sec acc-5" id="ja-living">
     <div class="wrap">
       <div class="sec-head"><span class="no">05</span><h2>韓国で暮らす：外国人・多文化家族のための基本</h2></div>
       <p class="sec-sub">観光では使わないけれど、住み始めると必ず出てくる5つ——電話、健康保険、ごみ、外国人登録証、食材の買い方。すべて公式の案内にもとづいています（2026年12月時点）。</p>
@@ -3198,12 +3347,12 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 06 -->
-  <section class="sec" id="ja-stay">
+  <section class="sec acc-6" id="ja-stay">
     <div class="wrap">
       <div class="sec-head"><span class="no">06</span><h2>エリア別・コスパ重視の長期ステイ</h2></div>
       <p class="sec-sub">ホテルだけ見ていると宿代は倍になります。ソウルを出れば1泊の値段はほぼ半分、28泊からは月単位の割引が付きます。下の価格は2027年1月5日〜2月2日（28泊）・1名でAirbnbが実際に表示した金額です（税・清掃費込み）。幅は検索上位40件の真ん中半分の範囲です。</p>
 
-      <div class="card place stay">
+      <div class="card place stay ca-1">
         <span class="tag">1泊 ₩66,000〜</span>
         <h3>ソウル — 弘大・新村・延南 / 鐘路・西村 / 東大門</h3>
         <p class="kr"><span class="line">弘大入口・新村・延南</span><span class="line">鐘路・西村</span><span class="line">東大門・新設洞</span></p>
@@ -3218,7 +3367,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Dongdaemun--Seoul/homes" target="_blank" rel="noopener">東大門の長期ステイ ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-2">
         <span class="tag">1泊 ₩74,000〜</span>
         <h3>釜山 — 西面・南浦洞 / 広安里・松亭</h3>
         <p class="kr"><span class="line">西面・南浦洞</span><span class="line">広安里・松亭</span><span class="line">海雲台</span></p>
@@ -3232,7 +3381,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Busan--South-Korea/homes" target="_blank" rel="noopener">釜山全域 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-3">
         <span class="tag">1泊 ₩110,000〜</span>
         <h3>済州 — 涯月・咸徳 / 西帰浦</h3>
         <p class="kr"><span class="line">涯月</span><span class="line">咸徳</span><span class="line">西帰浦</span></p>
@@ -3247,7 +3396,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Seogwipo--South-Korea/homes" target="_blank" rel="noopener">西帰浦 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-4">
         <span class="tag">1泊 ₩61,000〜</span>
         <h3>慶州・全州 — 韓屋村</h3>
         <p class="kr"><span class="line">慶州 皇理団キル</span><span class="line">全州 韓屋村</span></p>
@@ -3261,7 +3410,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Jeonju--South-Korea/homes" target="_blank" rel="noopener">全州韓屋村 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-5">
         <span class="tag">1泊 ₩60,000〜</span>
         <h3>江陵・束草 — 東海岸ワーケーション</h3>
         <p class="kr"><span class="line">江陵 安木・鏡浦</span><span class="line">束草 青湖・永郎</span></p>
@@ -3275,7 +3424,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Sokcho--South-Korea/homes" target="_blank" rel="noopener">束草 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-6">
         <span class="tag">1泊 ₩55,000〜</span>
         <h3>天安・大田 — 全国を回るベースキャンプ</h3>
         <p class="kr"><span class="line">天安牙山駅・天安駅</span><span class="line">大田駅・屯山</span></p>
@@ -3433,7 +3582,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 01 -->
-  <section class="sec" id="ko-oliveyoung">
+  <section class="sec acc-1" id="ko-oliveyoung">
     <div class="wrap">
       <div class="sec-head"><span class="no">01</span><h2>올리브영 쇼핑 &amp; 즉시 면세</h2></div>
       <p class="sec-sub">한국 사람들이 매장에 들어가면 광고 상품이 아니라 이 세 가지부터 집습니다.</p>
@@ -3478,7 +3627,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 02 -->
-  <section class="sec" id="ko-shopping">
+  <section class="sec acc-2" id="ko-shopping">
     <div class="wrap">
       <div class="sec-head"><span class="no">02</span><h2>서울 쇼핑 지도</h2></div>
       <p class="sec-sub">옷 살 때 명동만 도는 건 아깝습니다. 요즘 한국 사람들이 가는 세 곳은 성격이 완전히 다르니, 무엇을 살지 먼저 정해 보세요.</p>
@@ -3527,7 +3676,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 03 -->
-  <section class="sec" id="ko-firstday">
+  <section class="sec acc-3" id="ko-firstday">
     <div class="wrap">
       <div class="sec-head"><span class="no">03</span><h2>한국 자유여행 첫날 필수 준비</h2></div>
       <p class="sec-sub">비행기에서 내려 짐을 찾은 뒤 30분만 써서 두 가지를 해 두면, 남은 여행이 훨씬 편해집니다.</p>
@@ -3584,7 +3733,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 04 -->
-  <section class="sec" id="ko-lookup">
+  <section class="sec acc-4" id="ko-lookup">
     <div class="wrap">
       <div class="sec-head"><span class="no">04</span><h2>빠른 검색 &amp; 실전 Q&amp;A</h2></div>
       <p class="sec-sub">짧은 영상에서 다 하지 못한 이야기가 여기 있습니다. 키워드 하나를 치거나 아래 태그를 누르면 그 답이 바로 나옵니다.</p>
@@ -3947,7 +4096,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 05 -->
-  <section class="sec" id="ko-living">
+  <section class="sec acc-5" id="ko-living">
     <div class="wrap">
       <div class="sec-head"><span class="no">05</span><h2>한국에서 살기: 외국인·다문화 가정 필수</h2></div>
       <p class="sec-sub">짧은 관광에는 필요 없지만, 살기 시작하면 반드시 만나게 됩니다 — 전화, 건강보험, 쓰레기, 외국인등록증, 장보기. 모든 내용은 공식 안내를 기준으로 했습니다(2026년 12월 정리).</p>
@@ -4054,12 +4203,12 @@ html{scroll-behavior:smooth}
   </section>
 
   <!-- 06 -->
-  <section class="sec" id="ko-stay">
+  <section class="sec acc-6" id="ko-stay">
     <div class="wrap">
       <div class="sec-head"><span class="no">06</span><h2>지역별 가성비 · 장기 숙박</h2></div>
       <p class="sec-sub">호텔만 보고 오면 숙박비를 두 배로 냅니다. 서울 밖으로 나가면 하루 값이 거의 절반이 되고, 28박부터는 한 달 단위 할인이 붙습니다. 아래 값은 2027년 1월 5일~2월 2일(28박)·1인 기준으로 에어비앤비에서 직접 조회한 표시가입니다. 세금·청소비 포함이고, 범위는 검색 상위 40여 곳의 가운데 절반 값입니다.</p>
 
-      <div class="card place stay">
+      <div class="card place stay ca-1">
         <span class="tag">1박 ₩66,000~</span>
         <h3>서울 — 홍대·신촌·연남 / 종로·서촌 / 동대문</h3>
         <p class="kr"><span class="line">홍대입구·신촌·연남</span><span class="line">종로·서촌</span><span class="line">동대문·신설동</span></p>
@@ -4074,7 +4223,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Dongdaemun--Seoul/homes" target="_blank" rel="noopener">동대문 장기 숙소 보기 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-2">
         <span class="tag">1박 ₩74,000~</span>
         <h3>부산 — 서면·남포동 / 광안리·송정</h3>
         <p class="kr"><span class="line">서면·남포동</span><span class="line">광안리·송정</span><span class="line">해운대</span></p>
@@ -4088,7 +4237,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Busan--South-Korea/homes" target="_blank" rel="noopener">부산 전체 보기 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-3">
         <span class="tag">1박 ₩110,000~</span>
         <h3>제주 — 애월·함덕 / 서귀포</h3>
         <p class="kr"><span class="line">애월</span><span class="line">함덕</span><span class="line">서귀포</span></p>
@@ -4103,7 +4252,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Seogwipo--South-Korea/homes" target="_blank" rel="noopener">서귀포 보기 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-4">
         <span class="tag">1박 ₩61,000~</span>
         <h3>경주 · 전주 — 한옥마을</h3>
         <p class="kr"><span class="line">경주 황리단길</span><span class="line">전주 한옥마을</span></p>
@@ -4117,7 +4266,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Jeonju--South-Korea/homes" target="_blank" rel="noopener">전주 한옥마을 보기 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-5">
         <span class="tag">1박 ₩60,000~</span>
         <h3>강릉 · 속초 — 동해안 워케이션</h3>
         <p class="kr"><span class="line">강릉 안목·경포</span><span class="line">속초 청호·영랑</span></p>
@@ -4131,7 +4280,7 @@ html{scroll-behavior:smooth}
         <a class="go" href="https://www.airbnb.com/s/Sokcho--South-Korea/homes" target="_blank" rel="noopener">속초 보기 ↗</a>
       </div>
 
-      <div class="card place stay">
+      <div class="card place stay ca-6">
         <span class="tag">1박 ₩55,000~</span>
         <h3>천안 · 대전 — 전국을 오가는 베이스캠프</h3>
         <p class="kr"><span class="line">천안아산역·천안역</span><span class="line">대전역·둔산</span></p>

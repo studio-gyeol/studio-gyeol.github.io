@@ -86,6 +86,12 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (wave) wave.classList.toggle('on', playing);
+    var vcard = $('#voiceCard');
+    if (vcard) {
+      var vbtn = $('[data-audio]', vcard);
+      var von = playing && !!vbtn && vbtn.getAttribute('data-audio') === current;
+      vcard.classList.toggle('is-playing', von);
+    }
     if (dockPp) {
       dockPp.innerHTML = '<svg aria-hidden="true"><use href="#' + (playing ? 'pa' : 'pl') + '"/></svg>';
       dockPp.setAttribute('aria-label', playing ? '일시정지' : '재생');

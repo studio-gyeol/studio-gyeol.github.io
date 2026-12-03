@@ -4,17 +4,26 @@
    ============================================================ */
 
 :root{
-  --ivory:#FAF7F2;
-  --paper:#FFFDF8;
-  --sand:#F1EBE1;
-  --ink:#18181B;
-  --ink-2:#3A3833;
-  --ink-3:#6B665C;
-  --gold:#B89550;
-  --gold-2:#D9C49B;
-  --gold-3:#EFE4CE;
-  --line:rgba(24,24,27,.12);
-  --line-soft:rgba(24,24,27,.07);
+  /* 2026-12-04 프리미엄 컬러 개편 — 아이보리 일변도 → 포레스트·샴페인·테라코타 */
+  --ivory:#FBF4E6;          /* 바탕 크림 */
+  --paper:#FFFFFF;          /* 카드 흰색 */
+  --sand:#F2E4CE;           /* 웜 샌드 */
+  --cream:#FFF9ED;          /* 밝은 크림 (사진 매트) */
+  --forest:#10352B;         /* 딥 포레스트 그린 */
+  --forest-deep:#092018;    /* 더 깊은 그린 */
+  --forest-soft:#1B4A3B;
+  --charcoal:#1A1613;       /* 웜 차콜 */
+  --terracotta:#A24422;     /* 테라코타 (라이트 배경 위 텍스트 5.9:1) */
+  --terracotta-band:#B4522F;
+  --coral:#E8835E;
+  --ink:#1A1713;
+  --ink-2:#3B352C;
+  --ink-3:#6E6656;
+  --gold:#82601F;           /* 라이트 배경 위 골드 텍스트 (5.3:1) */
+  --gold-2:#D9BE86;         /* 샴페인 골드 (다크 배경 7.4:1) */
+  --gold-3:#F3E6CB;
+  --line:rgba(26,23,19,.18);
+  --line-soft:rgba(26,23,19,.10);
   --serif:"Noto Serif KR","Nanum Myeongjo",serif;
   --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
   --latin:"Cormorant Garamond",Georgia,serif;
@@ -190,30 +199,6 @@ h3{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
 .hero .phil b{color:var(--ink);font-weight:500}
 .hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 
-/* 히어로 첫 화면의 윤주 음성 안내 버튼 */
-.hero-guide{
-  position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:30px;
-  padding:10px 18px 10px 10px;border-radius:999px;font:inherit;text-align:left;cursor:pointer;
-  background:linear-gradient(135deg,#FFFDF8 0%,#FBF1DE 58%,#F4E3C4 100%);
-  border:1.5px solid rgba(184,149,80,.55);
-  box-shadow:0 12px 28px -16px rgba(24,24,27,.42),0 1px 0 rgba(255,255,255,.95) inset;
-  transition:transform .34s var(--ease),box-shadow .34s var(--ease),border-color .34s var(--ease);
-  -webkit-tap-highlight-color:transparent;
-}
-.hero-guide:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 18px 34px -18px rgba(24,24,27,.48),0 1px 0 rgba(255,255,255,.95) inset}
-.hero-guide:active{transform:translateY(0) scale(.99)}
-.hero-guide[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,80,.18),0 12px 28px -16px rgba(24,24,27,.42)}
-.hero-guide__ph{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 10px rgba(24,24,27,.18);flex:none}
-.hero-guide__t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.hero-guide__t b{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
-.hero-guide__t span{font-size:12.2px;color:var(--ink-3);letter-spacing:-.01em;line-height:1.35}
-.hero-guide__play{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px -4px rgba(122,92,33,.55);transition:transform .3s var(--ease),background .3s var(--ease)}
-.hero-guide__play svg{width:15px;height:15px;fill:currentColor;position:relative;z-index:1}
-.hero-guide__play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--gold);animation:hgPulse 2.8s ease-out infinite;pointer-events:none}
-@keyframes hgPulse{0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.5)}}
-.hero-guide:hover .hero-guide__play{transform:scale(1.07)}
-.hero-guide[aria-pressed="true"] .hero-guide__play{background:#8B6A2B}
-@media (prefers-reduced-motion:reduce){.hero-guide__play::after{animation:none;opacity:0}}
 .hero-facts{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
   margin-top:clamp(36px,4vw,52px);padding-top:26px;border-top:1px solid var(--line-soft);
@@ -814,21 +799,10 @@ h3{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
   .topic{grid-template-columns:34px minmax(0,1fr) 34px;gap:11px;padding:12px}
   .topic .ic{width:34px;height:34px}
   .ft-top{gap:24px}
-  .hero-guide{margin-top:26px;padding:9px 15px 9px 9px;gap:12px;max-width:100%}
-  .hero-guide__ph{width:48px;height:48px}
-  .hero-guide__t b{font-size:15px}
-  .hero-guide__t span{font-size:11.4px}
-  .hero-guide__play{width:38px;height:38px}
   .dock{bottom:12px}
 }
 @media (max-width:420px){
   .hero-acts .btn{width:100%}
-  .hero-guide{width:100%;max-width:440px;margin-top:24px;padding:9px 14px 9px 9px;gap:11px}
-  .hero-guide__ph{width:46px;height:46px}
-  .hero-guide__t b{font-size:14.5px}
-  .hero-guide__t span{font-size:11px}
-  .hero-guide__play{width:36px;height:36px}
-  .hero-guide__play svg{width:13px;height:13px}
   .reel-grid{grid-template-columns:1fr 1fr}
   .reel .txt b{font-size:13px;line-height:1.35}
   .reel .txt .k{font-size:9px}
@@ -840,4 +814,345 @@ h3{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
   .hero-art .glare{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);background:radial-gradient(circle at var(--gx,62%) var(--gy,38%),rgba(255,247,228,.75),rgba(255,247,228,.18) 34%,rgba(255,247,228,0) 62%);mix-blend-mode:soft-light}
 .hero-art .frame:hover .glare{opacity:1}
 .hero-art .sheen{display:none}
+}
+
+/* ============================================================
+   2026-12-04 — 「결(GYEOL)」 선물용 프리미엄 컬러 & 대비 개편
+   딥 포레스트 그린 · 샴페인 골드 · 테라코타 포인트
+   ============================================================ */
+
+/* ---------- header (다크 히어로 위 크림 글자) ---------- */
+.hdr{color:#FBF4E6}
+.brand .nm{color:#FFF9ED}
+.brand .lt{color:rgba(251,244,230,.55)}
+.brand svg{color:var(--gold-2)}
+.hdr nav a{color:rgba(251,244,230,.82)}
+.hdr nav a:hover{color:#FFF9ED}
+.hdr nav a::after{background:var(--gold-2)}
+.hdr.is-stuck{background:rgba(9,32,24,.93);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 1px 0 rgba(217,190,134,.32)}
+.hdr .hcta{border-color:rgba(251,244,230,.38);color:#FBF4E6;background:rgba(251,244,230,.06)}
+.hdr .hcta:hover{border-color:var(--gold-2);color:var(--gold-2)}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{background:#FFF9ED}
+
+.mnav{background:var(--forest-deep);color:#FBF4E6}
+.mnav a{border-bottom-color:rgba(251,244,230,.16);color:#FFF9ED}
+.mnav a span{color:var(--gold-2)}
+.mnav .close{color:rgba(251,244,230,.7)}
+
+/* ---------- hero — 딥 포레스트 그린 ---------- */
+.hero{
+  background:
+    radial-gradient(120% 80% at 82% 0%,#1B4A3B 0%,rgba(27,74,59,0) 58%),
+    linear-gradient(180deg,#10352B 0%,#0C2C23 62%,#092018 100%);
+  color:#FBF4E6;
+}
+.hero::before{background:radial-gradient(circle at 50% 50%,rgba(217,190,134,.20),rgba(217,190,134,0) 66%)}
+.hero .eyebrow{color:var(--gold-2)}
+.hero .eyebrow::before{background:var(--gold-2);opacity:.9}
+.hero .eyebrow .ko{color:rgba(251,244,230,.62)}
+.hero h1{color:#FFF9ED}
+.hero h1 .l2{color:#D9BE86}
+.hero .sub{color:rgba(251,244,230,.86);border-left-color:rgba(217,190,134,.6)}
+.hero .phil{color:rgba(251,244,230,.64)}
+.hero .phil b{color:#FFF9ED}
+.hero-facts{border-top-color:rgba(251,244,230,.20)}
+.hero-facts b{color:#FFF9ED}
+.hero-facts span{color:rgba(251,244,230,.60)}
+.hero .btn--ink{background:#D9BE86;color:#131A16}
+.hero .btn--ink:hover{background:#E7D0A6}
+.hero .btn--line{border-color:rgba(251,244,230,.40);color:#FBF4E6}
+.hero .btn--line:hover{border-color:var(--gold-2);color:var(--gold-2)}
+
+/* 사진 — 크림 매트 + 샴페인 골드 헤어라인 프레임 */
+.hero-art .frame{
+  background:var(--cream);
+  border:7px solid var(--cream);
+  box-shadow:
+    0 0 0 1px rgba(217,190,134,.95),
+    0 0 0 2px rgba(9,32,24,.35),
+    0 34px 64px -28px rgba(0,0,0,.78);
+}
+.hero-art .frame:hover{box-shadow:0 0 0 1px rgba(217,190,134,1),0 0 0 2px rgba(9,32,24,.35),0 44px 80px -32px rgba(0,0,0,.85)}
+.hero-cap{color:rgba(251,244,230,.62)}
+.hero-cap span{color:#FFF9ED}
+.hero-cap span::after{color:rgba(217,190,134,.75)}
+/* 사진 속 말풍선 — 크림 배경에 묻히지 않도록 딥 그린 라벨로 */
+.speech{
+  background:linear-gradient(152deg,#1A4C3D 0%,#123A2E 52%,#0C2C23 100%);
+  border:1.5px solid rgba(217,190,134,.85);color:#FFF9ED;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 14px 24px -12px rgba(0,0,0,.6),0 30px 54px -26px rgba(0,0,0,.65);
+}
+.speech::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='20' viewBox='0 0 27 20'%3E%3Cpath d='M0 0h27l-10.9 15.8a3.1 3.1 0 0 1-5.2 0z' fill='%23123A2E'/%3E%3C/svg%3E")}
+.speech__txt{color:#FFF9ED}
+.speech__cue{background:#D9BE86;color:#1A1713;box-shadow:0 2px 7px rgba(0,0,0,.35)}
+.speech__ico{background:rgba(217,190,134,.20);color:#F0C98A}
+.speech__tag{color:#F0C98A;background:rgba(217,190,134,.20)}
+.speech:hover{border-color:var(--gold-2);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 18px 28px -14px rgba(0,0,0,.62),0 34px 56px -30px rgba(0,0,0,.65)}
+.speech.is-playing .speech__ico{background:#D9BE86;color:#123A2E}
+.speech.is-playing .speech__tag{background:rgba(217,190,134,.32);color:#FFF3E3}
+
+/* ---------- ribbon — 테라코타 밴드 ---------- */
+.ribbon{background:var(--terracotta-band);border-top-color:rgba(9,32,24,.3);border-bottom-color:rgba(9,32,24,.3)}
+.ribbon .in{padding:16px var(--pad)}
+.ribbon p{color:#FFF3E3;letter-spacing:.2em}
+.ribbon p b{color:#FFF6E6}
+.ribbon .dot{background:rgba(255,243,227,.6)}
+
+/* ---------- 01 브랜드 노트 ---------- */
+.note .big em{color:var(--terracotta)}
+.def dt span{color:var(--gold)}
+.def{border-top-color:rgba(26,23,19,.14)}
+.def:last-child{border-bottom-color:rgba(26,23,19,.14)}
+
+/* ---------- 02 하키 — 웜 샌드 + 다크 패널 ---------- */
+.haki{background:#F3E4CA}
+.ph{border:1px solid rgba(16,53,43,.16);box-shadow:0 0 0 1px rgba(217,190,134,.35) inset,0 18px 36px -30px rgba(16,53,43,.6)}
+.ph figcaption{background:linear-gradient(to top,rgba(9,32,24,.9),rgba(9,32,24,.42) 46%,rgba(9,32,24,0))}
+.ph figcaption em{color:rgba(247,220,174,.9)}
+.panel{background:var(--forest);border-color:rgba(217,190,134,.35);color:#FBF4E6}
+.panel .pmark{color:#FFF9ED}
+.panel .psig{color:rgba(251,244,230,.65)}
+.panel .psig::before{background:var(--gold-2)}
+.haki-quote{color:#14110C}
+
+/* ---------- 03 쇼룸 — 흰 카드 + 그린 라인 + 사진 매트 ---------- */
+.room{background:#FFFDF6;border-color:rgba(16,53,43,.16);border-top:3px solid var(--forest);box-shadow:0 10px 26px -24px rgba(16,53,43,.6)}
+.room:hover{border-color:rgba(162,68,34,.55);border-top-color:var(--terracotta-band);box-shadow:0 20px 38px -26px rgba(16,53,43,.6)}
+.room .no{color:var(--terracotta-band);font-weight:600}
+.room .crit li::before{background:var(--gold)}
+.room .state{background:rgba(16,53,43,.07);color:var(--forest);padding:6px 10px;border-radius:2px;font-weight:500}
+.room .state i{background:var(--terracotta-band);width:6px;height:6px}
+.room-gallery{background:var(--forest);padding:5px;border-radius:2px}
+.room-thumbs{gap:4px}
+.room-shot{border-radius:1px}
+.rooms-note svg{color:var(--gold)}
+.rooms-note b{color:var(--ink)}
+
+/* ---------- 04 숏폼 — 웜 차콜 ---------- */
+.reels{background:#17130F;color:#F7EFE0}
+.reels .head .lead{color:rgba(247,239,224,.72)}
+.reel .badge{background:var(--terracotta-band);border-color:rgba(255,243,227,.25);color:#FFF3E3;font-weight:500}
+.reel .card::after{background:linear-gradient(to top,rgba(8,7,5,.9) 0%,rgba(8,7,5,.2) 48%,rgba(8,7,5,.42) 100%)}
+.reel .txt .k{color:#F0C98A}
+.reel .txt > span{color:rgba(247,239,224,.72)}
+.reels-foot p{color:rgba(247,239,224,.62)}
+.reels-foot .sq{color:rgba(247,239,224,.62);border-color:rgba(247,239,224,.24)}
+
+/* ---------- 05 안내 — 포레스트 위 크림 카드 ---------- */
+.guide{background:var(--forest)}
+.guide::before{background:radial-gradient(circle,rgba(217,190,134,.22),rgba(217,190,134,0) 68%)}
+.guide .head .eyebrow{color:var(--gold-2)}
+.guide .head .eyebrow::before{background:var(--gold-2)}
+.guide .head .eyebrow .ko{color:rgba(251,244,230,.62)}
+.guide .head h2{color:#FFF9ED}
+.guide .head h2 em{color:#D9BE86}
+.guide .head .lead{color:rgba(251,244,230,.78)}
+.guide-card{background:#FFFCF4;border:2px solid rgba(217,190,134,.55);box-shadow:0 44px 80px -44px rgba(0,0,0,.9)}
+.guide-card .eyebrow{color:var(--gold)}
+.guide-card .eyebrow::before{background:var(--gold)}
+.guide-name span{color:var(--gold)}
+.topic{background:var(--ivory);border-color:rgba(26,23,19,.12)}
+.topic:hover{background:#fff;border-color:var(--gold-2)}
+.topic[aria-pressed="true"]{border-color:var(--gold);background:#fff}
+.topic[aria-pressed="true"] .ic{background:var(--forest);border-color:var(--forest)}
+.topic .eq i{background:var(--gold-2)}
+.guide-photo .badge{background:rgba(255,252,244,.95);color:var(--forest);font-weight:500}
+.guide-photo .badge i{background:var(--terracotta-band)}
+
+/* ---------- 06 장례·추모 ---------- */
+.memo .head h2 em{color:var(--terracotta)}
+.step .n{color:var(--terracotta-band);font-weight:600}
+.step h3 span{color:var(--gold)}
+.step .aside{border-left-color:rgba(162,68,34,.4);background:rgba(162,68,34,.04);padding:8px 12px;border-radius:0 2px 2px 0}
+.check{background:#FFFDF6;border-color:rgba(16,53,43,.18)}
+.check li svg{color:var(--forest)}
+.law .basis{background:var(--sand);border-color:rgba(16,53,43,.14)}
+.law .basis a{color:var(--terracotta);border-bottom-color:rgba(162,68,34,.4)}
+.law .basis a:hover{color:var(--ink)}
+.memo-voice{border-color:rgba(162,68,34,.4);background:#FFFDF6}
+.mini:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.mini[aria-pressed="true"]{border-color:var(--terracotta);background:rgba(162,68,34,.10);color:var(--ink)}
+
+/* ---------- 07 문의 — 딥 포레스트 + 크림 폼 카드 ---------- */
+.contact{background:var(--forest-deep);border-top:0;color:#FBF4E6}
+.contact .eyebrow{color:var(--gold-2)}
+.contact .eyebrow::before{background:var(--gold-2)}
+.contact .eyebrow .ko{color:rgba(251,244,230,.62)}
+.contact h2{color:#FFF9ED}
+.contact h2 em{color:#D9BE86}
+.contact .lead{color:rgba(251,244,230,.80)}
+.contact .form{background:#FFFCF4;border:1px solid rgba(217,190,134,.45);border-radius:3px;padding:clamp(16px,3vw,24px);margin-top:24px}
+.contact .field label{color:var(--ink-3)}
+.contact .field input,.contact .field select,.contact .field textarea{background:#FBF4E6;border-color:rgba(26,23,19,.18)}
+.contact .btn--ink{background:var(--forest);color:#FFF9ED}
+.contact .btn--ink:hover{background:#0C2C23}
+.contact .btn--line{border-color:rgba(26,23,19,.22);color:var(--ink)}
+.contact .btn--line:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.contact-side h3{color:#FFF9ED}
+.contact-side .lines div{border-top-color:rgba(251,244,230,.18);color:rgba(251,244,230,.8)}
+.contact-side .lines div:last-child{border-bottom-color:rgba(251,244,230,.18)}
+.contact-side .lines dt{color:rgba(251,244,230,.55)}
+.contact-side .lines dd{color:rgba(251,244,230,.8)}
+.contact-side .lines dd b{color:#FFF9ED}
+.contact-side .lines dd em{color:var(--gold-2)}
+.contact-side .privacy{color:rgba(251,244,230,.62)}
+.contact-side .privacy svg{stroke:var(--gold-2)}
+.contact-side .linkmore{color:#FBF4E6;border-bottom-color:rgba(217,190,134,.55)}
+.contact-side .linkmore:hover{color:var(--gold-2);border-color:var(--gold-2)}
+.quick{border-top-color:rgba(251,244,230,.18)}
+.quick .qh{color:rgba(251,244,230,.55)}
+.quick li{color:rgba(251,244,230,.80)}
+.quick li::before{background:var(--gold-2)}
+
+/* ---------- footer · dock · modal ---------- */
+.ft{background:#12100C;color:rgba(251,244,230,.62)}
+.ft-top{border-bottom-color:rgba(251,244,230,.14)}
+.ft .brand .nm{color:#FFF9ED}
+.ft .brand .lt{color:rgba(251,244,230,.48)}
+.ft-nav a:hover{color:var(--gold-2)}
+.ft-bot{color:rgba(251,244,230,.62)}
+.ft-bot .latin{color:rgba(251,244,230,.62)}
+.ft-nav a{color:rgba(251,244,230,.82)}
+.dock{background:rgba(9,32,24,.97);border-color:rgba(217,190,134,.35)}
+.dock .bar2 i{background:var(--coral)}
+.modal .box{background:#FFFCF4;border-color:rgba(217,190,134,.55)}
+
+/* ---------- 모바일 — 안내 카드·히어로 여백 ---------- */
+@media (max-width:1080px){
+}
+@media (max-width:760px){
+  .room-gallery{padding:4px}
+  .ribbon .dot{display:none}
+  .ribbon .in{gap:8px 0;padding-top:13px;padding-bottom:13px}
+  .ribbon p{font-size:10.5px;letter-spacing:.18em}
+}
+@media (max-width:420px){
+  .hero-art .frame{border-width:6px}
+}
+
+/* ---------- 히어로 AI 안내 비서 — 큰 정방형 카드 (2026-12-04 지시 반영) ----------
+   결(GYEOL)·맥가이버와 같은 구성: 큰 초상 + 이름표 + 말풍선 자막 + 큰 음성 버튼 */
+.voice-card{
+  width:100%;max-width:402px;margin:30px 0 0;padding:12px;
+  display:grid;gap:11px;
+  background:linear-gradient(180deg,#123A2F 0%,#0B241C 62%,#0A1F18 100%);
+  border:2px solid rgba(217,190,134,.9);border-radius:20px;
+  box-shadow:
+    0 0 0 6px rgba(217,190,134,.10),
+    0 30px 58px -26px rgba(0,0,0,.9),
+    0 1px 0 rgba(255,255,255,.10) inset;
+}
+.voice-card__stage{
+  position:relative;display:block;width:100%;overflow:hidden;
+  aspect-ratio:1/1;min-height:280px;
+  border-radius:14px;background:#0A1C16;
+  box-shadow:inset 0 0 0 1px rgba(217,190,134,.30);
+  isolation:isolate;
+}
+.voice-card__stage img{
+  position:absolute;inset:0;display:block;
+  width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:50% 16%;
+}
+.voice-card__name{
+  position:absolute;left:10px;top:10px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(255,249,237,.96);color:#1A1713;
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;line-height:1.4;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.voice-card__name i{width:6px;height:6px;border-radius:50%;background:var(--terracotta-band);flex:none}
+.voice-card__wave{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;align-items:flex-end;justify-content:center;gap:3px;
+  height:54px;padding:0 14px 10px;
+  background:linear-gradient(180deg,rgba(9,32,24,0) 0%,rgba(9,32,24,.6) 100%);
+}
+.voice-card__wave i{width:3px;height:6px;border-radius:2px;background:#F7E3BF;opacity:.7}
+.voice-card__wave i:nth-child(1){height:8px}
+.voice-card__wave i:nth-child(2){height:16px}
+.voice-card__wave i:nth-child(3){height:10px}
+.voice-card__wave i:nth-child(4){height:22px}
+.voice-card__wave i:nth-child(5){height:14px}
+.voice-card__wave i:nth-child(6){height:26px}
+.voice-card__wave i:nth-child(7){height:12px}
+.voice-card__wave i:nth-child(8){height:18px}
+.voice-card__wave i:nth-child(9){height:7px}
+.voice-card.is-playing .voice-card__wave i{opacity:1;animation:vcBar .95s ease-in-out infinite}
+.voice-card.is-playing .voice-card__wave i:nth-child(2){animation-delay:-.15s}
+.voice-card.is-playing .voice-card__wave i:nth-child(3){animation-delay:-.4s}
+.voice-card.is-playing .voice-card__wave i:nth-child(4){animation-delay:-.6s}
+.voice-card.is-playing .voice-card__wave i:nth-child(5){animation-delay:-.25s}
+.voice-card.is-playing .voice-card__wave i:nth-child(6){animation-delay:-.7s}
+.voice-card.is-playing .voice-card__wave i:nth-child(7){animation-delay:-.35s}
+.voice-card.is-playing .voice-card__wave i:nth-child(8){animation-delay:-.5s}
+.voice-card.is-playing .voice-card__wave i:nth-child(9){animation-delay:-.1s}
+@keyframes vcBar{0%,100%{height:5px}50%{height:26px}}
+.voice-card__body{display:grid;gap:10px;min-width:0}
+.voice-card__say{
+  margin:0;padding:12px 14px;
+  background:#FFF8E8;color:#1A1713;border:1px solid rgba(217,190,134,.55);
+  border-radius:4px 16px 16px 16px;
+  font-size:13.6px;line-height:1.72;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:anywhere;
+  box-shadow:0 10px 20px -16px rgba(0,0,0,.8);
+}
+.voice-card__say b{color:var(--terracotta);font-weight:700}
+.voice-card__play{
+  display:flex;align-items:center;gap:12px;width:100%;
+  min-height:64px;padding:11px 16px;border-radius:14px;text-align:left;
+  color:#14110C;
+  background:linear-gradient(135deg,#E4CB98 0%,#CDA65F 52%,#AE8740 100%);
+  box-shadow:0 14px 26px -14px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.55) inset;
+  transition:transform .18s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.voice-card__play:hover{transform:translateY(-1px);box-shadow:0 18px 30px -14px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.55) inset}
+.voice-card__play:active{transform:scale(.992)}
+.voice-card__play-ico{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
+  background:rgba(20,17,12,.16);
+}
+.voice-card__play-ico svg{width:17px;height:17px;fill:#14110C;margin-left:2px}
+.voice-card__play-t{display:flex;flex-direction:column;min-width:0;gap:1px}
+.voice-card__play-t b{font-size:16.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.voice-card__play-t small{font-size:11.5px;font-weight:500;opacity:.8;line-height:1.4}
+.voice-card__eq{display:flex;align-items:flex-end;gap:2px;height:16px;margin-left:auto;flex:none;opacity:0;transition:opacity .3s}
+.voice-card__eq i{width:3px;height:5px;border-radius:2px;background:#14110C}
+.voice-card.is-playing .voice-card__eq{opacity:1}
+.voice-card.is-playing .voice-card__eq i{animation:vcBar .9s ease-in-out infinite}
+.voice-card.is-playing .voice-card__eq i:nth-child(2){animation-delay:.15s}
+.voice-card.is-playing .voice-card__eq i:nth-child(3){animation-delay:.3s}
+.voice-card.is-playing .voice-card__eq i:nth-child(4){animation-delay:.45s}
+.voice-card.is-playing .voice-card__play{
+  color:#FFF7E9;
+  background:linear-gradient(135deg,#E8835E 0%,#C05A33 55%,#A24422 100%);
+  box-shadow:0 14px 26px -14px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.25) inset;
+}
+.voice-card.is-playing .voice-card__play-ico{background:rgba(255,247,233,.22)}
+.voice-card.is-playing .voice-card__play-ico svg{fill:#FFF7E9}
+.voice-card.is-playing .voice-card__eq i{background:#FFF7E9}
+@media (prefers-reduced-motion:reduce){
+  .voice-card.is-playing .voice-card__wave i,
+  .voice-card.is-playing .voice-card__eq i{animation:none}
+}
+
+@media (max-width:1080px){
+  .voice-card{max-width:520px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:760px){
+  .hero{padding-top:88px}
+  .hero .sub{margin-top:20px}
+  .voice-card{margin-top:18px;padding:11px;gap:10px;border-radius:18px;max-width:100%}
+  .voice-card__stage{min-height:280px}
+  .voice-card__say{font-size:13.4px}
+  .voice-card__play-t b{font-size:16px}
+}
+@media (max-width:420px){
+  .voice-card{margin-top:16px;padding:10px;border-radius:16px}
+  .voice-card__stage{min-height:284px}
+  .voice-card__say{font-size:13px;padding:10px 13px}
+  .voice-card__play{min-height:60px;padding:10px 14px;gap:11px}
+  .voice-card__play-t b{font-size:15.5px}
 }

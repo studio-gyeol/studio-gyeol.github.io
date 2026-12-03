@@ -181,6 +181,15 @@ body[data-lang="ko"] .only-zh,body[data-lang="ko"] .only-en,body[data-lang="ko"]
   position:absolute;inset:0;display:block;
   width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 16%;
 }
+/* 립싱크 — 기본 표정 위로 입 모양 프레임만 부드럽게 교차 페이드 */
+.guide .gstage .gface{opacity:0;transition:opacity .13s linear;will-change:opacity}
+.guide .gstage .gbase{opacity:1}
+.guide.mouth1 .gstage .gm1{opacity:1}
+.guide.mouth2 .gstage .gm2{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .guide .gstage .gface{transition:none}
+  .guide.mouth1 .gstage .gm1,.guide.mouth2 .gstage .gm2{opacity:0}
+}
 .guide .gring{
   position:absolute;inset:0;border-radius:16px;pointer-events:none;
   border:3px solid rgba(176,138,79,.92);opacity:0;
@@ -966,9 +975,13 @@ html{scroll-behavior:smooth}
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-zh-tw.mp3" data-lang-name="zh">
         <div class="gstage">
-          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+          <img class="gface gbase" src="guide-avatar-hanbok-640.jpg" srcset="guide-avatar-hanbok-320.jpg 320w, guide-avatar-hanbok-640.jpg 640w"
                sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
                loading="eager" fetchpriority="high" decoding="async">
+          <img class="gface gm1" src="guide-avatar-hanbok-m1-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
+          <img class="gface gm2" src="guide-avatar-hanbok-m2-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
           <p class="gname"><i aria-hidden="true"></i>K-Vibe Seoul 導覽</p>
           <span class="gring" aria-hidden="true"></span>
           <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -1821,9 +1834,13 @@ html{scroll-behavior:smooth}
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-en.mp3" data-lang-name="en">
         <div class="gstage">
-          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+          <img class="gface gbase" src="guide-avatar-hanbok-640.jpg" srcset="guide-avatar-hanbok-320.jpg 320w, guide-avatar-hanbok-640.jpg 640w"
                sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
                loading="eager" fetchpriority="high" decoding="async">
+          <img class="gface gm1" src="guide-avatar-hanbok-m1-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
+          <img class="gface gm2" src="guide-avatar-hanbok-m2-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
           <p class="gname"><i aria-hidden="true"></i>K-Vibe Seoul guide</p>
           <span class="gring" aria-hidden="true"></span>
           <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -2676,9 +2693,13 @@ html{scroll-behavior:smooth}
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-ja.mp3" data-lang-name="ja">
         <div class="gstage">
-          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+          <img class="gface gbase" src="guide-avatar-hanbok-640.jpg" srcset="guide-avatar-hanbok-320.jpg 320w, guide-avatar-hanbok-640.jpg 640w"
                sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
                loading="eager" fetchpriority="high" decoding="async">
+          <img class="gface gm1" src="guide-avatar-hanbok-m1-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
+          <img class="gface gm2" src="guide-avatar-hanbok-m2-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
           <p class="gname"><i aria-hidden="true"></i>K-Vibe Seoul ガイド</p>
           <span class="gring" aria-hidden="true"></span>
           <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -3532,9 +3553,13 @@ html{scroll-behavior:smooth}
       <p class="stamp">Seoul · First Trip · 2026</p>
       <div class="guide" data-guide data-audio="audio/guide-ko.mp3" data-lang-name="ko">
         <div class="gstage">
-          <img src="guide-avatar-640.jpg" srcset="guide-avatar-320.jpg 320w, guide-avatar-640.jpg 640w"
+          <img class="gface gbase" src="guide-avatar-hanbok-640.jpg" srcset="guide-avatar-hanbok-320.jpg 320w, guide-avatar-hanbok-640.jpg 640w"
                sizes="(min-width:821px) 300px, 90vw" alt="" width="640" height="640"
                loading="eager" fetchpriority="high" decoding="async">
+          <img class="gface gm1" src="guide-avatar-hanbok-m1-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
+          <img class="gface gm2" src="guide-avatar-hanbok-m2-640.jpg" alt="" width="640" height="640"
+               loading="eager" decoding="async" aria-hidden="true">
           <p class="gname"><i aria-hidden="true"></i>K-Vibe Seoul 안내 도우미</p>
           <span class="gring" aria-hidden="true"></span>
           <span class="gwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -4497,6 +4522,7 @@ html{scroll-behavior:smooth}
   function setState(g, on){
     if(!g) return;
     g.classList.toggle('playing', on);
+    try{ if(window.__mouthSync) window.__mouthSync(g, on); }catch(e){}
     var btn = g.querySelector('[data-guide-play]');
     var lab = g.querySelector('[data-guide-label]');
     if(btn){
@@ -4547,6 +4573,57 @@ html{scroll-behavior:smooth}
       else { play(g); }
     });
   });
+})();
+
+/* ---------- 입 립싱크: 말하는 동안 입 모양 프레임을 부드럽게 교차 페이드 ---------- */
+(function(){
+  var reduce = false;
+  try{ reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var states = [];
+  var MIN = 120, MAX = 240;
+
+  function find(g){
+    for(var i = 0; i < states.length; i++){ if(states[i].g === g) return states[i]; }
+    return null;
+  }
+
+  function setStage(st, s){
+    if(st.stage === s) return;
+    st.stage = s;
+    st.g.classList.toggle('mouth1', s === 1);
+    st.g.classList.toggle('mouth2', s === 2);
+  }
+
+  function step(st){
+    if(!st.on) return;
+    var r = Math.random(), s;
+    if(st.stage === 0){ s = r < 0.6 ? 1 : 2; }
+    else { s = r < 0.42 ? 0 : (r < 0.82 ? 1 : 2); }
+    setStage(st, s);
+    st.timer = setTimeout(function(){ step(st); }, MIN + Math.random() * (MAX - MIN));
+  }
+
+  function start(g){
+    if(reduce) return;
+    var st = find(g);
+    if(!st){ st = {g: g, on: false, stage: 0, timer: null}; states.push(st); }
+    if(st.on) return;
+    st.on = true;
+    setStage(st, 1);
+    step(st);
+  }
+
+  function stop(g){
+    var st = find(g);
+    if(!st) return;
+    st.on = false;
+    if(st.timer){ clearTimeout(st.timer); st.timer = null; }
+    setStage(st, 0);
+  }
+
+  window.__mouthSync = function(g, on){ if(on) start(g); else stop(g); };
+  window.__mouthStopAll = function(){ for(var i = 0; i < states.length; i++){ stop(states[i].g); } };
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) window.__mouthStopAll(); });
 })();
 
 /* ---------- quick lookup: pure client-side filter (no server) ---------- */

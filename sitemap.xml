@@ -50,6 +50,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/incheon-airport-night-bus/"/>
   </url>
   <url>
+    <loc>https://studiogyeol.kr/korea/en/incheon-airport-to-seoul/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/incheon-airport-to-seoul/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/en/incheon-airport-to-seoul/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/korea/en/korea-esim/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/korea-esim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/en/korea-esim/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/korea/en/ktx-korail-pass/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/ktx-korail-pass/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/en/ktx-korail-pass/"/>
+  </url>
+  <url>
     <loc>https://studiogyeol.kr/cheondang/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>

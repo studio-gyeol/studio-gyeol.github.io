@@ -1,33 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://studiogyeol.kr/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://studiogyeol.kr/soomgo.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://studiogyeol.kr/cheondang/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studiogyeol.kr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/"/>
   </url>
   <url>
     <loc>https://studiogyeol.kr/korea/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://studiogyeol.kr/korea/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://studiogyeol.kr/korea/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://studiogyeol.kr/korea/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/korea/en/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiogyeol.kr/korea/en/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/korea/en/seoul-climate-card/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/seoul-climate-card/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/korea/en/korea-tax-refund/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/korea-tax-refund/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/korea/en/incheon-airport-night-bus/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiogyeol.kr/korea/en/incheon-airport-night-bus/"/>
+  </url>
+  <url>
+    <loc>https://studiogyeol.kr/cheondang/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://studiogyeol.kr/assets/gyeol-checklist-7.pdf</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.3</priority>
   </url>
 </urlset>

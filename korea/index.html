@@ -4434,6 +4434,19 @@ html{scroll-behavior:smooth}
           <a class="btn" href="https://studiogyeol.kr/" target="_blank" rel="noopener">studiogyeol.kr</a>
         </div>
       </div>
+      <div class="ft-card">
+        <p class="lb">English</p>
+        <h4>Practical guides</h4>
+        <p class="only-zh">一個問題一頁的英文實戰指南，頁尾附官方出處。</p>
+        <p class="only-en">One question per page, with the official source at the bottom.</p>
+        <p class="only-ja">1ページに1つの質問。公式出典つきの英語ガイド。</p>
+        <p class="only-ko">한 페이지에 한 질문, 공식 출처를 붙인 영어 가이드.</p>
+        <div class="btn-row" style="display:grid;gap:6px">
+          <a class="btn ghost" href="/korea/en/seoul-climate-card/">Climate Card — pass prices</a>
+          <a class="btn ghost" href="/korea/en/korea-tax-refund/">Tax refund at the counter</a>
+          <a class="btn ghost" href="/korea/en/incheon-airport-night-bus/">Airport after midnight</a>
+        </div>
+      </div>
     </div>
     <p class="disc only-zh">價格與制度以 2026 年 12 月為準，店家、路線與規定可能變動。出發前請以官方公告與現場標示為準。</p>
     <p class="disc only-zh">部分連結為 Klook 聯盟連結（affiliate）：透過這些連結預訂，我們可能會收到一小筆手續費。</p>
@@ -4479,6 +4492,8 @@ html{scroll-behavior:smooth}
         var u = new URL(window.location.href);
         if(lang === 'zh'){ u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
         history.replaceState(null, '', u.toString());
+        var cn = document.querySelector('link[rel="canonical"]');
+        if(cn){ cn.setAttribute('href', 'https://studiogyeol.kr/korea/' + (lang === 'zh' ? '' : '?lang=' + lang)); }
       }catch(e){}
     }
     if(wasPlaying && prev !== lang){

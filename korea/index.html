@@ -4492,10 +4492,12 @@ html{scroll-behavior:smooth}
         var u = new URL(window.location.href);
         if(lang === 'zh'){ u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
         history.replaceState(null, '', u.toString());
-        var cn = document.querySelector('link[rel="canonical"]');
-        if(cn){ cn.setAttribute('href', 'https://studiogyeol.kr/korea/' + (lang === 'zh' ? '' : '?lang=' + lang)); }
       }catch(e){}
     }
+    try{
+      var cn = document.querySelector('link[rel="canonical"]');
+      if(cn){ cn.setAttribute('href', 'https://studiogyeol.kr/korea/' + (lang === 'zh' ? '' : '?lang=' + lang)); }
+    }catch(e){}
     if(wasPlaying && prev !== lang){
       try{ if(window.__playGuide) window.__playGuide(lang); }catch(e){}
     }
